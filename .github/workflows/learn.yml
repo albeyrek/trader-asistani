@@ -1,24 +1,52 @@
 # Haftalık öğrenme: asistan planlarını geçmiş veride yeniden oynatır, modeli ileriye dönük testle yeniden eğitir,
 # testi geçerse devreye alır (bkz. backend/scanner/learn.py), ardından siteyi yeni modelle yeniden yayınlar.
-# Cumartesi 05:00 UTC = 08:00 TR (piyasalar kapalı, günlük tarama ile çakışmaz).
+# Cumartesi 05:00 UTC = 08:00 TR (piyasalar kapalı, günlük tarama ile çakışmaz). Bu saatte Cloudflare Worker başlatır
+# (worker/src/dispatch.ts); aşağıdaki schedule geciken yedektir ve iş zaten yapıldıysa atlanır (bkz. daily.yml).
 name: Haftalik ogrenme
+run-name: Haftalik ogrenme
 
 on:
   schedule:
     - cron: "0 5 * * 6"
   workflow_dispatch:
+    inputs:
+      slot:
+        description: "Zamanlayici saati (Cloudflare doldurur; elle baslatirken bos birakin)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
-concurrency:
-  group: daily-scan
-  cancel-in-progress: false
-
 jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: backend/scanner
+      - id: check
+        env:
+          SLOT: ${{ inputs.slot }}
+          CRON: ${{ github.event.schedule }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 backend/scanner/dispatch_guard.py
+
   learn:
+    needs: guard
+    if: ${{ !cancelled() && needs.guard.outputs.run != 'false' }}
+    concurrency:
+      group: daily-scan
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 180
     defaults:
@@ -81,6 +109,10 @@ jobs:
 
   deploy:
     needs: learn
+    if: ${{ !cancelled() && needs.learn.result == 'success' }}
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     environment:
       name: github-pages

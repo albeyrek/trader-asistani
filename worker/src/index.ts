@@ -10,6 +10,7 @@
 //  - POST /api/chat      : sohbet asistanı (soruyu uygulamanın verisiyle cevaplar, rakamları doğrular; günlük sınır)
 //  - POST /api/chat/feedback : sohbet cevabına 👍/👎 (son 200 değerlendirme KV'de)
 //  - 15 dakikada bir (ayrı cron): gündem başlıkları, politik risk; risk yükselince bildirim
+//  - 15 dakikada bir (ayrı cron): saati gelen GitHub işlerini (günlük tarama, KAP arşivi, öğrenme) başlatır
 // Haber mantığı backend/scanner/watch.py ile aynıdır; kurallar ve eşikler GitHub Pages'teki watch_meta.json'dan gelir.
 
 import { Classifier, trLower, type Rules } from './classify';
@@ -32,6 +33,7 @@ import { briefTime, morningBrief } from './brief';
 import { weeklyReport, weeklyTime, type PaperLive, type ScoreTrade } from './weekly';
 import { fetchQuote, yahooSymbol, type Market, type Quote } from './quotes';
 import { fetchGoogleNewsTr, fetchKap, fetchYahooNews, type NewsItem } from './sources';
+import { authAlertMessage, dispatchBody, dueJobs, isAuthError, slotIso, type DispatchState } from './dispatch';
 
 // wrangler.toml'daki ikinci cron ile aynı olmalı (UTC; BIST 07:00-15:10, ABD 13:30-21:00 arası)
 const PRICE_CRON = '*/5 7-21 * * 1-5';
@@ -49,11 +51,15 @@ const SOURCE_LIVE_MS = 75 * 60_000;
 const AGENDA_AI_EVERY_MS = 3 * 3600_000; // yapay zekâ özeti en sık 3 saatte bir
 const AGENDA_PAUSE_MS = 300; // Google konu aramaları arasında kısa bekleme (art arda istek engellenmesin)
 const RISK_NOTIFY_EVERY_MS = 12 * 3600_000; // yüksek risk bildirimi en sık 12 saatte bir
+// wrangler.toml'daki beşinci cron ile aynı olmalı: GitHub işlerini dakikasında başlatır (src/dispatch.ts)
+const DISPATCH_CRON = '*/15 * * * *';
 
 export interface Env {
   KV: KVNamespace;
   AI: Ai;
   DATA_URL: string; // https://albeyrek.github.io/trader-asistani/data
+  GH_REPO: string; // albeyrek/trader-asistani
+  GH_TOKEN?: string; // gizli anahtar (npx wrangler secret put GH_TOKEN): yalnızca bu depo, Actions: okuma ve yazma
 }
 
 interface WatchMeta {
@@ -977,6 +983,47 @@ async function runHealthAlert(env: Env): Promise<void> {
   await env.KV.put('health_alert', day);
 }
 
+/** Saati gelmiş GitHub işlerini başlatır (src/dispatch.ts). Başarısız olan sonraki turda (15 dk) yeniden denenir. */
+async function runDispatch(env: Env): Promise<void> {
+  if (!env.GH_TOKEN) return;
+  const now = Date.now();
+  const st = (await env.KV.get<DispatchState>('dispatch', 'json')) ?? { done: {} };
+  const due = dueJobs(st, now);
+  if (!due.length) return;
+  let authFailed = false;
+  for (const { job, slot } of due) {
+    let status: number | undefined;
+    let error: string | undefined;
+    try {
+      const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}/actions/workflows/${job.workflow}/dispatches`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${env.GH_TOKEN}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28',
+          'User-Agent': 'trader-asistani-worker', 'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(dispatchBody(job, slot)),
+      });
+      status = r.status;
+      if (!r.ok) error = `HTTP ${r.status}: ${(await r.text()).slice(0, 200)}`;
+    } catch (e) {
+      error = String(e);
+    }
+    if (!error) st.done[job.id] = slot;
+    if (isAuthError(status)) authFailed = true;
+    st.last = { at: new Date().toISOString(), job: job.id, slot: slotIso(slot), ok: !error, status, error };
+  }
+  // Anahtar hatası: günde en fazla bir bildirim (taramalar GitHub'ın kendi geç zamanlayıcısıyla sürer)
+  if (authFailed && st.authAlert !== trDay(now) && !quietHours(now)) {
+    const msg = authAlertMessage();
+    const devices = Object.keys(await listDevices(env));
+    if (devices.length) {
+      await send(devices.map((to) => ({ to, title: msg.title, body: msg.body, data: { screen: 'health' }, sound: 'default', channelId: 'default' })), env);
+    }
+    st.authAlert = trDay(now);
+  }
+  await env.KV.put('dispatch', JSON.stringify(st));
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
@@ -1010,7 +1057,13 @@ export default {
       const asst = await env.KV.get<AiState>('assistant', 'json');
       const agenda = await env.KV.get<AgendaState>('agenda', 'json');
       const fb = (await env.KV.get<ChatFeedback[]>('chat_feedback', 'json')) ?? [];
+      const dsp = await env.KV.get<DispatchState>('dispatch', 'json');
       return json({
+        dispatch: {
+          configured: !!env.GH_TOKEN,
+          done: Object.fromEntries(Object.entries(dsp?.done ?? {}).map(([k, v]) => [k, slotIso(v)])),
+          last: dsp?.last ?? null,
+        },
         chat_feedback: { up: fb.filter((f) => f.rating === 1).length, down: fb.filter((f) => f.rating === -1).length,
           with_unverified: fb.filter((f) => f.unverified.length).length, last_at: fb.at(-1)?.at ?? null },
         last: state?.last ?? null,
@@ -1029,6 +1082,10 @@ export default {
   },
 
   async scheduled(event: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    if (event.cron === DISPATCH_CRON) {
+      ctx.waitUntil(runDispatch(env).catch(() => {})); // başarısız istek kaydedilir; beklenmeyen hata sonraki turda yeniden denenir
+      return;
+    }
     if (event.cron === AGENDA_CRON) {
       ctx.waitUntil(
         runAgenda(env).catch(async (e: unknown) => {

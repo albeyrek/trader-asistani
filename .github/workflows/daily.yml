@@ -2,8 +2,12 @@
 # Saatler UTC'dir. Türkiye UTC+3:
 #   15:45 UTC = 18:45 TR  -> BIST kapanışı sonrası (sadece BIST; ABD o saatte açık)
 #   22:15 UTC = 01:15 TR  -> ABD kapanışı sonrası (iki piyasa)
-# GitHub zamanlanmış görevleri yoğunlukta birkaç dakika ile yarım saat arası gecikebilir.
+# Taramayı bu saatlerde Cloudflare Worker başlatır (worker/src/dispatch.ts). GitHub'ın kendi zamanlayıcısı (aşağıdaki
+# schedule) saatlerce gecikebildiği için yalnızca yedektir: aynı saat için tarama zaten başladıysa ya da bittiyse
+# "guard" işi yedeği atlar (backend/scanner/dispatch_guard.py).
 name: Gunluk tarama
+# Başlık piyasayı içerir; mükerrer çalıştırma denetimi aynı başlıklı çalıştırmalara bakar
+run-name: "Gunluk tarama ${{ inputs.market || (github.event.schedule == '45 15 * * 1-5' && 'BIST') || 'BIST+US' }}"
 
 on:
   schedule:
@@ -17,18 +21,46 @@ on:
         default: ""
         type: choice
         options: ["", "BIST", "US"]
+      slot:
+        description: "Zamanlayici saati (Cloudflare doldurur; elle baslatirken bos birakin)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
-concurrency:
-  group: daily-scan
-  cancel-in-progress: false
-
 jobs:
+  # Aynı saat için tarama zaten başladıysa ya da bittiyse bu çalıştırma atlanır; elle başlatılan her zaman çalışır
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: backend/scanner
+      - id: check
+        env:
+          SLOT: ${{ inputs.slot }}
+          CRON: ${{ github.event.schedule }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 backend/scanner/dispatch_guard.py
+
   scan:
+    needs: guard
+    # Denetim çökerse de tarama çalışsın (yalnızca açıkça "atla" dendiyse atlanır)
+    if: ${{ !cancelled() && needs.guard.outputs.run != 'false' }}
+    # Tarama, KAP arşivi ve öğrenme aynı veriyi (önbellek) kullanır: aynı anda çalışmazlar
+    concurrency:
+      group: daily-scan
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 60
     defaults:
@@ -69,6 +101,10 @@ jobs:
 
   deploy:
     needs: scan
+    if: ${{ !cancelled() && needs.scan.result == 'success' }}
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     environment:
       name: github-pages

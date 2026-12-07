@@ -1,23 +1,51 @@
 # KAP bildirim arşivi: olay çalışması (bedelsiz, geri alım, temettü, yeni iş... sonrası fiyat) için 2016'dan bugüne.
 # KAP'ı yormamak için yavaş ilerler (istekler arası 3 sn) ve süre sınırında kaydedip durur; ertesi gün kaldığı yerden
 # devam eder. Arşiv tamamlanınca her gün sadece yeni günleri ekler. Veri, günlük taramanın önbelleğinde tutulur.
-# 04:30 UTC = 07:30 TR (piyasalar kapalı, günlük tarama ile çakışmaz).
+# 04:30 UTC = 07:30 TR (piyasalar kapalı, günlük tarama ile çakışmaz). Bu saatte Cloudflare Worker başlatır
+# (worker/src/dispatch.ts); aşağıdaki schedule geciken yedektir ve iş zaten yapıldıysa atlanır (bkz. daily.yml).
 name: KAP arsivi
+run-name: KAP arsivi
 
 on:
   schedule:
     - cron: "30 4 * * *"
   workflow_dispatch:
+    inputs:
+      slot:
+        description: "Zamanlayici saati (Cloudflare doldurur; elle baslatirken bos birakin)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
 
-concurrency:
-  group: daily-scan
-  cancel-in-progress: false
-
 jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: backend/scanner
+      - id: check
+        env:
+          SLOT: ${{ inputs.slot }}
+          CRON: ${{ github.event.schedule }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 backend/scanner/dispatch_guard.py
+
   archive:
+    needs: guard
+    if: ${{ !cancelled() && needs.guard.outputs.run != 'false' }}
+    concurrency:
+      group: daily-scan
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 140
     defaults:

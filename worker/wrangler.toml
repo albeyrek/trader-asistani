@@ -4,6 +4,9 @@ compatibility_date = "2026-10-01"
 
 [vars]
 DATA_URL = "https://albeyrek.github.io/trader-asistani/data"
+# GitHub işlerinin başlatıldığı depo. Anahtar gizli tutulur: npx wrangler secret put GH_TOKEN
+# (ince ayarlı anahtar, yalnızca bu depo, Repository permissions > Actions: Read and write)
+GH_REPO = "albeyrek/trader-asistani"
 
 # Cihazlar ve görülen haberler (ücretsiz KV: günde 100 bin okuma, 1000 yazma)
 [[kv_namespaces]]
@@ -15,8 +18,9 @@ id = "23435a86d35245a0888123dc7c3a5b1e"
 #    (ifade src/index.ts içindeki PRICE_CRON ile aynı olmalı)
 # 3) Asistan: 10 dakikada bir yeni aday listesi için yapay zekâ yorumu ve liste bildirimi (ASSISTANT_CRON)
 # 4) Gündem: 15 dakikada bir başlıklar, politik risk ve yapay zekâ özeti (AGENDA_CRON)
+# 5) GitHub işleri: 15 dakikada bir saati gelen taramayı/KAP arşivini/öğrenmeyi başlatır (DISPATCH_CRON, src/dispatch.ts)
 [triggers]
-crons = ["*/5 * * * *", "*/5 7-21 * * 1-5", "2-59/10 * * * *", "7-59/15 * * * *"]
+crons = ["*/5 * * * *", "*/5 7-21 * * 1-5", "2-59/10 * * * *", "7-59/15 * * * *", "*/15 * * * *"]
 
 # Workers AI: asistan yorumları (ücretsiz plan: günde 10.000 neuron)
 [ai]
