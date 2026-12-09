@@ -13,7 +13,11 @@
    {"status": "dropped", "title": "KAP olayları", "detail": "KAP arşivi tamamlandı (2016-11 – 2026-11, 694.960 bildirim). 10 yıllık olay çalışmasında yalnızca temettü kararı, pay geri alım işlemi ve ortak/yönetici pay alım-satım bildirimi kanıtlandı (üçü de olumlu); 2 yılda kanıtlanan finansal rapor ve devre kesici 10 yılda tutmadı. Her yıl yalnızca geçmiş yıllarla seçilen olaylarla portföy testi (olumsuz olaylı adayı ele, olumlu olaylıyı öne al, ikisi birden) kabul şartını geçmedi; uygulanmadı."},
    {"status": "done", "title": "ABD sektör verisi", "detail": "ABD hisselerinin sektörü Nasdaq listesinden (12 sektör, ~3.700 hisse); sektör özellikleri ABD yarışında da deneniyor."},
    {"status": "planned", "title": "Kur ve faiz ortamı", "detail": "Dolar/TL ve faiz değişimi, piyasa rejimi puanı model özelliği olarak."},
-   {"status": "dropped", "title": "Hissenin karakteri", "detail": "Aynı hissenin sonucu kesinleşmiş önceki kurulumlarının ortalaması. Denendi (16 Kasım 2026): BIST'te sektörlü modelin farkını +0,20R'den +0,09R'ye düşürdü; eklenmedi."}
+   {"status": "dropped", "title": "Hissenin karakteri", "detail": "Aynı hissenin sonucu kesinleşmiş önceki kurulumlarının ortalaması. Denendi (16 Kasım 2026): BIST'te sektörlü modelin farkını +0,20R'den +0,09R'ye düşürdü; eklenmedi."},
+   {"status": "planned", "title": "Hacim birikimi", "detail": "Son 50 günde yükselen günlerin hacmi düşen günlerinkinden belirgin fazla olan hisseler (kurumsal alım izi) daha mı iyi sonuç veriyor? Mevcut fiyat verisinden, ücretsiz."},
+   {"status": "planned", "title": "Sıkışma sonrası kırılım", "detail": "Oynaklığı daralmış (ATR ve fiyat bandı son aylara göre dar) hisselerdeki kırılımlar daha mı sağlam? Mevcut fiyat verisinden, ücretsiz."},
+   {"status": "planned", "title": "ABD: hacimli yukarı boşluk", "detail": "Bilanço gibi bir haberle çok yüksek hacimle yukarı boşluk bırakan hisselerin haftalarca yükselmeye devam etmesi (bilanço sonrası sürüklenme). Mevcut fiyat ve hacim verisinden, ücretsiz."},
+   {"status": "planned", "title": "ABD: yönetici alımları", "detail": "Şirket yöneticilerinin kendi parasıyla hisse alması (SEC Form 4, 2006'dan beri ücretsiz resmi veri). BIST'te benzeri KAP bildirimi olay olarak tutarlıydı. SEC veri isteyenden iletişim bilgisi istediği için başlamadan önce onay gerekir."}
   ]},
   {"id": 3, "title": "Daha iyi karar", "when": "Ocak 2027", "items": [
    {"status": "done", "title": "Düşüş kontrolü", "detail": "6 seçenek önceden sabitlenmiş şartla test edildi; BIST'te \"zirveden %25 düşünce yeni pozisyonlar yarıya\" freni seçildi: en büyük düşüş %46,2 -> %38,5, yıllık getiri %49,0 -> %46,3. Bedeli: toparlanmada frende kalınca 2023 +%1,7 yerine -%13,2. Form freni (son 10/20 işlem) getiriden fazla kaybettirdi. ABD'de şartı geçen yok."},
@@ -26,7 +30,9 @@
   {"id": 4, "title": "Canlı geri besleme", "when": "Sürekli", "items": [
    {"status": "done", "title": "Sapma alarmı", "detail": "Canlı sonuçlar testin beklentisinden belirgin kötüleşirse asistan temkin moduna geçer."},
    {"status": "active", "title": "Haftalık yarış geçmişi", "detail": "Her haftanın en iyi modeli ve isabeti kaydedilir; ilerleme bu ekranda izlenir."},
-   {"status": "planned", "title": "Gündem ve politik risk modele", "detail": "Gündem arşivi 6 ayı doldurunca (Mayıs 2027) haber temaları ve politik risk özellik olarak denenir."}
+   {"status": "planned", "title": "Gündem ve politik risk modele", "detail": "Gündem arşivi 6 ayı doldurunca (Mayıs 2027) haber temaları ve politik risk özellik olarak denenir."},
+   {"status": "planned", "title": "Haftalık Claude analisti", "detail": "Her cumartesi bulutta Claude, canlı sonuçları test beklentisiyle karşılaştırır, bu listeden sıradaki fikri önceden yazılmış şartla 10 yıllık veride dener ve Türkçe rapor yazar. Şartı geçen değişiklik ancak onaylanınca devreye girer."},
+   {"status": "planned", "title": "Sohbet kuralları açıklasın", "detail": "Asistana sor, \"neden bu hisse, stop neden burada, bu kural neden var?\" sorularını değişiklik günlüğü ve test sonuçlarıyla açıklasın (model değişmeden, ücretsiz)."}
   ]}
  ]
 }
