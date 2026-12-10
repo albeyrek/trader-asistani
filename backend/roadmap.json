@@ -31,7 +31,7 @@
    {"status": "done", "title": "Sapma alarmı", "detail": "Canlı sonuçlar testin beklentisinden belirgin kötüleşirse asistan temkin moduna geçer."},
    {"status": "active", "title": "Haftalık yarış geçmişi", "detail": "Her haftanın en iyi modeli ve isabeti kaydedilir; ilerleme bu ekranda izlenir."},
    {"status": "planned", "title": "Gündem ve politik risk modele", "detail": "Gündem arşivi 6 ayı doldurunca (Mayıs 2027) haber temaları ve politik risk özellik olarak denenir."},
-   {"status": "planned", "title": "Haftalık Claude analisti", "detail": "Her cumartesi bulutta Claude, canlı sonuçları test beklentisiyle karşılaştırır, bu listeden sıradaki fikri önceden yazılmış şartla 10 yıllık veride dener ve Türkçe rapor yazar. Şartı geçen değişiklik ancak onaylanınca devreye girer."},
+   {"status": "active", "title": "Haftalık Claude analisti", "detail": "Her cumartesi 11:00'de Claude, canlı sonuçları test beklentisiyle karşılaştırır, bu listeden sıradaki fikri önceden yazılmış şartla 10 yıllık veride dener ve Türkçe rapor yazar. Şartı geçen değişiklik ancak onaylanınca devreye girer."},
    {"status": "planned", "title": "Sohbet kuralları açıklasın", "detail": "Asistana sor, \"neden bu hisse, stop neden burada, bu kural neden var?\" sorularını değişiklik günlüğü ve test sonuçlarıyla açıklasın (model değişmeden, ücretsiz)."}
   ]}
  ]
