@@ -1,0 +1,29 @@
+BIST simdiki        yıllık % 46.99  düşüş % -29.92  oran 1.571  işlem 1571  ort. 0.56R
+BIST teyit_kapanis  yıllık % 38.46  düşüş % -29.21  oran 1.317  işlem 1497  ort. 0.52R
+BIST teyit_yesil    yıllık % 38.99  düşüş % -24.06  oran 1.621  işlem 1372  ort. 0.58R
+      simdiki  teyit_kapanis  teyit_yesil
+2018     -6.4           -1.5         -2.6
+2019     20.4           17.5         12.4
+2020    146.4          169.8        143.2
+2021     10.2            3.1         22.7
+2022    212.5          184.8        172.4
+2023     16.7            9.4         15.9
+2024     70.6           36.7         35.9
+2025     29.5           13.5         13.4
+2026     26.9           17.8         19.3
+BIST: kabul edilen yok -> seçilen değişiklik yok
+US simdiki        yıllık % -2.35  düşüş % -50.60  oran -0.046  işlem 985  ort. -0.0R
+US teyit_kapanis  yıllık % -0.90  düşüş % -44.56  oran -0.02  işlem 930  ort. 0.01R
+US teyit_yesil    yıllık % -1.58  düşüş % -41.46  oran -0.038  işlem 869  ort. -0.0R
+      simdiki  teyit_kapanis  teyit_yesil
+2018     -6.5           -7.7         -5.6
+2019      6.2           10.5         13.0
+2020     18.1           20.0         16.0
+2021      7.9            6.4          5.2
+2022    -26.7          -21.8        -19.4
+2023     -8.2           -5.8         -3.2
+2024     -7.0           -2.7         -1.0
+2025      7.3            7.9          4.2
+2026     -5.0           -8.4        -17.2
+US: kabul edilen yok -> seçilen değişiklik yok
+Bitti (167 sn)
