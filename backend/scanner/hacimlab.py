@@ -38,8 +38,8 @@ def accumulation(prices: pd.DataFrame) -> pd.DataFrame:
     p["up"] = p["volume"].where(chg > 0, 0.0)
     p["dn"] = p["volume"].where(chg < 0, 0.0)
     roll = lambda c: p.groupby("yf_symbol")[c].transform(lambda s: s.rolling(WINDOW, min_periods=MIN_DAYS).sum())  # noqa: E731
-    p["vol_ratio"] = roll("up") / roll("dn").replace(0, np.nan)
-    return p[["yf_symbol", "date", "vol_ratio"]]
+    p["acc_ratio"] = roll("up") / roll("dn").replace(0, np.nan)
+    return p[["yf_symbol", "date", "acc_ratio"]]
 
 
 def main() -> None:
@@ -56,10 +56,10 @@ def main() -> None:
                 if key == "simdiki":
                     return g
                 g = g.merge(acc, on=["yf_symbol", "date"], how="left")
-                v = g["vol_ratio"]
+                v = g["acc_ratio"]
                 if key in ("hacim_ele", "hacim_ikisi"):
                     g = g[~(v < ELE_BELOW)]
-                    v = g["vol_ratio"]
+                    v = g["acc_ratio"]
                 if key in ("hacim_one", "hacim_ikisi"):
                     g = g.assign(quality=g["quality"] + np.where(v >= ONE_ABOVE, BOOST, 0.0))
                 return g
