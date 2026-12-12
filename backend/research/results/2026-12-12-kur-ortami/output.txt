@@ -1,0 +1,16 @@
+BIST simdiki        yıllık % 47.46  düşüş % -29.92  oran 1.586  işlem 1586  ort. 0.57R
+BIST kur_hizli5     yıllık % 34.77  düşüş % -25.37  oran 1.371  işlem 1400  ort. 0.49R
+BIST kur_hizli8     yıllık % 41.35  düşüş % -28.77  oran 1.437  işlem 1510  ort. 0.56R
+BIST kur_sakin      yıllık % 37.55  düşüş % -20.30  oran 1.85  işlem 1113  ort. 0.65R
+      simdiki  kur_hizli5  kur_hizli8  kur_sakin
+2018     -6.4       -10.2        -6.7        2.1
+2019     20.4        18.2        22.4        3.3
+2020    146.4        61.8       140.3       89.6
+2021     10.2        12.5         6.2       23.9
+2022    214.9       194.2       185.2      137.8
+2023     12.2        -7.7        -8.1       38.5
+2024     68.2        66.4        56.1       37.4
+2025     39.5        27.3        41.5       19.6
+2026     26.9        29.5        30.7       29.0
+BIST: kabul edilen yok -> seçilen değişiklik yok
+Bitti (79 sn)

@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-12-abd-hacimli-bosluk",
+ "request": "2026-12-12-abd-hacimli-bosluk.json",
+ "started_at": "2026-12-12T08:41:35Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "bosluklab_test.json"
+ ],
+ "finished_at": "2026-12-12T08:44:21Z",
+ "minutes": 2.8
+}

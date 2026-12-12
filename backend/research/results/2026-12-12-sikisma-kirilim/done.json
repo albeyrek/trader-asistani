@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-12-sikisma-kirilim",
+ "request": "2026-12-12-sikisma-kirilim.json",
+ "started_at": "2026-12-12T08:45:41Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "sikismalab_test.json"
+ ],
+ "finished_at": "2026-12-12T08:50:04Z",
+ "minutes": 4.4
+}
