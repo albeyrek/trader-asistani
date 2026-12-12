@@ -105,7 +105,7 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
              max_closed: int = 40, idle: str = "cash", brake: dict | None = None,
              risk_pct: float = RISK_PCT, max_positions: int = MAX_POSITIONS,
              sector_cap: int | None = None, sector_of: dict[str, str] | None = None,
-             cooldown_days: int = 0, week_cap: int | None = None) -> dict:
+             cooldown_days: int = 0, week_cap: int | None = None, confirm: str | None = None) -> dict:
     """signals: date (liste günü), symbol, yf, entry_low, entry_high, stop, target1, atr, exit_rule (dict|None),
     risk_scale. Günlük adımlarla nakit, pozisyon ve özsermaye izlenir.
     idle: boştaki para "cash" (getirisiz nakit) ya da "index" (gün sonunda endeks fonuna; yeni alım için açılışta
@@ -116,6 +116,8 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
     risk_pct, max_positions: işlem başına risk ve en fazla açık pozisyon (varsayılan: RISK_PCT, MAX_POSITIONS).
     sector_cap: aynı sektörde en fazla bu kadar açık pozisyon (sector_of: yahoo kodu -> sektör).
     cooldown_days: bir hisse stop olunca bu kadar iş günü o hisseye yeniden girilmez.
+    confirm: giriş teyidi. None: bölgeye gelince aynı gün al. "kapanis": bölgeye dokunan günün kapanışı bölgenin altına
+      düşmediyse ertesi gün açılışta al; "yesil": ek olarak o günün mumu yeşil (kapanış > açılış) olmalı.
     week_cap: bir takvim haftasında en fazla bu kadar yeni pozisyon (aynı hafta açılıp birlikte stop olmasın)."""
     idx = _bars(prices, MAIN_INDEX[market])
     if idx is None or signals.empty:
@@ -239,10 +241,16 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
             if cooling(key, d):
                 del pending[key]  # stop sonrası bekleme: bu hisseye şimdilik girilmez
                 continue
-            if (l <= s.entry_high and h >= s.entry_low and not limit_up and len(positions) < max_positions
+            touched = l <= s.entry_high and h >= s.entry_low
+            if confirm and not o_.get("ok") and touched and c >= s.entry_low and (confirm != "yesil" or c > o):
+                o_["ok"] = True  # teyit gün sonunda gelir; alım ertesi gün açılışta
+                touched = False
+            elif confirm:
+                touched = bool(o_.get("ok"))
+            if (touched and not limit_up and len(positions) < max_positions
                     and not sector_full and not week_full
                     and key not in positions):
-                fill = float(min(max(o, s.entry_low), s.entry_high))
+                fill = float(o) if confirm else float(min(max(o, s.entry_low), s.entry_high))
                 risk = fill - s.stop
                 if risk > 0:
                     scale = s.risk_scale if pd.notna(s.risk_scale) else 1.0
