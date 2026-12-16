@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-12-giris-zamanlamasi",
+ "request": "2026-12-12-giris-zamanlamasi.json",
+ "started_at": "2026-12-12T08:09:31Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "entrytiminglab_test.json"
+ ],
+ "finished_at": "2026-12-12T08:12:20Z",
+ "minutes": 2.8
+}

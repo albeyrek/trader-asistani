@@ -112,6 +112,11 @@ export function CandidateCard({ c, quote, riskScale }: { c: Candidate; quote?: Q
           <PlanCell label="Hedef 1 / 2" value={`${f.price(c.target1)} / ${f.price(c.target2)}`} sub={`ödül/risk ${f.num(c.rr, 1)}`} color={t.up} />
         )}
       </View>
+      {entry > c.stop && c.target1 > entry ? (
+        <Text style={[styles.small, { color: t.muted, marginTop: 6 }]}>
+          Giriş bölgesi ortasından: stopa -%{f.num(((entry - c.stop) / entry) * 100, 1)} · {c.exit_rule?.trail ? 'ilk dirence' : 'hedef 1’e'} +%{f.num(((c.target1 - entry) / entry) * 100, 1)} · risk/ödül 1 : {f.num((c.target1 - entry) / (entry - c.stop), 1)}
+        </Text>
+      ) : null}
       {c.exit_note ? (
         <Text style={[styles.small, { color: t.muted, marginTop: 6 }]}>Çıkış kuralı: {c.exit_note}</Text>
       ) : null}
