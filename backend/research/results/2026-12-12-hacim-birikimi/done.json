@@ -1,0 +1,22 @@
+{
+ "id": "2026-12-12-hacim-birikimi",
+ "request": "2026-12-12-hacim-birikimi.json",
+ "started_at": "2026-12-12T08:21:21Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "error",
+ "exit_code": 1,
+ "files": [],
+ "finished_at": "2026-12-12T08:21:47Z",
+ "minutes": 0.4
+}
