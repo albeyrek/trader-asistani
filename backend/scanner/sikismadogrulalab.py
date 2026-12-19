@@ -46,16 +46,16 @@ def check(r: dict, base: dict) -> dict:
     best = max(yrs, key=lambda y: r["years"][y] - base["years"][y]) if yrs else None
     rest = [d[y] for y in yrs if y != best]
     out = {
-        "c1_cagr": r["cagr"] - base["cagr"] >= MIN_CAGR_GAIN,
+        "c1_cagr": bool(r["cagr"] - base["cagr"] >= MIN_CAGR_GAIN),
         "c2_ratio": bool(r["ratio"] is not None and base["ratio"] is not None and r["ratio"] > base["ratio"]),
-        "c3_dd": r["max_dd"] - base["max_dd"] >= -MAX_DD_WORSE,
-        "years_better": round(sum(v > 0 for v in d.values()) / max(len(d), 1), 2),
+        "c3_dd": bool(r["max_dd"] - base["max_dd"] >= -MAX_DD_WORSE),
+        "years_better": float(round(sum(v > 0 for v in d.values()) / max(len(d), 1), 2)),
         "half1_mean_diff": round(float(np.mean(half(2018, 2022))), 2) if half(2018, 2022) else None,
         "half2_mean_diff": round(float(np.mean(half(2023, 2026))), 2) if half(2023, 2026) else None,
         "without_best_year_mean_diff": round(float(np.mean(rest)), 2) if rest else None,
         "best_year": best,
     }
-    out["c4_years"] = out["years_better"] >= MIN_YEARS
+    out["c4_years"] = bool(out["years_better"] >= MIN_YEARS)
     out["c5_halves"] = bool((out["half1_mean_diff"] or -1) > 0 and (out["half2_mean_diff"] or -1) > 0)
     out["c6_robust"] = bool((out["without_best_year_mean_diff"] or -1) > 0)
     out["passes"] = bool(all(out[k] for k in ("c1_cagr", "c2_ratio", "c3_dd", "c4_years", "c5_halves", "c6_robust")))
