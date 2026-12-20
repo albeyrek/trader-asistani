@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-20-bist-canli-stoplar",
+ "request": "2026-12-20-bist-canli-stoplar.json",
+ "started_at": "2026-12-20T18:39:52Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "canlistoplab_test.json"
+ ],
+ "finished_at": "2026-12-20T18:40:15Z",
+ "minutes": 0.4
+}

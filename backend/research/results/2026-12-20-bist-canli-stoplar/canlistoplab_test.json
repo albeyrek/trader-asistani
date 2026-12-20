@@ -1,0 +1,27 @@
+{
+ "closed": 18,
+ "stops": 12,
+ "share_same_day": 0.0,
+ "share_top_sector": 0.25,
+ "top_sectors": {
+  "Elektrik - Doğalgaz Dağıtım": 3,
+  "Bankacılık": 2,
+  "Holdingler": 1
+ },
+ "verdict": "DAĞINIK",
+ "by_exit_day": {
+  "2026-11-03": 1,
+  "2026-11-10": 1,
+  "2026-11-20": 2,
+  "2026-11-23": 1,
+  "2026-11-24": 1,
+  "2026-11-26": 1,
+  "2026-11-27": 1,
+  "2026-12-11": 1,
+  "2026-12-15": 1,
+  "2026-12-18": 2
+ },
+ "test_stop_share_all": 0.836,
+ "test_stop_share_live_period": 1.0,
+ "live_stop_share": 0.667
+}
