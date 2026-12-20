@@ -105,7 +105,8 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
              max_closed: int = 40, idle: str = "cash", brake: dict | None = None,
              risk_pct: float = RISK_PCT, max_positions: int = MAX_POSITIONS,
              sector_cap: int | None = None, sector_of: dict[str, str] | None = None,
-             cooldown_days: int = 0, week_cap: int | None = None, confirm: str | None = None) -> dict:
+             cooldown_days: int = 0, week_cap: int | None = None, confirm: str | None = None,
+             fill_worst: bool = False) -> dict:
     """signals: date (liste günü), symbol, yf, entry_low, entry_high, stop, target1, atr, exit_rule (dict|None),
     risk_scale. Günlük adımlarla nakit, pozisyon ve özsermaye izlenir.
     idle: boştaki para "cash" (getirisiz nakit) ya da "index" (gün sonunda endeks fonuna; yeni alım için açılışta
@@ -118,6 +119,7 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
     cooldown_days: bir hisse stop olunca bu kadar iş günü o hisseye yeniden girilmez.
     confirm: giriş teyidi. None: bölgeye gelince aynı gün al. "kapanis": bölgeye dokunan günün kapanışı bölgenin altına
       düşmediyse ertesi gün açılışta al; "yesil": ek olarak o günün mumu yeşil (kapanış > açılış) olmalı.
+    fill_worst: dolum her zaman giriş bölgesinin üst sınırından (sağlamlık testi: kötü dolum).
     week_cap: bir takvim haftasında en fazla bu kadar yeni pozisyon (aynı hafta açılıp birlikte stop olmasın)."""
     idx = _bars(prices, MAIN_INDEX[market])
     if idx is None or signals.empty:
@@ -250,7 +252,8 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
             if (touched and not limit_up and len(positions) < max_positions
                     and not sector_full and not week_full
                     and key not in positions):
-                fill = float(o) if confirm else float(min(max(o, s.entry_low), s.entry_high))
+                fill = (float(s.entry_high) if fill_worst else float(o) if confirm
+                        else float(min(max(o, s.entry_low), s.entry_high)))
                 risk = fill - s.stop
                 if risk > 0:
                     scale = s.risk_scale if pd.notna(s.risk_scale) else 1.0
