@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 import requests
 
-from . import events, levels, views
+from . import events, levels, squeeze, views
 from .config import HTTP_HEADERS, WORKER_URL
 from .sectors import agenda_sector
 from .patterns import PIVOT_K, Pivots
@@ -39,6 +39,9 @@ BEAR_MIN_RS = 85          # zayıf/ayı piyasada sadece en güçlüler...
 # verdi (+0,8R; boğada +0,5R). Liste sınırı ve pozisyon çarpanı düşüşü azalttığı için iki piyasada da kalıyor.
 # (liste+çarpan+RS85: yıllık %41,5, düşüş %29,4 -> liste+çarpan: %45,5, düşüş %28,2; ABD'de filtre zararsız)
 BEAR_MIN_RS_MARKETS = {"US"}
+# ABD'de oynaklığı sıkışmış adaylar sıralamada öne alınır (abdlab, 20 Aralık 2026: yıllık %-2,0 -> %+7,8, düşüş %-44 -> %-36,
+# yılların çoğunda iyi, komşu eşikler de geçti; eşit puanlılar sembole göre sıralanır). BIST'te işe yaramadı.
+SQUEEZE_BOOST_MARKETS = {"US"}
 MIN_EXP_R = 0.05          # öğrenen model güvenilirse: beklenen getirisi bundan düşük aday listeye girmez
 RANK_MIN_SHARE = 0.8      # şampiyon model adayların en az bu kadarını puanlayabiliyorsa sıralar
 FORM_WEEKS_TEXT = "8 haftada"
@@ -446,6 +449,7 @@ def candidates(scan: pd.DataFrame, prices: pd.DataFrame, overview: dict, side: "
                 c["exit_rule"] = exit_rule
                 c["exit_note"] = exit_note
             c["quality"] = _quality(r, plan, checks)
+            c["squeeze"] = bool(market in SQUEEZE_BOOST_MARKETS and squeeze.is_squeezed(daily))
             rows.append(c)
         min_rs = BEAR_MIN_RS if regime["label"] in ("Zayıf", "Ayı") and market in BEAR_MIN_RS_MARKETS else MIN_RS
         rejected = 0
@@ -465,7 +469,11 @@ def candidates(scan: pd.DataFrame, prices: pd.DataFrame, overview: dict, side: "
             rows.sort(key=champ_key)
             eligible = [c for c in rows if c["rs_rating"] >= min_rs]
         else:
-            rows.sort(key=lambda c: -c["quality"])
+            if market in SQUEEZE_BOOST_MARKETS:
+                rows.sort(key=lambda c: c["symbol"], reverse=True)  # eşit puan: belirlenimli (testteki gibi)
+                rows.sort(key=lambda c: (not c["squeeze"], -c["quality"]))
+            else:
+                rows.sort(key=lambda c: -c["quality"])
             eligible = [c for c in rows if c["rs_rating"] >= min_rs]
         picked = eligible[:limit]
         # Yakın takip: planı olan ama bugün seçilmeyenler (zayıf piyasada göreli gücü yetmeyenler ya da sıra dışı kalanlar)

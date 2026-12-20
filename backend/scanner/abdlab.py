@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 
 from . import featlab
-from .sikismalab import FEATS, feats
+from .squeeze import FEATS, feats
 
 NEIGHBORS = {"e25": [], "e30": [], "e35": [], "rejim_mola": []}
 LIMITS = {"e25": 0.25, "e30": 0.30, "e35": 0.35}
