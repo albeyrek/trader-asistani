@@ -51,16 +51,16 @@ def passes(r: dict, base_r: dict) -> dict:
     yrs = [y for y in r["years"] if y in base_r["years"]]
     diff = {y: r["years"][y] - base_r["years"][y] for y in yrs}
     better_share = sum(v > 0 for v in diff.values()) / max(len(yrs), 1)
-    half = lambda ys: (np.prod([1 + r["years"][y] / 100 for y in ys]) > np.prod([1 + base_r["years"][y] / 100 for y in ys]))  # noqa: E731
+    half = lambda ys: bool(np.prod([1 + r["years"][y] / 100 for y in ys]) > np.prod([1 + base_r["years"][y] / 100 for y in ys]))  # noqa: E731
     h1 = [y for y in yrs if y <= "2022"]
     h2 = [y for y in yrs if y > "2022"]
     best = max(diff, key=diff.get) if diff else None
     rest = [y for y in yrs if y != best]
     out = {
-        "cagr": r["cagr"] - base_r["cagr"] >= 3.0,
+        "cagr": bool(r["cagr"] - base_r["cagr"] >= 3.0),
         "ratio": bool(r["ratio"] is not None and base_r["ratio"] is not None and r["ratio"] > base_r["ratio"]),
-        "dd": r["max_dd"] - base_r["max_dd"] >= -2.0,
-        "years": better_share >= 0.6,
+        "dd": bool(r["max_dd"] - base_r["max_dd"] >= -2.0),
+        "years": bool(better_share >= 0.6),
         "halves": bool(h1 and h2 and half(h1) and half(h2)),
         "without_best": bool(rest and half(rest)),
     }
