@@ -1,0 +1,63 @@
+US simdiki  yıllık % -2.48  düşüş % -53.82  oran -0.046  işlem 1006  ort. -0.02R
+US e20      yıllık %  2.80  düşüş % -40.31  oran 0.069  işlem 1002  ort. 0.1R
+US e25      yıllık %  2.02  düşüş % -49.44  oran 0.041  işlem 993  ort. 0.07R
+US e30      yıllık %  7.44  düşüş % -30.83  oran 0.241  işlem 998  ort. 0.12R
+      simdiki   e20   e25   e30
+2018    -10.9  -1.5  -1.5   8.6
+2019     10.1 -13.0   6.1   9.7
+2020     15.5  55.9  68.0  74.8
+2021     -4.6 -17.2 -16.1  -1.0
+2022    -26.7 -19.4 -21.5 -18.4
+2023     -0.4  19.0  25.4   8.2
+2024     -8.1  10.4 -13.8  -2.6
+2025     11.8  18.4  26.8  25.6
+2026     -1.6  -7.7 -24.5 -14.7
+{
+ "e20": {
+  "c1_cagr": true,
+  "c2_ratio": true,
+  "c3_dd": true,
+  "years_better": 0.67,
+  "half1_mean_diff": 4.28,
+  "half2_mean_diff": 9.6,
+  "without_best_year_mean_diff": 2.42,
+  "best_year": "2020",
+  "c4_years": true,
+  "c5_halves": true,
+  "c6_robust": true,
+  "passes": true,
+  "weak_pass": true
+ },
+ "e25": {
+  "c1_cagr": true,
+  "c2_ratio": true,
+  "c3_dd": true,
+  "years_better": 0.56,
+  "half1_mean_diff": 10.32,
+  "half2_mean_diff": 3.05,
+  "without_best_year_mean_diff": 1.41,
+  "best_year": "2020",
+  "c4_years": false,
+  "c5_halves": true,
+  "c6_robust": true,
+  "passes": false,
+  "weak_pass": true
+ },
+ "e30": {
+  "c1_cagr": true,
+  "c2_ratio": true,
+  "c3_dd": true,
+  "years_better": 0.78,
+  "half1_mean_diff": 18.06,
+  "half2_mean_diff": 3.7,
+  "without_best_year_mean_diff": 5.72,
+  "best_year": "2020",
+  "c4_years": true,
+  "c5_halves": true,
+  "c6_robust": true,
+  "passes": true,
+  "weak_pass": true
+ }
+}
+US: seçilen değişiklik yok
+Bitti (241 sn)

@@ -1,0 +1,129 @@
+{
+ "generated_at": "2026-12-19T08:48:02.753743+00:00",
+ "variants": {
+  "simdiki": {
+   "cagr": -2.48,
+   "max_dd": -53.82,
+   "ratio": -0.046,
+   "trades": 1006,
+   "avg_r": -0.02,
+   "brake_buys": 0,
+   "years": {
+    "2018": -10.9,
+    "2019": 10.1,
+    "2020": 15.5,
+    "2021": -4.6,
+    "2022": -26.7,
+    "2023": -0.4,
+    "2024": -8.1,
+    "2025": 11.8,
+    "2026": -1.6
+   }
+  },
+  "e20": {
+   "cagr": 2.8,
+   "max_dd": -40.31,
+   "ratio": 0.069,
+   "trades": 1002,
+   "avg_r": 0.1,
+   "brake_buys": 0,
+   "years": {
+    "2018": -1.5,
+    "2019": -13.0,
+    "2020": 55.9,
+    "2021": -17.2,
+    "2022": -19.4,
+    "2023": 19.0,
+    "2024": 10.4,
+    "2025": 18.4,
+    "2026": -7.7
+   }
+  },
+  "e25": {
+   "cagr": 2.02,
+   "max_dd": -49.44,
+   "ratio": 0.041,
+   "trades": 993,
+   "avg_r": 0.07,
+   "brake_buys": 0,
+   "years": {
+    "2018": -1.5,
+    "2019": 6.1,
+    "2020": 68.0,
+    "2021": -16.1,
+    "2022": -21.5,
+    "2023": 25.4,
+    "2024": -13.8,
+    "2025": 26.8,
+    "2026": -24.5
+   }
+  },
+  "e30": {
+   "cagr": 7.44,
+   "max_dd": -30.83,
+   "ratio": 0.241,
+   "trades": 998,
+   "avg_r": 0.12,
+   "brake_buys": 0,
+   "years": {
+    "2018": 8.6,
+    "2019": 9.7,
+    "2020": 74.8,
+    "2021": -1.0,
+    "2022": -18.4,
+    "2023": 8.2,
+    "2024": -2.6,
+    "2025": 25.6,
+    "2026": -14.7
+   }
+  }
+ },
+ "checks": {
+  "e20": {
+   "c1_cagr": true,
+   "c2_ratio": true,
+   "c3_dd": true,
+   "years_better": 0.67,
+   "half1_mean_diff": 4.28,
+   "half2_mean_diff": 9.6,
+   "without_best_year_mean_diff": 2.42,
+   "best_year": "2020",
+   "c4_years": true,
+   "c5_halves": true,
+   "c6_robust": true,
+   "passes": true,
+   "weak_pass": true
+  },
+  "e25": {
+   "c1_cagr": true,
+   "c2_ratio": true,
+   "c3_dd": true,
+   "years_better": 0.56,
+   "half1_mean_diff": 10.32,
+   "half2_mean_diff": 3.05,
+   "without_best_year_mean_diff": 1.41,
+   "best_year": "2020",
+   "c4_years": false,
+   "c5_halves": true,
+   "c6_robust": true,
+   "passes": false,
+   "weak_pass": true
+  },
+  "e30": {
+   "c1_cagr": true,
+   "c2_ratio": true,
+   "c3_dd": true,
+   "years_better": 0.78,
+   "half1_mean_diff": 18.06,
+   "half2_mean_diff": 3.7,
+   "without_best_year_mean_diff": 5.72,
+   "best_year": "2020",
+   "c4_years": true,
+   "c5_halves": true,
+   "c6_robust": true,
+   "passes": true,
+   "weak_pass": true
+  }
+ },
+ "chosen": null
+}

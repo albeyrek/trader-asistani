@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-19-sikisma-abd-dogrulama-2",
+ "request": "2026-12-19-sikisma-abd-dogrulama-2.json",
+ "started_at": "2026-12-19T08:43:59Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "sikismadogrulalab_test.json"
+ ],
+ "finished_at": "2026-12-19T08:48:02Z",
+ "minutes": 4.0
+}
