@@ -19,7 +19,8 @@ from .drawdown import summary
 BOOST = 1000.0
 
 
-def run(adjusts: dict, markets: tuple, neighbors: dict, name: str) -> None:
+def run(adjusts: dict, markets: tuple, neighbors: dict, name: str, base=None, decide=None) -> None:
+    """base: tüm seçeneklere (ve "simdiki"ye) uygulanan ortak düzenleme (ör. eşit puan sıralaması); decide: özel karar işlevi."""
     t0 = time.time()
     entrylab.NEIGHBORS = {**entrylab.NEIGHBORS, **neighbors}
     prices, _ = paper.backtest_signals()
@@ -29,7 +30,9 @@ def run(adjusts: dict, markets: tuple, neighbors: dict, name: str) -> None:
     for market in markets:
         rows = {}
         for key in ["simdiki", *adjusts]:
-            adj = None if key == "simdiki" else (lambda g, m, f=adjusts[key]: f(g, prices))
+            def adj(g, m, f=None if key == "simdiki" else adjusts[key]):
+                g = base(g, m) if base else g
+                return f(g, prices) if f else g
             _, inputs = paper.backtest_signals(adjust=adj)
             res = paper.simulate(inputs[market][0], prices, market, start=paper.BACKTEST_START,
                                  **paper._sim_kwargs(market, smap))
@@ -37,7 +40,7 @@ def run(adjusts: dict, markets: tuple, neighbors: dict, name: str) -> None:
             r = rows[key]
             print(f"{market} {key:14} yıllık %{r['cagr']:6.2f}  düşüş %{r['max_dd']:7.2f}  oran {r['ratio']}  "
                   f"işlem {r['trades']}  ort. {r['avg_r']}R", flush=True)
-        dec = entrylab.decide(rows)
+        dec = (decide or entrylab.decide)(rows)
         out["markets"][market] = {"variants": rows, **dec}
         print(pd.DataFrame({k: v["years"] for k, v in rows.items()}).to_string(), flush=True)
         print(f"{market}: kabul edilen {dec['passed'] or 'yok'} -> seçilen {dec['chosen'] or 'değişiklik yok'}", flush=True)

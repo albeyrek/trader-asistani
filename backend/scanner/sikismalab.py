@@ -12,21 +12,11 @@ Kabul (featlab): exitlab.better şartı, yılların >= %60'ında şimdikinden iy
 (one <-> ikisi, ele <-> ikisi).
 """
 import numpy as np
-import pandas as pd
 
 from . import featlab
 
-FEATS = ["atr_rank", "band_rank"]
+from .squeeze import FEATS, feats  # noqa: F401
 NEIGHBORS = {"sikisma_one": ["sikisma_ikisi"], "sikisma_ele": ["sikisma_ikisi"], "sikisma_ikisi": ["sikisma_ele", "sikisma_one"]}
-
-
-def feats(b: pd.DataFrame) -> pd.DataFrame:
-    pc = b["close"].shift()
-    tr = pd.concat([b["high"] - b["low"], (b["high"] - pc).abs(), (b["low"] - pc).abs()], axis=1).max(axis=1)
-    natr = tr.rolling(14, min_periods=14).mean() / b["close"]
-    band = (b["high"].rolling(20, min_periods=20).max() - b["low"].rolling(20, min_periods=20).min()) / b["close"]
-    rank = lambda s: s.rolling(120, min_periods=100).rank(pct=True)  # noqa: E731
-    return pd.DataFrame({"atr_rank": rank(natr), "band_rank": rank(band)})
 
 
 def make(kind):
