@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-20-bist-saglamlik",
+ "request": "2026-12-20-bist-saglamlik.json",
+ "started_at": "2026-12-20T18:40:15Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "sagliklab_test.json"
+ ],
+ "finished_at": "2026-12-20T18:42:00Z",
+ "minutes": 1.7
+}

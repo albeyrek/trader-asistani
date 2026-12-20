@@ -1,0 +1,17 @@
+BIST simdiki     yıllık % 40.41  (2020 ve 2022 çıkarılınca %18.63)  düşüş % -30.91  oran 1.307  işlem 1595  ort. 0.56R
+BIST maliyet2x   yıllık % 32.23  (2020 ve 2022 çıkarılınca %12.26)  düşüş % -33.63  oran 0.958  işlem 1597  ort. 0.55R
+BIST maliyet3x   yıllık % 25.90  (2020 ve 2022 çıkarılınca %6.72)  düşüş % -34.24  oran 0.756  işlem 1594  ort. 0.54R
+BIST kotu_dolum  yıllık % 23.63  (2020 ve 2022 çıkarılınca %4.84)  düşüş % -32.59  oran 0.725  işlem 1621  ort. 0.38R
+BIST ikisi       yıllık % 18.66  (2020 ve 2022 çıkarılınca %0.51)  düşüş % -33.16  oran 0.563  işlem 1625  ort. 0.37R
+      simdiki  maliyet2x  maliyet3x  kotu_dolum  ikisi
+2018     -6.8      -10.4      -13.9       -10.4  -13.5
+2019     13.4        6.3       -0.5         2.8   -5.0
+2020    136.0      124.8      115.2       108.1   99.6
+2021      2.5       -3.2       -4.0        -3.4   -3.7
+2022    168.0      141.9      131.9       130.6  124.0
+2023     12.4        4.0        0.4        -1.9   -5.8
+2024     56.3       45.1       40.7        30.6   25.1
+2025     37.0       26.9       17.1         9.3    4.4
+2026     26.8       27.3       15.9        11.7    6.4
+{'a_2020_2022_cikarilinca_yillik>=10': True, 'b_maliyet2x_yillik>=30': True, 'c_kotu_dolum_yillik>=25': False} -> KIRILGAN
+Bitti (104 sn)

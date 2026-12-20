@@ -1,0 +1,22 @@
+          date symbol                       sector     setup regime   status     r   exit_date
+0   2026-10-30  USHOL                   Holdingler  pullback    Ayı     stop -1.00  2026-11-03
+1   2026-10-30  RYSAS           Ulaştırma-Lojistik     trend    Ayı   target  1.48  2026-11-04
+2   2026-11-02  MERCN                Kimyasal Ürün     trend    Ayı  timeout  1.32  2026-11-30
+3   2026-11-02   DOCO           Ulaştırma-Lojistik  pullback    Ayı  timeout  0.42  2026-11-30
+4   2026-11-03  KLSYN                      Mobilya  pullback    Ayı   target  0.92  2026-11-19
+5   2026-11-05  GARAN                   Bankacılık  breakout    Ayı  timeout  0.17  2026-12-03
+6   2026-11-05  PCILT                        Medya  pullback    Ayı     stop -1.00  2026-11-10
+7   2026-11-09  ENERY  Elektrik - Doğalgaz Dağıtım     trend    Ayı  timeout  0.67  2026-12-07
+8   2026-11-09  YKBNK                   Bankacılık  breakout    Ayı     stop -1.00  2026-11-24
+9   2026-11-09  AHGAZ  Elektrik - Doğalgaz Dağıtım  pullback    Ayı     stop -1.00  2026-11-26
+10  2026-11-11  VAKBN                   Bankacılık     trend    Ayı     stop -1.00  2026-11-27
+11  2026-11-12  KRGYO                          GYO     trend    Ayı     stop -1.00  2026-11-20
+12  2026-11-13  GMTAS          Perakande - Ticaret     trend    Ayı     stop -1.00  2026-11-20
+13  2026-11-13  MPARK               Sağlık ve İlaç  breakout    Ayı     stop -1.00  2026-11-23
+14  2026-11-20  AKFIS              İnşaat- Taahhüt  pullback    Ayı     stop -0.70  2026-12-15
+15  2026-12-01  TUPRS                       Petrol  pullback    Ayı     stop -1.00  2026-12-11
+16  2026-12-08  ENERY  Elektrik - Doğalgaz Dağıtım  breakout    Ayı     stop -0.39  2026-12-18
+17  2026-12-14  AHGAZ  Elektrik - Doğalgaz Dağıtım  pullback    Ayı     stop -0.81  2026-12-18
+stop sayısı 12 / kapanan 18 | aynı çıkış gününde >=3 stop payı 0.0 | en kalabalık sektör payı 0.25 {'Elektrik - Doğalgaz Dağıtım': 3, 'Bankacılık': 2, 'Holdingler': 1} -> DAĞINIK
+stoplar çıkış gününe göre: {'2026-11-03': 1, '2026-11-10': 1, '2026-11-20': 2, '2026-11-23': 1, '2026-11-24': 1, '2026-11-26': 1, '2026-11-27': 1, '2026-12-11': 1, '2026-12-15': 1, '2026-12-18': 2}
+test stop oranı: tüm dönem 0.836 (n=1595), canlı dönemle aynı tarihler 1.0 (n=5, ort. R -0.84); canlı stop oranı 0.667 (n=18, ort. R -0.33)
