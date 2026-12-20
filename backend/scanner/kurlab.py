@@ -10,7 +10,6 @@ kur. Yalnızca BIST, canlı kurallar ve portföy düzeni aynen; seçenekler:
 Kabul (featlab): exitlab.better şartı, yılların >= %60'ında şimdikinden iyi, komşu seçenek de iyi
 (hizli5 <-> hizli8; kur_sakin komşusuz).
 """
-import pandas as pd
 
 from . import featlab
 
