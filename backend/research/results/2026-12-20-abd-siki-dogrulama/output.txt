@@ -1,0 +1,47 @@
+US simdiki        yıllık % -1.30  düşüş % -44.41  oran -0.029  işlem 978  ort. 0.01R
+US e25            yıllık %  3.65  düşüş % -46.20  oran 0.079  işlem 998  ort. 0.09R
+US e30            yıllık %  8.72  düşüş % -32.46  oran 0.269  işlem 982  ort. 0.12R
+US e35            yıllık % 10.54  düşüş % -32.89  oran 0.32  işlem 1011  ort. 0.15R
+US rejim_mola     yıllık % -2.96  düşüş % -53.60  oran -0.055  işlem 893  ort. -0.02R
+      simdiki   e25   e30   e35  rejim_mola
+2018    -12.4   0.7   6.9  -1.7        -8.8
+2019      1.4   7.3  10.6  17.4        11.0
+2020     16.1  66.6  59.2  58.3        14.3
+2021      1.2 -10.7   2.4  -3.1         5.0
+2022    -27.4 -22.3 -19.3 -19.6       -25.5
+2023      0.0  21.0   9.1  15.0        -2.3
+2024      3.8 -16.7  13.9  18.5       -12.3
+2025     18.9  16.0  11.3  46.1         3.6
+2026     -4.9  -5.6  -1.7 -13.5        -4.8
+US: kabul edilen ['e30', 'e35'] -> seçilen değişiklik yok
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/trader-asistani/trader-asistani/backend/scanner/abdlab.py", line 96, in <module>
+    main()
+  File "/home/runner/work/trader-asistani/trader-asistani/backend/scanner/abdlab.py", line 92, in main
+    featlab.run(adjusts, ("US",), NEIGHBORS, "abdlab", base=base, decide=decide)
+  File "/home/runner/work/trader-asistani/trader-asistani/backend/scanner/featlab.py", line 48, in run
+    out_file.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  [Previous line repeated 3 more times]
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool is not JSON serializable

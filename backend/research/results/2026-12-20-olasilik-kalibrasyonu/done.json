@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-20-olasilik-kalibrasyonu",
+ "request": "2026-12-20-olasilik-kalibrasyonu.json",
+ "started_at": "2026-12-20T18:15:01Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "kalibrasyonlab_test.json"
+ ],
+ "finished_at": "2026-12-20T18:15:20Z",
+ "minutes": 0.3
+}

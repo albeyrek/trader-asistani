@@ -1,0 +1,22 @@
+{
+ "id": "2026-12-20-abd-siki-dogrulama",
+ "request": "2026-12-20-abd-siki-dogrulama.json",
+ "started_at": "2026-12-20T18:10:54Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "error",
+ "exit_code": 1,
+ "files": [],
+ "finished_at": "2026-12-20T18:15:01Z",
+ "minutes": 4.1
+}
