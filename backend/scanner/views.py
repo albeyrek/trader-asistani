@@ -169,9 +169,10 @@ def stock_detail(r: pd.Series, daily: pd.DataFrame, weekly: pd.DataFrame, news: 
     perf = levels.performance(daily)
     detail["levels_daily"] = lv_daily
     detail["levels_weekly"] = lv_weekly
+    detail["levels_all"] = levels.combined_levels(daily, lv_daily, lv_weekly)  # günlük + haftalık birlikte
     detail["performance"] = perf
     detail["insights"] = levels.insights(lv_daily, lv_weekly, perf, float(r["close"]),
-                                         float(r["high_52w"]), float(r["low_52w"]))
+                                         float(r["high_52w"]), float(r["low_52w"]), detail["levels_all"])
     note = events.event_note(event)
     if note:
         detail["insights"].insert(0, note)
