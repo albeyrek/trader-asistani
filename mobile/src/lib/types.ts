@@ -706,6 +706,19 @@ export interface PaperReport {
 
 // ------------------------------------------------------------------ ABD strateji araştırması (backend/scanner/us_strategy.py)
 
+export interface ReversalItem {
+  symbol: string; yf: string; name: string; signal_date: string; entry_low: number; entry_high: number; stop: number; target: number;
+  rr: number; last: number; risk_pct: number; status: 'bölgede' | 'bölgenin üstünde' | 'bölgenin altında';
+}
+export interface ReversalList { date: string; test: { avg_r: number; trades: number }; items: ReversalItem[] }
+export interface BistLongTerm {
+  strategy: string; date: string; in_market: boolean; index_close: number; index_ma200: number;
+  holdings: { symbol: string; name: string; to_high_pct: number; mom_pct: number | null }[];
+  forward: { start: string; end: string; return_pct: number; index_return_pct: number; curve: [string, number, number][] } | null;
+}
+/** Deneysel listeler (backend/scanner/radar.py): dönüş radarı ve BIST uzun vade */
+export interface Radar { generated_at: string; reversal: Partial<Record<Market, ReversalList>>; bist_longterm: BistLongTerm | null }
+
 export interface UsStrategyStats {
   desc: string;
   cagr: number;

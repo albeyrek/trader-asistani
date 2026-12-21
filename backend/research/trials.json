@@ -1,6 +1,6 @@
 {
- "experiments": 20,
- "variants": 88,
+ "experiments": 23,
+ "variants": 97,
  "items": [
   {
    "id": "2026-12-12-abd-hacimli-bosluk",
@@ -91,6 +91,21 @@
    "id": "2026-12-21-rr3-filtresi",
    "title": "Risk/ödül en az 3 filtresi",
    "variants": 8
+  },
+  {
+   "id": "2026-12-22-bist-uzun-vade",
+   "title": "BIST uzun vade: aylık momentum / zirveye yakınlık portföyü endeksi geçiyor mu?",
+   "variants": 1
+  },
+  {
+   "id": "2026-12-22-erken-giris-bist-2",
+   "title": "Erken giriş (zirve yorgunluğu) - BIST",
+   "variants": 7
+  },
+  {
+   "id": "2026-12-22-erken-giris-bist",
+   "title": "Erken giriş (zirve yorgunluğu) - BIST",
+   "variants": 1
   },
   {
    "id": "2026-12-22-lambdarank-adayi-2",

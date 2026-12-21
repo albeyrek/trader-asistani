@@ -9,6 +9,7 @@ import { ExitsCard } from '@/components/ExitsCard';
 import { HealthBanner } from '@/components/HealthBanner';
 import { ModelCard } from '@/components/ModelCard';
 import { PaperCard } from '@/components/PaperCard';
+import { LongTermCard, ReversalCard } from '@/components/ExperimentCards';
 import { UsStrategyCard } from '@/components/UsStrategyCard';
 import { Card, Chip, Segmented, StateView } from '@/components/ui';
 import { useApi } from '@/lib/api';
@@ -19,7 +20,7 @@ import { useSettings } from '@/lib/settings';
 import { regimeColors, useTheme } from '@/lib/theme';
 import type {
   Agenda, AssistantData, AssistantMarket, AssistantScore, AssistantScoreMarket, ExitsReport, Health, Market, ModelMeta, PaperReport, PaperResult,
-  StockSummary,
+  Radar, StockSummary,
   TradeStatus,
   UsStrategy,
 } from '@/lib/types';
@@ -40,6 +41,7 @@ export default function AssistantScreen() {
   const paperRep = useApi<PaperReport>('/api/paper');
   const health = useApi<Health>('/api/health');
   const usStrat = useApi<UsStrategy>(market === 'US' ? '/api/us_strategy' : null);
+  const radar = useApi<Radar>('/api/radar');
   const mk = data?.markets[market];
   const quotes = useQuotes(mk?.candidates ?? []);
 
@@ -74,6 +76,8 @@ export default function AssistantScreen() {
           {mk.candidates.map((c) => (
             <CandidateCard key={c.symbol} c={c} quote={quotes[quoteKey(c.symbol, c.market)]} riskScale={mk.risk_scale} />
           ))}
+          <ReversalCard data={radar.data?.reversal?.[market]} market={market} />
+          {market === 'BIST' ? <LongTermCard data={radar.data?.bist_longterm} /> : null}
           <RadarCard mk={mk} />
           <Pressable
             onPress={() => router.push('/timemachine')}

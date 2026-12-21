@@ -180,6 +180,12 @@ def export(out: Path) -> None:
         })
     except Exception as exc:  # araştırma çıktısı ana dışa aktarmayı durdurmasın
         print(f"  ! ABD strateji çıktısı: {exc!r}")
+    # Deneysel listeler (asıl adaylardan ayrı): dönüş radarı (CHoCH) ve BIST uzun vade (scanner/radar.py)
+    try:
+        from . import radar
+        _write(data / "radar.json", radar.build(all_prices, scan))
+    except Exception as exc:  # deneysel çıktı ana dışa aktarmayı durdurmasın
+        print(f"  ! deneysel listeler: {exc!r}")
     # Çıkış kuralları karşılaştırması (haftalık öğrenmede güncellenir: scanner/exits.py)
     if exits_rep:
         rep = exits_rep
