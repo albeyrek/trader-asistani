@@ -16,6 +16,24 @@
    "review_on": "2027-02-15",
    "revert_if": "8 hafta sonra işaretli adayların canlı ortalama R'si 0,065'in (test 0,13R'nin yarısı) altındaysa ya da işaretsiz adaylardan kötüyse geri alma önerilir (en az 15 sonuçlanan işaretli işlem şartıyla)",
    "live_source": "assistant_score.json -> US.squeeze (flagged_avg_r, other_avg_r)"
+  },
+  {
+   "id": "bist-uzun-hi52",
+   "title": "BIST uzun vade (deneysel): 52 hafta zirvesine en yakın 20 hisse + endeks trend filtresi",
+   "adopted": "2026-12-22",
+   "market": "BIST",
+   "test": {
+    "annual_return_pct": 36.73,
+    "index_annual_return_pct": 28.42,
+    "max_dd_pct": -38.0,
+    "index_max_dd_pct": -25.5,
+    "source": "research/reports/2026-12-22-erken-uzun.md",
+    "passed_acceptance": false
+   },
+   "review_after_weeks": 8,
+   "review_on": "2027-02-16",
+   "revert_if": "8 hafta sonra canlı getiri XU100'ün altındaysa ya da en büyük düşüş endeksin 5 puandan fazla altındaysa listeyi kaldır",
+   "live_source": "radar.json -> bist_longterm.forward"
   }
  ]
 }

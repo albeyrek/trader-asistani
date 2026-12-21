@@ -1,0 +1,19 @@
+mom_20_trend   yıllık % 18.32 (endeks %28.42)  düşüş % -60.7  Sharpe 0.66  yılları geçme 3/9  [3 sn]
+mom_10_trend   yıllık % 14.48 (endeks %28.42)  düşüş % -71.9  Sharpe 0.58  yılları geçme 4/9  [3 sn]
+mom_50_trend   yıllık % 24.10 (endeks %28.42)  düşüş % -48.3  Sharpe 0.82  yılları geçme 3/9  [3 sn]
+hi52_20_trend  yıllık % 36.73 (endeks %28.42)  düşüş % -38.0  Sharpe 1.09  yılları geçme 7/9  [3 sn]
+mom_20         yıllık % 19.85 (endeks %28.42)  düşüş % -79.5  Sharpe 0.67  yılları geçme 4/9  [3 sn]
+index_trend    yıllık % 20.63 (endeks %28.42)  düşüş % -30.3  Sharpe 0.8  yılları geçme 2/9  [3 sn]
+index          yıllık % 28.42 (endeks %28.42)  düşüş % -25.5  Sharpe 0.98  yılları geçme 0/9  [3 sn]
+momentum: {'yillik_+3': False, 'sharpe_+0.1': False, 'dusus_en_cok_5_kotu': False, 'yillarin_%60': False, 'iki_yari': False, 'maliyet2x_yillik_+3': False} komşu yıllık +3: [False, False] -> GEÇMEDİ
+zirve: {'yillik_+3': True, 'sharpe_+0.1': True, 'dusus_en_cok_5_kotu': False, 'yillarin_%60': True, 'iki_yari': True, 'maliyet2x_yillik_+3': False} komşu yıllık +3: [] -> GEÇMEDİ
+2018 {'mom_20_trend': -5.5, 'hi52_20_trend': -5.4, 'index': -21.2}
+2019 {'mom_20_trend': 10.2, 'hi52_20_trend': 17.9, 'index': 25.4}
+2020 {'mom_20_trend': 18.7, 'hi52_20_trend': 33.5, 'index': 29.1}
+2021 {'mom_20_trend': -10.8, 'hi52_20_trend': 20.6, 'index': 25.8}
+2022 {'mom_20_trend': 127.9, 'hi52_20_trend': 242.9, 'index': 196.6}
+2023 {'mom_20_trend': 55.1, 'hi52_20_trend': 60.8, 'index': 35.6}
+2024 {'mom_20_trend': 17.2, 'hi52_20_trend': 40.4, 'index': 31.6}
+2025 {'mom_20_trend': 44.5, 'hi52_20_trend': 16.3, 'index': 14.6}
+2026 {'mom_20_trend': -31.2, 'hi52_20_trend': 3.3, 'index': -2.2}
+Bitti (3 sn)
