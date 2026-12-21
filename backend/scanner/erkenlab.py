@@ -12,6 +12,8 @@ Kabul (aile için asıl seçenek hepsini, komşu ilk dört şartı geçmeli; abd
 oranı yüksek; en büyük düşüş en çok 2 puan kötü; yılların >= %60'ında şimdikinden iyi; iki yarıda da (2018-2022, 2023-2026) iyi; en iyi yıl
 çıkarılınca da iyi. Geçen aile canlıya alınabilir (ayrı PR). Bu, çoklu test nedeniyle (trials.json) sıkı tutulan şarttır.
 """
+import sys
+
 import numpy as np
 
 from . import featlab, squeeze
@@ -47,15 +49,16 @@ def decide(rows: dict) -> dict:
 def main() -> None:
     from . import paper
     prices, _ = paper.backtest_signals()
-    us = prices[~prices["yf_symbol"].str.endswith(".IS")]
+    markets = tuple(sys.argv[1:]) or ("BIST", "US")  # piyasalar ayrı ayrı çalıştırılabilir (önbellekte ABD verisi yoksa)
     sq = make_squeeze("e30")
-    sq.cache = featlab.per_symbol(us, squeeze.feats, squeeze.FEATS)
+    if "US" in markets:
+        sq.cache = featlab.per_symbol(prices[~prices["yf_symbol"].str.endswith(".IS")], squeeze.feats, squeeze.FEATS)
 
     def base(g, m):
         g = tiebreak(g, m)
         return sq(g, prices) if m == "US" else g
 
-    featlab.run({k: make(k) for k in VARIANTS}, ("BIST", "US"), NEIGHBORS, "erkenlab", base=base, decide=decide)
+    featlab.run({k: make(k) for k in VARIANTS}, markets, NEIGHBORS, "erkenlab", base=base, decide=decide)
 
 
 if __name__ == "__main__":
