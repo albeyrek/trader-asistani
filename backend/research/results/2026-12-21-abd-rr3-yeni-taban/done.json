@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-21-abd-rr3-yeni-taban",
+ "request": "2026-12-21-abd-rr3-yeni-taban.json",
+ "started_at": "2026-12-21T15:08:15Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "abdrrlab_test.json"
+ ],
+ "finished_at": "2026-12-21T15:10:54Z",
+ "minutes": 2.6
+}

@@ -1,0 +1,33 @@
+BIST: CHoCH sinyali 948 (dipten 403) [2 sn]
+BIST dip_rr3    sinyal   401  yıllık %  5.71  düşüş % -15.08  oran 0.379  işlem 256  ort. 0.42R
+BIST dip_rr2    sinyal   401  yıllık %  5.22  düşüş % -13.93  oran 0.375  işlem 267  ort. 0.37R
+BIST dip_rr4    sinyal   401  yıllık %  5.25  düşüş % -16.20  oran 0.324  işlem 251  ort. 0.38R
+BIST hepsi_rr3  sinyal   924  yıllık % 13.10  düşüş % -13.44  oran 0.975  işlem 559  ort. 0.42R
+      dip_rr3  dip_rr2  dip_rr4  hepsi_rr3
+2018     -1.1     -1.6     -1.1       -5.7
+2019      8.1      6.9      7.0        9.8
+2020     -0.6     -0.6     -0.6        3.1
+2021      5.6      4.2      4.8       16.6
+2022      7.4      7.2      7.1       62.6
+2023      5.8      4.0      7.3        6.5
+2024     15.5     13.6     15.1       21.6
+2025     15.7     12.0     12.8       12.4
+2026     -3.2      2.1     -3.7        2.3
+BIST: {'islem>=150': True, 'ort_R>=0.20': True, 'yillik>=10': False, 'oran>=0.7': False, 'yillarin_%60_pozitif': True, 'iki_yarida_pozitif': True, 'komsular_ort_R>=0.10': True} -> GEÇMEDİ
+US: CHoCH sinyali 20409 (dipten 8676) [43 sn]
+US dip_rr3    sinyal  5458  yıllık %  8.34  düşüş % -26.11  oran 0.319  işlem 679  ort. 0.18R
+US dip_rr2    sinyal  5458  yıllık %  8.22  düşüş % -23.92  oran 0.344  işlem 739  ort. 0.16R
+US dip_rr4    sinyal  5458  yıllık %  9.52  düşüş % -24.02  oran 0.396  işlem 674  ort. 0.19R
+US hepsi_rr3  sinyal  8840  yıllık %  7.39  düşüş % -30.50  oran 0.242  işlem 754  ort. 0.16R
+      dip_rr3  dip_rr2  dip_rr4  hepsi_rr3
+2018     -7.8     -7.1     -6.7       14.3
+2019     21.2     18.0     27.4       31.9
+2020     11.7     15.7     10.8       23.2
+2021     13.2     12.9      5.2       21.4
+2022     -3.1     -1.7      0.0      -14.4
+2023     18.0     22.5     17.1       -3.7
+2024     28.6     10.8     30.0       11.9
+2025     -2.0     -3.8      1.3       -4.1
+2026      0.8     10.4      5.7       -5.0
+US: {'islem>=150': True, 'ort_R>=0.20': False, 'yillik>=10': False, 'oran>=0.7': False, 'yillarin_%60_pozitif': True, 'iki_yarida_pozitif': True, 'komsular_ort_R>=0.10': True} -> GEÇMEDİ
+Bitti (274 sn)

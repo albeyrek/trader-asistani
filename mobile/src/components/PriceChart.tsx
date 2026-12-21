@@ -229,7 +229,7 @@ export function PriceChart({ all, visible, levels, trendlines, market, emaLabels
             {lines.map(({ tl, from, to, v1, v2 }) =>
               to > from ? (
                 <Line key={`t${tl.kind}`} x1={x(from)} x2={x(to)} y1={y(v1)} y2={y(v2)}
-                  stroke={tl.kind === 'support' ? t.up : t.down} strokeWidth={1.6} opacity={0.9} />
+                  stroke={tl.kind === 'support' ? t.up : t.down} strokeWidth={1.8} opacity={0.95} />
               ) : null,
             )}
             {/* ortalamalar */}
@@ -286,7 +286,8 @@ export function PriceChart({ all, visible, levels, trendlines, market, emaLabels
         {levels.some((l) => l.kind === 'support' && l.value != null) ? <LegendItem color={t.up} label="Destek" dashed /> : null}
         {levels.some((l) => l.kind === 'resistance' && l.value != null) ? <LegendItem color={t.down} label="Direnç" dashed /> : null}
         {levels.some((l) => l.kind === 'stop' && l.value != null) ? <LegendItem color={t.muted} label="Stop" dashed /> : null}
-        {lines.length ? <LegendItem color={t.text} label="Trend çizgisi" /> : null}
+        {lines.some((l) => l.tl.kind === 'support') ? <LegendItem color={t.up} label="Yükselen trend (dipler)" /> : null}
+        {lines.some((l) => l.tl.kind === 'resistance') ? <LegendItem color={t.down} label="Düşen trend (tepeler)" /> : null}
       </View>
     </View>
   );

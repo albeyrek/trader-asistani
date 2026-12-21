@@ -77,11 +77,14 @@ export default function StockScreen() {
   const changeColor = liveChange > 0 ? t.up : liveChange < 0 ? t.down : t.muted;
   const daily = range !== '2Y';
   const set = daily ? s.levels_daily : s.levels_weekly;
+  // Seviyeler günlük ve haftalık veriyle birlikte yorumlanır (levels_all); eski veride yalnızca seçili zaman dilimi
+  const lvSet = s.levels_all ?? set;
+  const tag = (l: PriceLevel) => (l.tf === 'G+H' ? ' (G+H)' : l.tf ? ` (${l.tf})` : '');
   // Çoklu seviyeler (grafik asistanı); eski veride tek destek/direnç
-  const levels: ChartLevel[] = set
+  const levels: ChartLevel[] = lvSet
     ? [
-        ...set.supports.map((l, i) => ({ label: `Destek ${i + 1}`, value: l.price, kind: 'support' as const })),
-        ...set.resistances.map((l, i) => ({ label: `Direnç ${i + 1}`, value: l.price, kind: 'resistance' as const })),
+        ...lvSet.supports.map((l, i) => ({ label: `Destek ${i + 1}${tag(l)}`, value: l.price, kind: 'support' as const })),
+        ...lvSet.resistances.map((l, i) => ({ label: `Direnç ${i + 1}${tag(l)}`, value: l.price, kind: 'resistance' as const })),
       ]
     : [
         { label: 'Destek', value: daily ? s.support : s.weekly_support, kind: 'support' },
@@ -209,15 +212,15 @@ export default function StockScreen() {
       ) : null}
 
       {/* Destek / direnç tablosu */}
-      {set && (set.supports.length || set.resistances.length) ? (
-        <Card title={`Destek ve dirençler (${daily ? 'günlük' : 'haftalık'})`}>
-          {[...set.resistances].reverse().map((l, i) => (
-            <LevelRow key={`r${l.price}`} label={`Direnç ${set.resistances.length - i}`} level={l} market={s.market} color={t.down} />
+      {lvSet && (lvSet.supports.length || lvSet.resistances.length) ? (
+        <Card title={s.levels_all ? 'Destek ve dirençler (günlük + haftalık)' : `Destek ve dirençler (${daily ? 'günlük' : 'haftalık'})`}>
+          {[...lvSet.resistances].reverse().map((l, i) => (
+            <LevelRow key={`r${l.price}`} label={`Direnç ${lvSet.resistances.length - i}`} level={l} market={s.market} color={t.down} />
           ))}
           <View style={[styles.levelNow, { borderColor: t.border }]}>
             <Text style={[styles.levelNowText, { color: t.text }]}>Şu an {f.price(livePrice, s.market)}</Text>
           </View>
-          {set.supports.map((l, i) => (
+          {lvSet.supports.map((l, i) => (
             <LevelRow key={`s${l.price}`} label={`Destek ${i + 1}`} level={l} market={s.market} color={t.up} />
           ))}
         </Card>
@@ -362,7 +365,9 @@ function LevelRow({ label, level, market, color }: { label: string; level: Price
       <Text style={[styles.levelLabel, { color: t.muted }]}>{label}</Text>
       <Text style={[styles.levelPrice, { color: t.text }]}>{f.price(level.price, market)}</Text>
       <Text style={[styles.levelMeta, { color }]}>{f.pct(level.dist_pct, 1)}</Text>
-      <Text style={[styles.levelMeta, { color: t.muted }]}>{level.touches}× test</Text>
+      <Text style={[styles.levelMeta, { color: t.muted }]}>
+        {level.touches}× test{level.tf === 'G+H' ? ' · günlük+haftalık' : level.tf === 'H' ? ' · haftalık' : level.tf === 'G' ? ' · günlük' : ''}
+      </Text>
     </View>
   );
 }

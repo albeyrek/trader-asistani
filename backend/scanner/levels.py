@@ -54,14 +54,43 @@ def price_levels(df: pd.DataFrame, piv: Pivots, atr: float, lookback: int) -> di
     return {"supports": supports, "resistances": resistances}
 
 
+def combine_levels(daily: dict, weekly: dict, close: float, atr: float) -> dict:
+    """Günlük ve haftalık seviyeleri tek listede birleştirir: yakın seviyeler (günlük ve haftalık) tek seviye olur ve
+    tf="G+H" (iki grafikte de görünen, daha güçlü) işaretlenir; yalnız günlük "G", yalnız haftalık "H".
+    Fiyata en yakın N_LEVELS destek ve direnç döner."""
+    width = max(CLUSTER_ATR * atr, CLUSTER_MIN_PCT * close)
+    out = {}
+    for side in ("supports", "resistances"):
+        items = [{**lv, "tf": "G"} for lv in daily.get(side, [])] + [{**lv, "tf": "H"} for lv in weekly.get(side, [])]
+        items.sort(key=lambda lv: lv["price"])
+        groups: list[list[dict]] = []
+        for lv in items:
+            if groups and lv["price"] - groups[-1][-1]["price"] <= width:
+                groups[-1].append(lv)
+            else:
+                groups.append([lv])
+        merged = []
+        for g in groups:
+            tfs = {lv["tf"] for lv in g}
+            touches = sum(lv["touches"] for lv in g)
+            price = float(np.average([lv["price"] for lv in g], weights=[lv["touches"] for lv in g]))
+            merged.append({"price": round(price, 4), "touches": touches, "dist_pct": round((price / close - 1) * 100, 2),
+                           "last_date": max(lv["last_date"] for lv in g), "tf": "G+H" if len(tfs) > 1 else next(iter(tfs))})
+        key = (lambda lv: -lv["price"]) if side == "supports" else (lambda lv: lv["price"])
+        out[side] = sorted(merged, key=key)[:N_LEVELS]
+    return out
+
+
 TREND_PIVOTS = 12          # denenecek son tepe/dip sayısı
 TREND_BREAK_BARS = 5       # çizgi ancak son bu kadar mumda delinmişse "yeni kırılım" sayılır
 TREND_MAX_DIST_ATR = 4     # bugünkü çizgi değeri fiyattan bu kadar ATR'den uzaksa gösterilmez
 TREND_MAX_SLOPE_PCT = 25   # 21 mumda %25'ten dik çizgiler anlamsız sayılır
+TREND_MIN_SLOPE_PCT = 0.5  # yükselen çizgi en az bu kadar yukarı, düşen çizgi en az bu kadar aşağı eğimli olmalı (21 mumda %)
 
 
 def trendline(df: pd.DataFrame, piv: Pivots, atr: float, kind: str, lookback: int) -> dict | None:
-    """Destek (diplerden) ya da direnç (tepelerden) trend çizgisi.
+    """Yükselen trend çizgisi (kind="support": dipler üzerinden, yukarı eğimli) ya da düşen trend çizgisi (kind="resistance":
+    tepeler üzerinden, aşağı eğimli). Yanlış yöne eğimli çizgiler (ör. tepelerden yukarı) çizilmez.
 
     Son tepe/dip çiftlerinin hepsi denenir. Geçerli çizgi: başlangıcından bugüne kadar fiyat çizgiyi ciddi
     delmemiş (son birkaç mum hariç: o zaman "kırıldı" sayılır) ve bugünkü değeri fiyata makul uzaklıkta.
@@ -88,7 +117,10 @@ def trendline(df: pd.DataFrame, piv: Pivots, atr: float, kind: str, lookback: in
             end_value = values[a] + slope * (n - 1 - a)
             if end_value <= 0 or abs(end_value - close) > TREND_MAX_DIST_ATR * atr:
                 continue
-            if abs(slope * 21 / end_value * 100) > TREND_MAX_SLOPE_PCT:
+            slope_pct = slope * 21 / end_value * 100
+            if abs(slope_pct) > TREND_MAX_SLOPE_PCT:
+                continue
+            if (kind == "support" and slope_pct < TREND_MIN_SLOPE_PCT) or (kind == "resistance" and slope_pct > -TREND_MIN_SLOPE_PCT):
                 continue
             x = np.arange(a, hold_end)
             if x.size:
@@ -127,6 +159,14 @@ def analyze_levels(df: pd.DataFrame, lookback: int) -> dict:
     return out
 
 
+def combined_levels(daily: pd.DataFrame, lv_daily: dict, lv_weekly: dict) -> dict:
+    """Günlük ve haftalık seviyelerin birleşik görünümü (grafik ve tablo için)."""
+    d = daily.sort_values("date").reset_index(drop=True)
+    if len(d) < 30:
+        return {"supports": [], "resistances": []}
+    return combine_levels(lv_daily, lv_weekly, float(d["close"].iloc[-1]), float(atr_series(d).iloc[-1]))
+
+
 def performance(daily: pd.DataFrame) -> dict:
     c = daily.sort_values("date")["close"].to_numpy()
     return {k: round(float(c[-1] / c[-1 - n] - 1) * 100, 2) if len(c) > n else None for k, n in PERIODS.items()}
@@ -142,39 +182,39 @@ def _pct(v: float) -> str:
     return f"%{abs(v):.1f}".replace(".", ",")
 
 
-def insights(daily_levels: dict, weekly_levels: dict, perf: dict, close: float, high52: float, low52: float) -> list[str]:
+def insights(daily_levels: dict, weekly_levels: dict, perf: dict, close: float, high52: float, low52: float,
+             combined: dict | None = None) -> list[str]:
     """Grafiği okuyan bir asistan gibi kısa Türkçe notlar."""
     notes: list[str] = []
     for t in daily_levels.get("trendlines", []):
-        direction = "yükselen" if t["slope_pct"] > 0.5 else "düşen" if t["slope_pct"] < -0.5 else "yatay"
-        if t["kind"] == "support":
+        if t["kind"] == "support":  # yükselen çizgi, dipler üzerinden
             if t["broken"]:
-                notes.append(f"{direction.capitalize()} destek trend çizgisi aşağı kırıldı ({_fmt(t['end']['price'])}); "
+                notes.append(f"Dipler üzerinden çizilen yükselen trend çizgisi aşağı kırıldı ({_fmt(t['end']['price'])}); "
                              "çizginin altında kalınırsa zayıflık sürebilir.")
             else:
-                notes.append(f"Fiyat {direction} destek trend çizgisinin {_pct(t['dist_pct'])} üzerinde "
+                notes.append(f"Fiyat, diplerden geçen yükselen trend çizgisinin {_pct(t['dist_pct'])} üzerinde "
                              f"({_fmt(t['end']['price'])}, {t['touches']} temas).")
-        else:
+        else:  # düşen çizgi, tepeler üzerinden
             if t["broken"]:
-                notes.append(f"{direction.capitalize()} direnç trend çizgisi yukarı kırıldı ({_fmt(t['end']['price'])}); "
+                notes.append(f"Tepeler üzerinden çizilen düşen trend çizgisi yukarı kırıldı ({_fmt(t['end']['price'])}); "
                              "kırılımın kalıcılığı takip edilmeli.")
             else:
-                notes.append(f"Fiyatın {_pct(t['dist_pct'])} yukarısında {direction} direnç trend çizgisi var "
+                notes.append(f"Fiyatın {_pct(t['dist_pct'])} yukarısında tepelerden geçen düşen trend çizgisi var "
                              f"({_fmt(t['end']['price'])}, {t['touches']} temas); üzerinde kapanış olumlu sinyal olur.")
-    sup, res = daily_levels.get("supports", []), daily_levels.get("resistances", [])
+    tf_text = {"G": "günlük grafikte", "H": "haftalık grafikte", "G+H": "hem günlük hem haftalık grafikte (güçlü seviye)"}
+    sup, res = (combined or daily_levels).get("supports", []), (combined or daily_levels).get("resistances", [])
     if sup:
         s = sup[0]
-        notes.append(f"En yakın destek {_fmt(s['price'])} ({_pct(s['dist_pct'])} aşağıda, {s['touches']} kez test edildi).")
+        where = f", {tf_text[s['tf']]}" if s.get("tf") else ""
+        notes.append(f"En yakın destek {_fmt(s['price'])} ({_pct(s['dist_pct'])} aşağıda, {s['touches']} kez test edildi{where}).")
     else:
         notes.append("Fiyatın altında yatay bir destek seviyesi yok (1 yıllık dip bölgesi).")
     if res:
         r = res[0]
-        notes.append(f"En yakın direnç {_fmt(r['price'])} ({_pct(r['dist_pct'])} yukarıda, {r['touches']} kez test edildi).")
+        where = f", {tf_text[r['tf']]}" if r.get("tf") else ""
+        notes.append(f"En yakın direnç {_fmt(r['price'])} ({_pct(r['dist_pct'])} yukarıda, {r['touches']} kez test edildi{where}).")
     else:
         notes.append("Fiyatın üstünde yatay bir direnç seviyesi yok (yeni zirve bölgesi).")
-    wsup = weekly_levels.get("supports", [])
-    if wsup and (not sup or abs(wsup[0]["price"] - sup[0]["price"]) / close > 0.02):
-        notes.append(f"Haftalık grafikte ana destek {_fmt(wsup[0]['price'])} ({_pct(wsup[0]['dist_pct'])} aşağıda).")
     if high52 > low52:
         pos = (close - low52) / (high52 - low52) * 100
         zone = "üst" if pos >= 80 else "alt" if pos <= 20 else "orta"

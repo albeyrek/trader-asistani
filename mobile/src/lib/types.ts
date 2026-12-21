@@ -106,6 +106,8 @@ export interface PriceLevel {
   touches: number;
   dist_pct: number;
   last_date: string;
+  /** G: yalnız günlük, H: yalnız haftalık, G+H: iki grafikte birlikte (güçlü seviye); eski veride yok */
+  tf?: 'G' | 'H' | 'G+H';
 }
 
 export interface TrendLine {
@@ -160,6 +162,8 @@ export interface StockDetail extends StockSummary {
   sector_info?: SectorRow | null;
   // Grafik asistanı (eski veride olmayabilir)
   levels_daily?: LevelSet;
+  /** günlük ve haftalık seviyeler birlikte */
+  levels_all?: { supports: PriceLevel[]; resistances: PriceLevel[] };
   levels_weekly?: LevelSet;
   performance?: Record<PerformanceKey, number | null>;
   insights?: string[];
