@@ -167,7 +167,7 @@ def fit_model(make, train: pd.DataFrame, feats: list[str], target: str):
     """Aday modeli eğitir. LambdaRank günlere göre gruplanmış (aynı gün adayları birbiriyle sıralanır) eğitilir."""
     if target == "y_rank":
         t = train.sort_values("date", kind="stable")
-        return make().fit(t[feats], t[target], group=t.groupby("date", sort=True).size().to_numpy())
+        return make().fit(t[feats].astype(float), t[target], group=t.groupby("date", sort=True).size().to_numpy())
     return make().fit(train[feats], train[target])
 
 
@@ -176,6 +176,8 @@ def features_of(kind: str) -> list[str]:
 
 
 def _predict(model, x: pd.DataFrame, target: str) -> np.ndarray:
+    if target == "y_rank":  # LightGBM nesne (object) türlü sütunları kabul etmez
+        x = x.astype(float)
     return model.predict_proba(x)[:, 1] if target == "y_win" else model.predict(x)
 
 
