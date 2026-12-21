@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/trader-asistani/trader-asistani/backend/scanner/erkenlab.py", line 65, in <module>
+    main()
+  File "/home/runner/work/trader-asistani/trader-asistani/backend/scanner/erkenlab.py", line 61, in main
+    featlab.run({k: make(k) for k in VARIANTS}, markets, NEIGHBORS, "erkenlab", base=base, decide=decide)
+  File "/home/runner/work/trader-asistani/trader-asistani/backend/scanner/featlab.py", line 36, in run
+    _, inputs = paper.backtest_signals(adjust=adj)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/trader-asistani/trader-asistani/backend/scanner/paper.py", line 474, in backtest_signals
+    g = adjust(g, market)
+        ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/trader-asistani/trader-asistani/backend/scanner/featlab.py", line 34, in adj
+    g = base(g, m) if base else g
+        ^^^^^^^^^^
+  File "/home/runner/work/trader-asistani/trader-asistani/backend/scanner/erkenlab.py", line 59, in base
+    return sq(g, prices) if m == "US" else g
+           ^^^^^^^^^^^^^
+  File "/home/runner/work/trader-asistani/trader-asistani/backend/scanner/abdlab.py", line 38, in adjust
+    g = g.merge(adjust.cache, on=["yf_symbol", "date"], how="left")
+                ^^^^^^^^^^^^
+AttributeError: 'function' object has no attribute 'cache'
