@@ -1,0 +1,117 @@
+{
+ "generated_at": "2026-12-21T15:08:30.636105+00:00",
+ "markets": {
+  "US": {
+   "variants": {
+    "simdiki": {
+     "cagr": 8.69,
+     "max_dd": -32.46,
+     "ratio": 0.268,
+     "trades": 982,
+     "avg_r": 0.12,
+     "brake_buys": 0,
+     "years": {
+      "2018": 6.9,
+      "2019": 10.6,
+      "2020": 59.2,
+      "2021": 2.4,
+      "2022": -19.3,
+      "2023": 9.1,
+      "2024": 13.9,
+      "2025": 11.3,
+      "2026": -1.8
+     }
+    },
+    "rr25": {
+     "cagr": 5.11,
+     "max_dd": -44.47,
+     "ratio": 0.115,
+     "trades": 1007,
+     "avg_r": 0.08,
+     "brake_buys": 0,
+     "years": {
+      "2018": 3.7,
+      "2019": 7.1,
+      "2020": 25.8,
+      "2021": 14.3,
+      "2022": -32.1,
+      "2023": 13.8,
+      "2024": -7.1,
+      "2025": 46.8,
+      "2026": -7.2
+     },
+     "checks": {
+      "cagr": false,
+      "ratio": false,
+      "dd": false,
+      "years": false,
+      "halves": false,
+      "without_best": false,
+      "all": false,
+      "first4": false
+     }
+    },
+    "rr30": {
+     "cagr": 1.86,
+     "max_dd": -55.81,
+     "ratio": 0.033,
+     "trades": 906,
+     "avg_r": 0.06,
+     "brake_buys": 0,
+     "years": {
+      "2018": 8.3,
+      "2019": 17.1,
+      "2020": 21.6,
+      "2021": 18.2,
+      "2022": -29.7,
+      "2023": -5.4,
+      "2024": -16.9,
+      "2025": 6.7,
+      "2026": 9.7
+     },
+     "checks": {
+      "cagr": false,
+      "ratio": false,
+      "dd": false,
+      "years": false,
+      "halves": false,
+      "without_best": false,
+      "all": false,
+      "first4": false
+     }
+    },
+    "rr35": {
+     "cagr": 4.0,
+     "max_dd": -51.1,
+     "ratio": 0.078,
+     "trades": 732,
+     "avg_r": 0.11,
+     "brake_buys": 0,
+     "years": {
+      "2018": 9.3,
+      "2019": -1.8,
+      "2020": 23.1,
+      "2021": 43.2,
+      "2022": -32.1,
+      "2023": 11.1,
+      "2024": -11.2,
+      "2025": -7.9,
+      "2026": 21.9
+     },
+     "checks": {
+      "cagr": false,
+      "ratio": false,
+      "dd": false,
+      "years": false,
+      "halves": false,
+      "without_best": false,
+      "all": false,
+      "first4": false
+     }
+    }
+   },
+   "chosen": null,
+   "passed": []
+  }
+ }
+}

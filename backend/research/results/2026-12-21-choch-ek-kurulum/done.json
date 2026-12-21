@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-21-choch-ek-kurulum",
+ "request": "2026-12-21-choch-ek-kurulum.json",
+ "started_at": "2026-12-21T15:10:54Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "chochekle_test.json"
+ ],
+ "finished_at": "2026-12-21T15:18:18Z",
+ "minutes": 7.4
+}
