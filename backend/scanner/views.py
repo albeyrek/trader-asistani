@@ -15,6 +15,7 @@ LIST_FIELDS = [
     "weekly_score", "outlook", "overall_risk", "volatility", "news_score", "news_risk", "at_new_high",
     "at_new_low", "alerts", "earnings_date", "earnings_status",
     "rs_rating", "rs_3m", "pe", "pb", "market_cap", "free_float", "rsi", "atr_pct",
+    "risk_reward", "adx", "stop_pct", "target_pct", "from_high_pct",
 ]
 # Nasdaq sektör adları -> Türkçe
 US_SECTORS_TR = {
@@ -99,7 +100,7 @@ class SideData:
             out[col] = [self.rs.get(k, {}).get(col) for k in keys]
         for col in ("pe", "pb", "market_cap", "free_float"):
             out[col] = [(self.fund.get(k) or {}).get(col) for k in keys]
-        return out
+        return plan_columns(out)
 
     def sector_info(self, market: str, sector: str | None) -> dict | None:
         rows = self.sectors.get(market, [])
@@ -107,6 +108,16 @@ class SideData:
             if r["sector"] == sector:
                 return {**r, "of": len(rows)}
         return None
+
+
+def plan_columns(df: pd.DataFrame) -> pd.DataFrame:
+    """Filtreler için türetilmiş yüzdeler (kapanışa göre): stopa uzaklık, ilk dirence uzaklık (hedef), 52 hafta zirvesine uzaklık."""
+    out = df.copy()
+    close = out["close"].astype(float)
+    out["stop_pct"] = ((close - out["stop"].astype(float)) / close * 100).round(2)
+    out["target_pct"] = ((out["resistance"].astype(float) / close - 1) * 100).round(2)
+    out["from_high_pct"] = ((close / out["high_52w"].astype(float) - 1) * 100).round(2)
+    return out
 
 
 def levels_map(scan: pd.DataFrame) -> dict:

@@ -30,6 +30,11 @@ export interface StockSummary {
   free_float?: number | null;
   rsi?: number | null;
   atr_pct?: number | null;
+  risk_reward?: number | null; // günlük: ilk dirence kazanç / stopa kayıp
+  adx?: number | null; // trend gücü
+  stop_pct?: number | null; // stopa uzaklık %
+  target_pct?: number | null; // ilk dirence uzaklık % (üstte direnç yoksa boş)
+  from_high_pct?: number | null; // 52 hafta zirvesine uzaklık % (≤ 0)
 }
 
 export interface Fundamentals {
