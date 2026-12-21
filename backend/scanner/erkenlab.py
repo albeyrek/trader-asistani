@@ -56,7 +56,7 @@ def main() -> None:
 
     def base(g, m):
         g = tiebreak(g, m)
-        return sq(g, prices) if m == "US" else g
+        return sq(g, prices) if m == "US" and hasattr(sq, "cache") else g
 
     featlab.run({k: make(k) for k in VARIANTS}, markets, NEIGHBORS, "erkenlab", base=base, decide=decide)
 
