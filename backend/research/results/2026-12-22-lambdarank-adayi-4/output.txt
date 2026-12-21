@@ -1,0 +1,7 @@
+BIST sektor_dogrusal  ilk5 +0.911R (kural +0.746) fark +0.165 t 2.58 yıl pozitif %88 | ŞAMPİYON ŞARTINI GEÇTİ  [5 sn]
+BIST sektor           ilk5 +0.805R (kural +0.746) fark +0.059 t 0.91 yıl pozitif %62 | fark anlamlı değil (t 0.91 < 2.5)  [12 sn]
+BIST lambdarank       ilk5 +0.705R (kural +0.746) fark -0.041 t -0.74 yıl pozitif %38 | fark anlamlı değil (t -0.74 < 2.5); fark küçük (-0.041R); yılların yalnızca %38'inde iyi; en iyi yıl (2022) çıkarılınca üstünlük kalmıyor  [19 sn]
+US sektor_dogrusal  ilk5 +0.139R (kural +0.034) fark +0.105 t 2.36 yıl pozitif %89 | fark anlamlı değil (t 2.36 < 2.5)  [38 sn]
+US sektor           ilk5 +0.078R (kural +0.034) fark +0.044 t 0.92 yıl pozitif %78 | fark anlamlı değil (t 0.92 < 2.5); fark küçük (+0.044R)  [71 sn]
+US lambdarank       ilk5 +0.063R (kural +0.034) fark +0.029 t 0.64 yıl pozitif %67 | fark anlamlı değil (t 0.64 < 2.5); fark küçük (+0.029R); en iyi yıl (2025) çıkarılınca üstünlük kalmıyor  [111 sn]
+Bitti (111 sn)
