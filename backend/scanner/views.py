@@ -15,7 +15,7 @@ LIST_FIELDS = [
     "weekly_score", "outlook", "overall_risk", "volatility", "news_score", "news_risk", "at_new_high",
     "at_new_low", "alerts", "earnings_date", "earnings_status",
     "rs_rating", "rs_3m", "pe", "pb", "market_cap", "free_float", "rsi", "atr_pct",
-    "risk_reward", "adx", "stop_pct", "target_pct", "from_high_pct",
+    "risk_reward", "adx", "stop_pct", "target_pct", "from_high_pct", "choch_days", "choch_dip", "choch_risk_pct",
 ]
 # Nasdaq sektör adları -> Türkçe
 US_SECTORS_TR = {

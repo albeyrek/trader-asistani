@@ -28,3 +28,17 @@ def test_stop_altina_inenler_elenir():
     out = radar.to_rows(_raw(), {"AAA": 90.0, "BBB": 105.0}, {}, pd.Timestamp("2026-12-17"))
     assert [x["symbol"] for x in out] == ["BBB"]
     assert radar.to_rows(pd.DataFrame(), {}, {}, pd.Timestamp("2026-12-17")) == []
+
+
+def test_tarama_alanlari():
+    import numpy as np
+    raw = pd.DataFrame([
+        {"yf": "AAA", "date": pd.Timestamp("2026-12-16"), "stop": 92.0, "dip": True},
+        {"yf": "BBB", "date": pd.Timestamp("2026-12-17"), "stop": 120.0, "dip": False},   # kapanış stopun altında: boş
+        {"yf": "OLD", "date": pd.Timestamp("2026-06-01"), "stop": 10.0, "dip": True},     # çok eski: boş
+    ])
+    scan = pd.DataFrame({"yf_symbol": ["AAA", "BBB", "OLD", "ZZZ"], "market": "US", "close": [100.0, 100.0, 50.0, 10.0]})
+    prices = pd.DataFrame({"yf_symbol": ["AAA"], "date": [pd.Timestamp("2026-12-18")], "close": [100.0]})
+    out = radar.scan_columns(raw, scan, prices).set_index("yf_symbol")
+    assert out.loc["AAA", "choch_days"] == 2 and out.loc["AAA", "choch_dip"] == 1.0 and out.loc["AAA", "choch_risk_pct"] == 8.0
+    assert np.isnan(out.loc["BBB", "choch_days"]) and np.isnan(out.loc["OLD", "choch_days"]) and np.isnan(out.loc["ZZZ", "choch_days"])

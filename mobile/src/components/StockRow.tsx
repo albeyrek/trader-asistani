@@ -39,6 +39,10 @@ function StockRowBase({ item, quote, onRemove }: { item: StockSummary; quote?: Q
         <View style={styles.chips}>
           <Chip label={item.outlook} fg={outlook.fg} bg={outlook.bg} />
           <Chip label={`Risk: ${item.overall_risk}`} fg={risk.fg} bg={risk.bg} />
+          {item.choch_dip === 1 && item.choch_days != null ? (
+            <Chip label={`Dönüş ${item.choch_days === 0 ? 'bugün' : `${item.choch_days} gün önce`} · stop −%${f.num(item.choch_risk_pct ?? 0, 1)}`}
+              fg={t.up} bg={t.upBg} />
+          ) : null}
           {earnings ? <Chip label={earnings.text} fg={earnings.soon ? t.warn : t.muted} bg={earnings.soon ? t.warnBg : t.neutralBg} /> : null}
         </View>
       </View>

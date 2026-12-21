@@ -35,6 +35,9 @@ export interface StockSummary {
   stop_pct?: number | null; // stopa uzaklık %
   target_pct?: number | null; // ilk dirence uzaklık % (üstte direnç yoksa boş)
   from_high_pct?: number | null; // 52 hafta zirvesine uzaklık % (≤ 0)
+  choch_days?: number | null; // son dipten dönüş sinyali (CHoCH) üzerinden geçen işlem günü (30'dan eskisi boş)
+  choch_dip?: number | null; // 1: son 120 günlük dibe yakın (dipten dönüş), 0: dipten değil
+  choch_risk_pct?: number | null; // bugünkü kapanıştan dönüş planının stopuna uzaklık %
 }
 
 export interface Fundamentals {
