@@ -693,6 +693,11 @@ def train(df: pd.DataFrame) -> dict:
         "candidates": {"clf": {s: _round(r) for s, r in clf.items()}, "reg": {s: _round(r) for s, r in reg.items()}},
         "history": history[-52:],
         "last_decision": decision,
+        # Son eğitim denemesi (yeni model devreye girmese de görünsün): "Son eğitim" yalnızca devreye giren modelin tarihidir
+        "last_attempt": {
+            "at": now.isoformat(), "adopted": bool(champion is candidate), "edge": rw.get("edge"), "edge_t": rw.get("edge_t"),
+            "min_edge_t": MIN_EDGE_T, "weeks": rw.get("weeks"), "decision": decision,
+        },
     }
     META_FILE.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Olasılık: {best_clf}, getiri: {best_reg} -> {decision}")

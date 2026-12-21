@@ -46,8 +46,20 @@ export function ModelCard({ meta, market, ranking, champion }: {
         Her hafta asistanın planları geçmiş {f.num(meta.n_samples, 0)} kurulumda yeniden oynatılıyor ({ymd(meta.period.from)} –{' '}
         {ymd(meta.period.to)}): önce hedef mi geldi, stop mu, kaç R kazandırdı? Model bundan öğreniyor; her 6 aylık dönem, o
         dönemden önceki veriyle eğitilen modelle tahmin edilerek test ediliyor ve model ancak testi geçerse karar veriyor.
-        Son eğitim: {f.date(meta.trained_at)}.
+        Devreye giren modelin eğitim tarihi: {f.date(meta.trained_at)}.
       </Text>
+      {meta.last_attempt ? (
+        <Text style={[styles.small, { color: t.muted, marginTop: 4 }]}>
+          Son deneme {f.date(meta.last_attempt.at)}:{' '}
+          {meta.last_attempt.adopted
+            ? 'yeni model testi geçti ve devreye alındı.'
+            : `yeni model testi geçemedi${
+                meta.last_attempt.edge_t != null
+                  ? ` (haftalık fark t ${f.num(meta.last_attempt.edge_t, 2)}, gereken ≥ ${f.num(meta.last_attempt.min_edge_t, 1)})`
+                  : ''
+              }; ${f.date(meta.trained_at)} tarihli model korundu.`}
+        </Text>
+      ) : null}
 
       {form && form.recent_r != null ? (
         <View style={[styles.box, { backgroundColor: form.recent_r > 0 ? t.upBg : t.downBg }]}>

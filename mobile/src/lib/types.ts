@@ -500,6 +500,8 @@ export interface ModelMeta {
   history: { trained_at: string; n: number; auc: number; ic: number; model_top_r: number | null;
     rule_top_r: number | null; all_r: number; reliable: boolean; decision: string }[];
   last_decision: string;
+  /** son eğitim denemesi: yeni model devreye girmese de güncellenir (eski veride yok) */
+  last_attempt?: { at: string; adopted: boolean; edge: number | null; edge_t: number | null; min_edge_t: number; weeks: number | null; decision: string };
 }
 
 // ------------------------------------------------------------------ zaman makinesi
