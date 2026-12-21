@@ -84,6 +84,13 @@ def export(out: Path) -> None:
     raw_scan = pd.read_parquet(RESULTS_FILE)
     side = views.SideData(all_prices, raw_scan)  # bilanço, temel veriler, göreli güç, sektörler
     scan = side.enrich(raw_scan)
+    choch_raw = None
+    try:  # filtreler ekranı için dipten dönüş (CHoCH) alanları; radar da aynı sinyalleri kullanır
+        from . import radar
+        choch_raw = radar.all_signals(all_prices)
+        scan = radar.scan_columns(choch_raw, scan, all_prices)
+    except Exception as exc:  # deneysel alanlar ana dışa aktarmayı durdurmasın
+        print(f"  ! dönüş alanları: {exc!r}")
     news = pd.read_parquet(ITEMS_FILE) if ITEMS_FILE.exists() else None
     updated = pd.Timestamp(RESULTS_FILE.stat().st_mtime, unit="s", tz="UTC")
 
@@ -183,7 +190,7 @@ def export(out: Path) -> None:
     # Deneysel listeler (asıl adaylardan ayrı): dönüş radarı (CHoCH) ve BIST uzun vade (scanner/radar.py)
     try:
         from . import radar
-        _write(data / "radar.json", radar.build(all_prices, scan))
+        _write(data / "radar.json", radar.build(all_prices, scan, choch_raw))
     except Exception as exc:  # deneysel çıktı ana dışa aktarmayı durdurmasın
         print(f"  ! deneysel listeler: {exc!r}")
     # Çıkış kuralları karşılaştırması (haftalık öğrenmede güncellenir: scanner/exits.py)

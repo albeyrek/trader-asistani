@@ -21,8 +21,9 @@ from . import us_strategy as us
 from .config import DATA_DIR
 
 OUT_FILE = DATA_DIR / "radar.json"
-SESSIONS = 3           # son kaç işlem gününde CHoCH olmuş adaylar
-TOP = 10               # piyasa başına en çok kaç aday (stop uzaklığı en küçük olanlar)
+SESSIONS = 5           # son kaç işlem gününde CHoCH olmuş adaylar
+TOP = 15               # piyasa başına en çok kaç aday (stop uzaklığı en küçük olanlar)
+SCAN_MAX_DAYS = 30     # tarama listesinde bu kadar günden eski CHoCH gösterilmez
 TARGET_R = 3.0
 FORWARD_START = "2026-12-22"
 LT_NAME = "hi52_20_trend"
@@ -51,8 +52,37 @@ def to_rows(raw: pd.DataFrame, last_close: dict[str, float], names: dict[str, st
     return rows[:top]
 
 
-def reversal(prices: pd.DataFrame, scan: pd.DataFrame, market: str) -> dict:
-    raw = chochlab.build(prices, market)
+def all_signals(prices: pd.DataFrame) -> pd.DataFrame:
+    """İki piyasanın bütün CHoCH sinyalleri (chochlab ile aynı tanım ve likidite süzgeci); export tek sefer hesaplayıp paylaşır."""
+    parts = [chochlab.build(prices, m) for m in ("BIST", "US")]
+    parts = [p for p in parts if len(p)]
+    return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+
+
+def scan_columns(raw: pd.DataFrame, scan: pd.DataFrame, prices: pd.DataFrame) -> pd.DataFrame:
+    """Tarama listesine (filtreler ekranı) dönüş alanları: choch_days (son CHoCH'tan beri işlem günü), choch_dip (1: dipten dönüş),
+    choch_risk_pct (bugünkü kapanıştan dönüş planının stopuna uzaklık %; stopun altındaysa boş). Son SCAN_MAX_DAYS günden eskisi boş."""
+    out = scan.copy()
+    for col in ("choch_days", "choch_dip", "choch_risk_pct"):
+        out[col] = np.nan
+    if raw is None or raw.empty:
+        return out
+    last = raw.sort_values("date").groupby("yf").tail(1).set_index("yf")
+    end = {m: prices[prices["yf_symbol"].str.endswith(".IS") == (m == "BIST")]["date"].max() for m in ("BIST", "US")}
+    for i, r in zip(out.index, out.itertuples()):
+        s = last.loc[r.yf_symbol] if r.yf_symbol in last.index else None
+        if s is None:
+            continue
+        days = int(np.busday_count(pd.Timestamp(s["date"]).date(), pd.Timestamp(end[r.market]).date()))
+        if days > SCAN_MAX_DAYS or not r.close > s["stop"]:
+            continue
+        out.loc[i, ["choch_days", "choch_dip", "choch_risk_pct"]] = [days, 1.0 if bool(s["dip"]) else 0.0,
+                                                                      round(float((r.close - s["stop"]) / r.close * 100), 1)]
+    return out
+
+
+def reversal(prices: pd.DataFrame, scan: pd.DataFrame, market: str, raw: pd.DataFrame | None = None) -> dict:
+    raw = chochlab.build(prices, market) if raw is None else raw[raw["yf"].str.endswith(".IS") == (market == "BIST")]
     px = prices[prices["yf_symbol"].str.endswith(".IS")] if market == "BIST" else prices[~prices["yf_symbol"].str.endswith(".IS")]
     last_date = px["date"].max()
     days = np.sort(px["date"].unique())
@@ -103,11 +133,11 @@ def _forward(close, dv, idx, sig, eligible, names) -> dict | None:
             "index_return_pct": round((ix - 1) * 100, 2), "curve": curve}
 
 
-def build(prices: pd.DataFrame, scan: pd.DataFrame) -> dict:
+def build(prices: pd.DataFrame, scan: pd.DataFrame, raw: pd.DataFrame | None = None) -> dict:
     out = {"generated_at": pd.Timestamp.now(tz="UTC").isoformat(), "reversal": {}, "bist_longterm": None}
     for market in ("BIST", "US"):
         try:
-            out["reversal"][market] = reversal(prices, scan, market)
+            out["reversal"][market] = reversal(prices, scan, market, raw)
         except Exception as exc:  # bir piyasanın hatası diğerini ve ana dışa aktarmayı durdurmasın
             print(f"  ! dönüş radarı {market}: {exc!r}")
     try:

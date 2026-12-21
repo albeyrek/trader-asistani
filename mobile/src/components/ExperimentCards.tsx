@@ -19,11 +19,11 @@ export function ReversalCard({ data, market }: { data: ReversalList | null | und
       <Text style={[styles.small, { color: t.muted, marginTop: 4 }]}>
         2018’den beri testte tek başına ortalama {data.test.avg_r > 0 ? '+' : ''}{f.num(data.test.avg_r, 2)}R ({data.test.trades} işlem) çıktı
         ama sık olmadığı ve yıllık getirisi düşük kaldığı için asıl stratejiye eklenecek kadar güçlü bulunmadı; bu yüzden yalnızca radar.
-        Küçük pozisyonla ve stopsuz girmeyin.
+        Küçük pozisyonla ve stopsuz girmeyin. Daha uzun liste için Filtreler ekranında “Dipten dönüş” filtresini kullanın.
       </Text>
       {data.items.length === 0 ? (
         <Text style={[styles.small, { color: t.text, marginTop: 8 }]}>
-          Son 3 işlem gününde dipten dönüş sinyali veren {market === 'BIST' ? 'BIST' : 'ABD'} hissesi yok.
+          Son 5 işlem gününde dipten dönüş sinyali veren {market === 'BIST' ? 'BIST' : 'ABD'} hissesi yok.
         </Text>
       ) : (
         data.items.map((x) => (

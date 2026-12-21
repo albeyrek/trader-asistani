@@ -5,7 +5,7 @@ import type { Level, Outlook, StockSummary } from './types';
 export type NumField =
   | 'combined_score' | 'daily_score' | 'weekly_score' | 'rs_rating' | 'rsi' | 'pe' | 'pb'
   | 'free_float' | 'atr_pct' | 'change_pct' | 'news_score'
-  | 'risk_reward' | 'stop_pct' | 'target_pct' | 'from_high_pct' | 'adx';
+  | 'risk_reward' | 'stop_pct' | 'target_pct' | 'from_high_pct' | 'adx' | 'choch_days' | 'choch_risk_pct';
 
 export const NUM_FIELDS: { key: NumField; label: string; hint?: string }[] = [
   { key: 'combined_score', label: 'Birleşik skor', hint: '-100…100' },
@@ -17,6 +17,8 @@ export const NUM_FIELDS: { key: NumField; label: string; hint?: string }[] = [
   { key: 'target_pct', label: 'İlk dirence uzaklık %' },
   { key: 'from_high_pct', label: '52 hafta zirvesine uzaklık %', hint: '0 = zirvede' },
   { key: 'adx', label: 'Trend gücü (ADX)', hint: '25 üstü güçlü' },
+  { key: 'choch_days', label: 'Dönüş sinyalinden beri gün (CHoCH)', hint: 'küçük = taze' },
+  { key: 'choch_risk_pct', label: 'Dönüş planında stopa uzaklık %', hint: 'küçük = dar stop' },
   { key: 'rsi', label: 'RSI (günlük)', hint: '0…100' },
   { key: 'news_score', label: 'Haber skoru', hint: '-100…100' },
   { key: 'atr_pct', label: 'Günlük oynaklık %', hint: 'ATR' },
@@ -27,7 +29,7 @@ export const NUM_FIELDS: { key: NumField; label: string; hint?: string }[] = [
 ];
 
 /** İlk basışta küçükten büyüğe sıralanması doğal olan alanlar (ucuz, dar stop, düşük oynaklık) */
-export const ASC_FIELDS: NumField[] = ['pe', 'pb', 'stop_pct', 'atr_pct'];
+export const ASC_FIELDS: NumField[] = ['pe', 'pb', 'stop_pct', 'atr_pct', 'choch_days', 'choch_risk_pct'];
 
 export interface Range {
   min?: number;
@@ -42,6 +44,7 @@ export interface ScreenFilter {
   risk?: Level[]; // izin verilen genel risk seviyeleri
   outlook?: Outlook[];
   newHigh?: boolean; // yalnız yeni zirve bölgesindekiler
+  reversal?: boolean; // yalnız dipten dönüş (CHoCH) sinyali verenler (son 120 günlük dibe yakın)
   earningsWithinDays?: number; // bilançosu bu kadar gün içinde olanlar
   excludeEarningsDays?: number; // bilançosuna bu kadar günden az kalanları çıkar
   sort: NumField;
@@ -103,6 +106,16 @@ export const PRESETS: ScreenFilter[] = [
     ranges: { pb: { min: 0.01, max: 1.5 }, combined_score: { min: 0 } }, sort: 'pb', desc: false,
   },
   {
+    id: 'reversal', name: 'Dipten dönüş (CHoCH)', preset: true,
+    description: 'Düşen yapı (alçalan tepe ve dipler) bozulup kapanış son alçalan tepenin üstüne çıkan, son 120 günlük dibe yakın hisseler; son 10 gün. En tazesi önce. Plan: stop dibin altı, hedef 3R. Deneysel: testte tek başına ort. BIST +0,42R, ABD +0,18R.',
+    ranges: { choch_days: { max: 10 } }, reversal: true, sort: 'choch_days', desc: false,
+  },
+  {
+    id: 'reversal-tight', name: 'Dipten dönüş, dar stoplu', preset: true,
+    description: 'Dipten dönüş sinyali verip stopa uzaklığı %6 altında kalanlar (az riskle girilebilir), son 10 gün. En dar stop önce.',
+    ranges: { choch_days: { max: 10 }, choch_risk_pct: { max: 6 } }, reversal: true, sort: 'choch_risk_pct', desc: false,
+  },
+  {
     id: 'earnings', name: 'Bilançosu yaklaşanlar', preset: true,
     description: 'Önümüzdeki 7 gün içinde bilanço açıklayacak hisseler (oynaklık artabilir).',
     ranges: {}, earningsWithinDays: 7, sort: 'combined_score', desc: true,
@@ -133,6 +146,7 @@ export function applyFilter(items: StockSummary[], fl: ScreenFilter): StockSumma
     if (fl.risk?.length && !fl.risk.includes(s.overall_risk)) return false;
     if (fl.outlook?.length && !fl.outlook.includes(s.outlook)) return false;
     if (fl.newHigh && !s.at_new_high) return false;
+    if (fl.reversal && !(s.choch_dip === 1 && s.choch_days != null)) return false;
     const d = s.earnings_status === 'reported' ? null : daysUntil(s.earnings_date);
     if (fl.earningsWithinDays != null && (d == null || d < 0 || d > fl.earningsWithinDays)) return false;
     if (fl.excludeEarningsDays != null && d != null && d >= 0 && d <= fl.excludeEarningsDays) return false;
@@ -152,6 +166,7 @@ export function describe(fl: ScreenFilter): string {
   if (fl.risk?.length) parts.push(`risk: ${fl.risk.join('/')}`);
   if (fl.outlook?.length) parts.push(`görünüm: ${fl.outlook.join('/')}`);
   if (fl.newHigh) parts.push('yeni zirve bölgesi');
+  if (fl.reversal) parts.push('dipten dönüş (CHoCH)');
   if (fl.earningsWithinDays != null) parts.push(`bilanço ≤ ${fl.earningsWithinDays} gün`);
   if (fl.excludeEarningsDays != null) parts.push(`bilançosu ${fl.excludeEarningsDays} günden yakın olanlar hariç`);
   return parts.join(' · ') || 'Filtre yok';
