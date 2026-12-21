@@ -4,13 +4,19 @@ import type { Level, Outlook, StockSummary } from './types';
 
 export type NumField =
   | 'combined_score' | 'daily_score' | 'weekly_score' | 'rs_rating' | 'rsi' | 'pe' | 'pb'
-  | 'free_float' | 'atr_pct' | 'change_pct' | 'news_score';
+  | 'free_float' | 'atr_pct' | 'change_pct' | 'news_score'
+  | 'risk_reward' | 'stop_pct' | 'target_pct' | 'from_high_pct' | 'adx';
 
 export const NUM_FIELDS: { key: NumField; label: string; hint?: string }[] = [
   { key: 'combined_score', label: 'Birleşik skor', hint: '-100…100' },
   { key: 'daily_score', label: 'Kısa vade skoru', hint: '-100…100' },
   { key: 'weekly_score', label: 'Orta vade skoru', hint: '-100…100' },
   { key: 'rs_rating', label: 'Göreli güç (RS)', hint: '1…99' },
+  { key: 'risk_reward', label: 'R/R (risk/ödül)', hint: 'ilk dirence kazanç ÷ stopa kayıp' },
+  { key: 'stop_pct', label: 'Stopa uzaklık %', hint: 'küçük = dar stop' },
+  { key: 'target_pct', label: 'İlk dirence uzaklık %' },
+  { key: 'from_high_pct', label: '52 hafta zirvesine uzaklık %', hint: '0 = zirvede' },
+  { key: 'adx', label: 'Trend gücü (ADX)', hint: '25 üstü güçlü' },
   { key: 'rsi', label: 'RSI (günlük)', hint: '0…100' },
   { key: 'news_score', label: 'Haber skoru', hint: '-100…100' },
   { key: 'atr_pct', label: 'Günlük oynaklık %', hint: 'ATR' },
@@ -19,6 +25,9 @@ export const NUM_FIELDS: { key: NumField; label: string; hint?: string }[] = [
   { key: 'pb', label: 'PD/DD (BIST)' },
   { key: 'free_float', label: 'Halka açıklık % (BIST)' },
 ];
+
+/** İlk basışta küçükten büyüğe sıralanması doğal olan alanlar (ucuz, dar stop, düşük oynaklık) */
+export const ASC_FIELDS: NumField[] = ['pe', 'pb', 'stop_pct', 'atr_pct'];
 
 export interface Range {
   min?: number;
@@ -67,6 +76,31 @@ export const PRESETS: ScreenFilter[] = [
     id: 'lowrisk', name: 'Düşük riskli yükseliş', preset: true,
     description: 'Genel riski düşük, oynaklığı %3 altı ve teknik görünümü yükselişte hisseler.',
     ranges: { atr_pct: { max: 3 }, combined_score: { min: 15 } }, risk: ['Düşük'], sort: 'combined_score', desc: true,
+  },
+  {
+    id: 'rr3', name: 'R/R ≥ 3', preset: true,
+    description: 'İlk dirence kadar kazanç, stopa kadar kaybın en az 3 katı olan hisseler (günlük grafikten; üstte direnç olmayan yeni zirvedekiler listelenmez). En yüksek R/R önce.',
+    ranges: { risk_reward: { min: 3 } }, sort: 'risk_reward', desc: true,
+  },
+  {
+    id: 'tightstop', name: 'Dar stoplu (yüksek R/R)', preset: true,
+    description: 'Stopa uzaklığı %5 altında ve R/R en az 2 olan, göreli gücü orta üstü hisseler: az riskle girilebilir.',
+    ranges: { stop_pct: { max: 5 }, risk_reward: { min: 2 }, rs_rating: { min: 50 } }, sort: 'risk_reward', desc: true,
+  },
+  {
+    id: 'nearhigh', name: 'Zirveye yakın liderler', preset: true,
+    description: '52 hafta zirvesine %5 içinde ve göreli gücü 70 üstü hisseler (kırılıma yakın güçlüler).',
+    ranges: { from_high_pct: { min: -5 }, rs_rating: { min: 70 } }, sort: 'rs_rating', desc: true,
+  },
+  {
+    id: 'trend', name: 'Güçlü trend (ADX ≥ 25)', preset: true,
+    description: 'Trend gücü 25 üstü, teknik görünümü yükselişte olan hisseler.',
+    ranges: { adx: { min: 25 }, combined_score: { min: 15 } }, outlook: UP, sort: 'adx', desc: true,
+  },
+  {
+    id: 'lowpbv', name: 'Düşük PD/DD (BIST)', preset: true,
+    description: 'Piyasa değeri defter değerinin 1,5 katından az (PD/DD ≤ 1,5) ve birleşik skoru negatif olmayan hisseler. En ucuz önce.',
+    ranges: { pb: { min: 0.01, max: 1.5 }, combined_score: { min: 0 } }, sort: 'pb', desc: false,
   },
   {
     id: 'earnings', name: 'Bilançosu yaklaşanlar', preset: true,

@@ -8,13 +8,15 @@ import { StockRow } from '@/components/StockRow';
 import { Card, Segmented, StateView } from '@/components/ui';
 import { useApi } from '@/lib/api';
 import { parseNumber } from '@/lib/risk';
-import { applyFilter, describe, NUM_FIELDS, PRESETS, type NumField, type Range, type ScreenFilter } from '@/lib/screener';
+import { applyFilter, ASC_FIELDS, describe, NUM_FIELDS, PRESETS, type NumField, type Range, type ScreenFilter } from '@/lib/screener';
 import { useTheme } from '@/lib/theme';
 import type { Level, Market, StockSummary } from '@/lib/types';
 
 const SAVED_KEY = 'savedFilters';
 const MAX_SHOWN = 200;
 const LEVELS: Level[] = ['Düşük', 'Orta', 'Yüksek'];
+
+const QUICK_SORT: NumField[] = ['combined_score', 'rs_rating', 'risk_reward', 'stop_pct', 'pb', 'pe'];
 
 const EMPTY: ScreenFilter = { id: 'custom', name: 'Özel filtre', ranges: {}, sort: 'combined_score', desc: true };
 
@@ -24,6 +26,7 @@ export default function ScreenerScreen() {
   const [saved, setSaved] = useState<ScreenFilter[]>([]);
   const [active, setActive] = useState<ScreenFilter>(PRESETS[0]);
   const [editing, setEditing] = useState(false);
+  const [sortOv, setSortOv] = useState<{ key: NumField; desc: boolean } | null>(null); // sonuçları hızlı yeniden sırala
   const { data, error, loading, reload } = useApi<{ total: number; items: StockSummary[] }>(
     `/api/scan?market=${market}&list=all&limit=5000`,
   );
@@ -37,7 +40,11 @@ export default function ScreenerScreen() {
     AsyncStorage.setItem(SAVED_KEY, JSON.stringify(next)).catch(() => {});
   };
 
-  const results = useMemo(() => (data ? applyFilter(data.items, active) : []), [data, active]);
+  const results = useMemo(() => {
+    if (!data) return [];
+    const eff = sortOv && !editing ? { ...active, sort: sortOv.key, desc: sortOv.desc } : active;
+    return applyFilter(data.items, eff);
+  }, [data, active, sortOv, editing]);
   const filters = [...PRESETS, ...saved];
 
   const header = (
@@ -47,7 +54,7 @@ export default function ScreenerScreen() {
         {filters.map((fl) => {
           const on = fl.id === active.id && !editing;
           return (
-            <Pressable key={fl.id} onPress={() => { setActive(fl); setEditing(false); }}
+            <Pressable key={fl.id} onPress={() => { setActive(fl); setEditing(false); setSortOv(null); }}
               style={[styles.chip, { borderColor: on ? t.accent : t.border, backgroundColor: on ? t.accent : 'transparent' }]}>
               <Text style={[styles.chipText, { color: on ? '#FFFFFF' : t.text }]}>
                 {fl.preset ? '' : '★ '}{fl.name}
@@ -86,6 +93,22 @@ export default function ScreenerScreen() {
           ) : null}
         </Card>
       )}
+      {!editing ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, alignItems: 'center' }}>
+          <Text style={[styles.small, { color: t.muted }]}>Sırala:</Text>
+          {QUICK_SORT.map((k) => {
+            const cur = sortOv ?? { key: active.sort, desc: active.desc };
+            const on = cur.key === k;
+            const label = NUM_FIELDS.find((f) => f.key === k)?.label ?? k;
+            return (
+              <Pressable key={k} onPress={() => setSortOv({ key: k, desc: on ? !cur.desc : !ASC_FIELDS.includes(k) })}
+                style={[styles.chip, { borderColor: on ? t.accent : t.border, backgroundColor: on ? t.accent : 'transparent' }]}>
+                <Text style={[styles.chipText, { color: on ? '#FFFFFF' : t.text }]}>{label}{on ? (cur.desc ? ' ↓' : ' ↑') : ''}</Text>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
+      ) : null}
       <Text style={[styles.small, { color: t.muted }]}>
         {data ? `${results.length} hisse uyuyor (${data.total} taranan)` : ''}
         {results.length > MAX_SHOWN ? ` · ilk ${MAX_SHOWN} gösteriliyor` : ''}
@@ -167,10 +190,10 @@ function FilterEditor({ value, onChange, onSave }: {
 
       <Text style={[styles.small, { color: t.muted, marginTop: 10 }]}>Sırala</Text>
       <View style={styles.chipsRow}>
-        {NUM_FIELDS.slice(0, 6).map((fld) => {
+        {NUM_FIELDS.map((fld) => {
           const on = value.sort === fld.key;
           return (
-            <Pressable key={fld.key} onPress={() => onChange({ ...value, sort: fld.key, desc: on ? !value.desc : true })}
+            <Pressable key={fld.key} onPress={() => onChange({ ...value, sort: fld.key, desc: on ? !value.desc : !ASC_FIELDS.includes(fld.key) })}
               style={[styles.chip, { borderColor: on ? t.accent : t.border, backgroundColor: on ? t.accent : 'transparent' }]}>
               <Text style={[styles.chipText, { color: on ? '#FFFFFF' : t.text }]}>
                 {fld.label}{on ? (value.desc ? ' ↓' : ' ↑') : ''}
