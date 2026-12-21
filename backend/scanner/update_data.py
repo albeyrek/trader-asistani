@@ -3,11 +3,13 @@ import argparse
 import time
 import warnings
 
+import pandas as pd
+
 # yfinance, pandas 3.x ile kullanım dışı uyarıları basıyor; çıktıyı kirletmesin
 warnings.filterwarnings("ignore", module="yfinance")
 
 from .config import DATA_DIR, INDEX_SYMBOLS
-from .liquidity import liquidity_table
+from .liquidity import liquidity_table, merge_liquidity
 from .prices import update_prices
 from .universe import build_universe, load_universe
 
@@ -34,7 +36,10 @@ def main() -> None:
 
     prices = update_prices(symbols)
     liq = liquidity_table(prices, universe)
-    liq.to_csv(DATA_DIR / "liquidity.csv", index=False, encoding="utf-8")
+    liq_file = DATA_DIR / "liquidity.csv"
+    old = pd.read_csv(liq_file, keep_default_na=False) if args.market and liq_file.exists() else None
+    liq = merge_liquidity(old, liq, args.market)
+    liq.to_csv(liq_file, index=False, encoding="utf-8")
 
     print(f"\nTamamlandı ({time.time() - t0:.0f} sn)")
     print(f"Verisi gelen sembol: {prices['yf_symbol'].nunique()} / {len(symbols)}")
