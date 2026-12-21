@@ -14,6 +14,7 @@ Burada her piyasa için ayrı adaylar, o piyasanın seçilen çıkış kuralın�
   haftalık fark t >= GATE_T, fark >= GATE_EDGE R, yılların en az GATE_YEARS'ında pozitif ve en iyi yıl çıkarılınca da
   pozitif. Geçen yoksa sıralamayı kurallar yapar. Şampiyon tüm veriyle yeniden eğitilip kaydedilir (learn.Scorer kullanır).
 """
+import importlib.util
 import json
 import pickle
 
@@ -102,6 +103,8 @@ def dataset(market: str, samples: pd.DataFrame, trades: pd.DataFrame, sectors: p
     d["y_base"] = d["r_base"].clip(*learn.R_CLIP)
     d["y_dm"] = d["y_rule"] - d.groupby("date")["y_rule"].transform("mean")  # günün ortalamasından fark: seçim becerisi
     d["y_win"] = (d[rcol] > 0).astype(int)
+    # LambdaRank etiketi: günün adayları arasında sonucun yüzdelik dilimi (0 = en kötü beşte bir, 4 = en iyi beşte bir)
+    d["y_rank"] = (d.groupby("date")["y_rule"].rank(pct=True, method="average") * 5).clip(upper=4.999).astype(int)
     return d.sort_values("date").reset_index(drop=True), embargo
 
 
@@ -141,6 +144,13 @@ def _gbc():
                                           l2_regularization=1.0, early_stopping=False, random_state=0)
 
 
+def _lgbrank():
+    from lightgbm import LGBMRanker
+    return LGBMRanker(objective="lambdarank", n_estimators=250, learning_rate=0.03, num_leaves=8, min_child_samples=200,
+                      subsample=0.8, subsample_freq=1, colsample_bytree=0.8, reg_lambda=2.0, random_state=0, verbose=-1,
+                      n_jobs=2)
+
+
 CANDIDATES = {
     "ortak_hedef": ("Şimdiki yaklaşım (sabit hedefli planın R'si)", _gbr, "base", "y_base"),
     "dogru_hedef": ("Doğru hedef: piyasanın çıkış kuralının R'si", _gbr, "base", "y_rule"),
@@ -149,6 +159,16 @@ CANDIDATES = {
     "sektor_dogrusal": ("Doğrusal model + sektör", _ridge, "sector", "y_dm"),
     "karli_mi": ("Kârla kapanır mı (sınıflandırma) + sektör", _gbc, "sector", "y_win"),
 }
+if importlib.util.find_spec("lightgbm"):  # sıralama odaklı aday (LightGBM yoksa yarış onsuz sürer)
+    CANDIDATES["lambdarank"] = ("LambdaRank: günün adaylarını sıralamayı öğrenir (LightGBM) + sektör", _lgbrank, "sector", "y_rank")
+
+
+def fit_model(make, train: pd.DataFrame, feats: list[str], target: str):
+    """Aday modeli eğitir. LambdaRank günlere göre gruplanmış (aynı gün adayları birbiriyle sıralanır) eğitilir."""
+    if target == "y_rank":
+        t = train.sort_values("date", kind="stable")
+        return make().fit(t[feats], t[target], group=t.groupby("date", sort=True).size().to_numpy())
+    return make().fit(train[feats], train[target])
 
 
 def features_of(kind: str) -> list[str]:
@@ -167,7 +187,7 @@ def evaluate(d: pd.DataFrame, embargo: int, key: str) -> pd.DataFrame:
     for train, test in folds(d, embargo):
         if target == "y_win" and train[target].nunique() < 2:
             continue
-        m = make().fit(train[feats], train[target])
+        m = fit_model(make, train, feats, target)
         t = test[test["live"]].copy()
         t["pred"] = _predict(m, t[feats], target)
         parts.append(t)
@@ -256,7 +276,7 @@ def run(markets: tuple[str, ...] = ("BIST", "US")) -> dict:
         if champ:
             _, make, kind, target = CANDIDATES[champ]
             feats = features_of(kind)
-            model = make().fit(d[feats], d[target])
+            model = fit_model(make, d, feats, target)
             with open(path, "wb") as fh:
                 pickle.dump({"key": champ, "name": CANDIDATES[champ][0], "features": feats, "target": target,
                              "model": model, "rule": rule, "trained_at": now.isoformat(),
