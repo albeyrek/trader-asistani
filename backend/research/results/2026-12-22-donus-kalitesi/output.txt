@@ -1,0 +1,17 @@
+BIST taban    sinyal   402  yıllık %  6.49  düşüş % -12.90  işlem  257  ort. 0.47R
+BIST hacim15  sinyal   214  yıllık %  5.46  düşüş % -11.28  işlem  184  ort. 0.51R
+BIST hacim20  sinyal   148  yıllık %  3.39  düşüş % -10.60  işlem  133  ort. 0.44R
+BIST dar8     sinyal    36  yıllık %  0.67  düşüş %  -4.80  işlem   30  ort. 0.42R
+BIST dar5     sinyal     2  yıllık % -0.07  düşüş %  -1.04  işlem    1  ort. -1.0R
+BIST zayif    sinyal    98  yıllık %  3.91  düşüş %  -3.76  işlem   69  ort. 0.92R
+BIST guclu    sinyal   304  yıllık %  3.19  düşüş % -14.84  işlem  203  ort. 0.34R
+BIST: hacim: GEÇMEDİ {'ort_R>=taban+0.10': False, 'islem>=120': True, 'yillik>=taban': False, 'yillarin_%60_pozitif': True, 'iki_yarida_pozitif': True, 'komsu_ort_R>=taban+0.05': False}, dar: GEÇMEDİ {'ort_R>=taban+0.10': False, 'islem>=120': False, 'yillik>=taban': False, 'yillarin_%60_pozitif': False, 'iki_yarida_pozitif': True, 'komsu_ort_R>=taban+0.05': False}
+US taban    sinyal  8719  yıllık %  8.49  düşüş % -23.72  işlem  685  ort. 0.18R
+US hacim15  sinyal  1507  yıllık %  3.80  düşüş % -23.88  işlem  550  ort. 0.1R
+US hacim20  sinyal   645  yıllık %  0.19  düşüş % -29.32  işlem  396  ort. 0.04R
+US dar8     sinyal  2343  yıllık %  5.81  düşüş % -16.17  işlem  522  ort. 0.21R
+US dar5     sinyal   413  yıllık %  2.79  düşüş % -13.36  işlem  175  ort. 0.23R
+US zayif    sinyal  1575  yıllık %  4.93  düşüş % -18.45  işlem  159  ort. 0.33R
+US guclu    sinyal  7144  yıllık %  6.39  düşüş % -21.08  işlem  602  ort. 0.17R
+US: hacim: GEÇMEDİ {'ort_R>=taban+0.10': False, 'islem>=120': True, 'yillik>=taban': False, 'yillarin_%60_pozitif': True, 'iki_yarida_pozitif': True, 'komsu_ort_R>=taban+0.05': False}, dar: GEÇMEDİ {'ort_R>=taban+0.10': False, 'islem>=120': True, 'yillik>=taban': False, 'yillarin_%60_pozitif': True, 'iki_yarida_pozitif': True, 'komsu_ort_R>=taban+0.05': True}
+Bitti (318 sn)
