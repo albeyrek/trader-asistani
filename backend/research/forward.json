@@ -1,0 +1,21 @@
+{
+ "rules": [
+  {
+   "id": "abd-sikisma-e30",
+   "title": "ABD: sıkışmış adaylar sıralamada öne alınır",
+   "adopted": "2026-12-21",
+   "market": "US",
+   "test": {
+    "annual_return_pct": 7.75,
+    "base_annual_return_pct": -1.97,
+    "avg_r": 0.13,
+    "base_avg_r": 0.01,
+    "source": "research/reports/2026-12-20.md"
+   },
+   "review_after_weeks": 8,
+   "review_on": "2027-02-15",
+   "revert_if": "8 hafta sonra işaretli adayların canlı ortalama R'si 0,065'in (test 0,13R'nin yarısı) altındaysa ya da işaretsiz adaylardan kötüyse geri alma önerilir (en az 15 sonuçlanan işaretli işlem şartıyla)",
+   "live_source": "assistant_score.json -> US.squeeze (flagged_avg_r, other_avg_r)"
+  }
+ ]
+}

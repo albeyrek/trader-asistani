@@ -233,6 +233,14 @@ function BuyForm({ c, defaultPrice, defaultQty, onSave, onCancel }: {
   const fill = Number(px.includes(',') ? px.replace(/\./g, '').replace(',', '.') : px.trim());
   const n = Math.floor(Number(qty.replace(/[^0-9]/g, '')) || 0);
   const err = !(fill > 0) ? 'Alış fiyatını yaz.' : fill <= c.stop ? `Alış fiyatı stopun (${f.price(c.stop)}) üstünde olmalı.` : null;
+  // Dolum konumu: 0 = giriş bölgesinin alt sınırı, 100 = üst sınırı. Üstünde almak testte ortalama R'yi düşürüyor (BIST: 0,56 -> 0,38).
+  const span = c.entry_high - c.entry_low;
+  const zonePos = fill > 0 && span > 0 ? ((fill - c.entry_low) / span) * 100 : null;
+  const zoneText =
+    zonePos == null ? null
+      : fill > c.entry_high ? `Alış fiyatı giriş bölgesinin ÜSTÜNDE (bölge ${f.price(c.entry_low)} – ${f.price(c.entry_high)}). Testte bölgenin üst sınırında alım, kazancı belirgin azalttı; bölgeye dönmesini beklemek daha iyi olabilir.`
+      : fill < c.entry_low ? `Alış fiyatı bölgenin altında (${f.price(c.entry_low)} – ${f.price(c.entry_high)}); stopa yakın olduğundan planı gözden geçir.`
+      : `Giriş bölgesinin %${f.num(zonePos, 0)}'inde (0 = alt sınır, 100 = üst sınır). Alt yarıda almak testte daha iyi sonuç verdi.`;
   return (
     <View style={[styles.form, { borderColor: t.border }]}>
       <Text style={[styles.small, { color: t.text, fontWeight: '700' }]}>Alışını kaydet</Text>
@@ -247,6 +255,9 @@ function BuyForm({ c, defaultPrice, defaultQty, onSave, onCancel }: {
             style={[styles.input, { color: t.text, borderColor: t.border }]} />
         </View>
       </View>
+      {zoneText ? (
+        <Text style={[styles.small, { color: fill > c.entry_high ? t.warn : t.muted }]}>{zoneText}</Text>
+      ) : null}
       <Text style={[styles.small, { color: err ? t.down : t.muted }]}>
         {err ?? 'Buluta yalnızca plan gider (kod, alış fiyatı, stop, kural); adet ve maliyet telefonda kalır.'}
       </Text>

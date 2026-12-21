@@ -20,6 +20,12 @@ sıkı testten geçer; geçemeyen devreye girmez. Kullanıcı yazılımcı deği
 7. **Dürüstlük.** Şart geçmediyse "geçmedi" yaz. Canlı işlem sayısı azsa (piyasa başına 15 kapanmış işlemden az)
    canlı sonuçtan kesin hüküm çıkarma.
 
+8. **Çoklu test dürüstlüğü ve ileri izleme.** Aynı veride ne kadar çok fikir denenirse şans eseri geçen kural ihtimali artar.
+   `python -m scanner.trials` bugüne dek denenen deney ve seçenek sayısını `research/trials.json`'a yazar; her haftalık rapor "bugüne
+   dek N deney, M seçenek" cümlesini içerir ve yeni bir kuralı onaylarken bunu belirtir. Canlıya alınan her kural `research/forward.json`'a
+   kaydedilir ve 8 hafta "ileri izleme"de sayılır: canlı sonuçlar test beklentisinin yarısına bile ulaşmıyorsa rapor, kuralın geri
+   alınmasını önerir (PR ile, kullanıcı onayıyla). Test verisinin son dönemi de zaten görülmüş olduğundan gerçek hold-out ileri izlemedir.
+
 ## Haftalık akış (toplam 2-3 saat)
 
 1. **Durumu oku.** Bu dosya, `backend/roadmap.json`, `backend/changelog.json` (son girdiler) ve
@@ -91,6 +97,7 @@ canlı özetler (`pack/`) aynı klasörde. 2 saatte sonuç gelmezse raporda beli
 ```markdown
 # Haftalık analiz – <tarih>
 **Özet:** <iki cümle: bu hafta ne denendi, sonuç ne, kullanıcının yapması gereken bir şey var mı>
+_Bugüne dek <N> deney, en az <M> seçenek denendi (`research/trials.json`); ileri izlemedeki kurallar: <forward.json özeti>._
 
 ## Canlı durum
 <BIST ve ABD: kapanan işlem, ortalama R, isabet; test beklentisine göre; sağlık uyarıları>

@@ -18,7 +18,7 @@ import { quoteKey, useQuotes } from '@/lib/quotes';
 import { useSettings } from '@/lib/settings';
 import { regimeColors, useTheme } from '@/lib/theme';
 import type {
-  Agenda, AssistantData, AssistantMarket, AssistantScore, AssistantScoreMarket, ExitsReport, Health, Market, ModelMeta, PaperReport,
+  Agenda, AssistantData, AssistantMarket, AssistantScore, AssistantScoreMarket, ExitsReport, Health, Market, ModelMeta, PaperReport, PaperResult,
   StockSummary,
   TradeStatus,
   UsStrategy,
@@ -89,7 +89,7 @@ export default function AssistantScreen() {
             <Ionicons name="chevron-forward" size={18} color={t.muted} />
           </Pressable>
           <PortfolioCheck market={market} mk={mk} />
-          <ScoreCard sc={score.data?.[market]} />
+          <ScoreCard sc={score.data?.[market]} exp={paperRep.data?.backtest?.markets?.[market]?.expect ?? null} />
           <ModelCard meta={model.data} market={market} ranking={mk.ranking} champion={mk.champion} />
           <ExitsCard rep={exitsRep.data} market={market} />
           <Text style={[styles.disclaimer, { color: t.muted }]}>
@@ -243,7 +243,7 @@ const TRADE_TEXT: Record<TradeStatus, string> = {
   trail: 'iz süren stop (kâr)', repeat: 'süren plan (sayılmadı)',
 };
 
-function ScoreCard({ sc }: { sc: AssistantScoreMarket | undefined }) {
+function ScoreCard({ sc, exp }: { sc: AssistantScoreMarket | undefined; exp: PaperResult['expect'] }) {
   const t = useTheme();
   const r = (v: number | null) => (v == null ? '—' : `${v > 0 ? '+' : ''}${f.num(v, 2)}R`);
   return (
@@ -270,6 +270,25 @@ function ScoreCard({ sc }: { sc: AssistantScoreMarket | undefined }) {
             {sc.repeats ? ` · ${sc.repeats} tekrar (aynı plan yeniden listelendi, ayrı işlem sayılmadı)` : ''}. Az sayıda
             işlemle sonuçlar şansa bağlıdır.
           </Text>
+          {exp ? (
+            <View style={[styles.expect, { backgroundColor: t.neutralBg }]}>
+              <Text style={[styles.small, { color: t.text, fontWeight: '700' }]}>Ne beklemeli?</Text>
+              <Text style={[styles.small, { color: t.text }]}>
+                2018’den beri testte işlemlerin %{f.num(exp.win_rate, 0)}’i kârla kapandı; kâr ortalama {r(exp.avg_win_r)}, zarar ortalama{' '}
+                {r(exp.avg_loss_r)}. Her {exp.window} işlemde en uzun kayıp serisi tipik olarak {exp.streak_p50}, on pencerenin
+                dokuzunda en çok {exp.streak_p90} idi (en uzunu {exp.streak_max}). {exp.window} işlemlik pencerelerin %
+                {f.num(exp.negative_windows_pct, 0)}’i toplamda zararla bitti. Üst üste birkaç stop bu stratejide olağandır;
+                tek başına strateji bozuldu demek değildir.
+                {sc.closed < exp.window ? ` Canlıda henüz ${sc.closed} işlem sonuçlandı (bir pencere için en az ${exp.window} gerekir).` : ''}
+              </Text>
+            </View>
+          ) : null}
+          {sc.squeeze ? (
+            <Text style={[styles.small, { color: t.muted, marginTop: 6 }]}>
+              Sıkışma kuralı izleniyor (ABD): işaretli {sc.squeeze.flagged} işlem {r(sc.squeeze.flagged_avg_r)}, işaretsiz {sc.squeeze.other}{' '}
+              işlem {r(sc.squeeze.other_avg_r)}. Test beklentisi işaretli adayların biraz daha iyi çıkması; birkaç hafta sonra anlamlıdır.
+            </Text>
+          ) : null}
           {sc.trades.slice(0, 10).map((x) => (
             <View key={`${x.date}-${x.symbol}`} style={[styles.trade, { borderTopColor: t.border }]}>
               <Text style={[styles.small, { color: t.text, flex: 1 }]}>{f.date(x.date)} · {x.symbol}</Text>
@@ -304,6 +323,7 @@ const styles = StyleSheet.create({
   stats: { flexDirection: 'row', marginTop: 10 },
   statValue: { fontSize: 16, fontWeight: '700', fontVariant: ['tabular-nums'] },
   trade: { flexDirection: 'row', gap: 10, paddingVertical: 5, borderTopWidth: StyleSheet.hairlineWidth },
+  expect: { borderRadius: 10, padding: 10, gap: 4, marginTop: 10 },
   tradeR: { width: 56, textAlign: 'right', fontVariant: ['tabular-nums'] },
   disclaimer: { fontSize: 11, textAlign: 'center', lineHeight: 16, marginTop: 4 },
   ask: {

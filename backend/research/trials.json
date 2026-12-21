@@ -1,0 +1,101 @@
+{
+ "experiments": 19,
+ "variants": 87,
+ "items": [
+  {
+   "id": "2026-12-12-abd-hacimli-bosluk",
+   "title": "ABD: hacimli yukarı boşluk",
+   "variants": 4
+  },
+  {
+   "id": "2026-12-12-giris-zamanlamasi",
+   "title": "Giriş zamanlaması",
+   "variants": 6
+  },
+  {
+   "id": "2026-12-12-hacim-birikimi-2",
+   "title": "Hacim birikimi",
+   "variants": 8
+  },
+  {
+   "id": "2026-12-12-kur-ortami",
+   "title": "BIST: kur ortamı",
+   "variants": 4
+  },
+  {
+   "id": "2026-12-12-sikisma-kirilim",
+   "title": "Sıkışma sonrası kırılım",
+   "variants": 8
+  },
+  {
+   "id": "2026-12-19-sikisma-abd-dogrulama-2",
+   "title": "Sıkışma sonrası kırılım – ABD doğrulaması",
+   "variants": 4
+  },
+  {
+   "id": "2026-12-19-sikisma-abd-dogrulama",
+   "title": "Sıkışma sonrası kırılım – ABD doğrulaması",
+   "variants": 1
+  },
+  {
+   "id": "2026-12-20-abd-siki-dogrulama-2",
+   "title": "ABD sıkışma (eşit puan giderilmiş) ve rejim molası",
+   "variants": 5
+  },
+  {
+   "id": "2026-12-20-abd-siki-dogrulama",
+   "title": "ABD sıkışma (eşit puan giderilmiş) ve rejim molası",
+   "variants": 1
+  },
+  {
+   "id": "2026-12-20-bist-canli-stoplar",
+   "title": "Canlı BIST stopları: bağlantılı mı?",
+   "variants": 1
+  },
+  {
+   "id": "2026-12-20-bist-saglamlik",
+   "title": "BIST sağlamlık testi",
+   "variants": 5
+  },
+  {
+   "id": "2026-12-20-ilk-stop-mesafesi",
+   "title": "İlk stop mesafesi",
+   "variants": 8
+  },
+  {
+   "id": "2026-12-20-olasilik-kalibrasyonu",
+   "title": "Olasılık kalibrasyonu",
+   "variants": 2
+  },
+  {
+   "id": "2026-12-21-abd-rr3-yeni-taban",
+   "title": "ABD: R/R>=3 (sıkışma açıkken)",
+   "variants": 4
+  },
+  {
+   "id": "2026-12-21-bayat-model",
+   "title": "Bayat olasılık modeli pahalı mı?",
+   "variants": 1
+  },
+  {
+   "id": "2026-12-21-choch-dip-donusu",
+   "title": "CHoCH ile dipten dönüş (ödül/risk >= 3)",
+   "variants": 8
+  },
+  {
+   "id": "2026-12-21-choch-ek-kurulum",
+   "title": "CHoCH dönüşlerini ek kurulum olarak eklemek",
+   "variants": 8
+  },
+  {
+   "id": "2026-12-21-rr3-filtresi",
+   "title": "Risk/ödül en az 3 filtresi",
+   "variants": 8
+  },
+  {
+   "id": "2026-12-22-lambdarank-adayi",
+   "title": "LambdaRank sıralama adayı",
+   "variants": 1
+  }
+ ]
+}
