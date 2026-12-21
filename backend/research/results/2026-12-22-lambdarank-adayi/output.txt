@@ -1,0 +1,40 @@
+BIST sektor_dogrusal  ilk5 +0.943R (kural +0.742) fark +0.201 t 3.11 yıl pozitif %88 | ŞAMPİYON ŞARTINI GEÇTİ  [3 sn]
+BIST sektor           ilk5 +0.797R (kural +0.742) fark +0.055 t 0.85 yıl pozitif %38 | fark anlamlı değil (t 0.85 < 2.5); yılların yalnızca %38'inde iyi; en iyi yıl (2022) çıkarılınca üstünlük kalmıyor  [7 sn]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/trader-asistani/trader-asistani/backend/scanner/lambdaranklab.py", line 61, in <module>
+    main()
+  File "/home/runner/work/trader-asistani/trader-asistani/backend/scanner/lambdaranklab.py", line 44, in main
+    oos = research.evaluate(d, embargo, key)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/trader-asistani/trader-asistani/backend/scanner/research.py", line 190, in evaluate
+    m = fit_model(make, train, feats, target)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/trader-asistani/trader-asistani/backend/scanner/research.py", line 170, in fit_model
+    return make().fit(t[feats], t[target], group=t.groupby("date", sort=True).size().to_numpy())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/lightgbm/sklearn.py", line 1966, in fit
+    super().fit(
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/lightgbm/sklearn.py", line 1171, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/lightgbm/engine.py", line 296, in train
+    booster = Booster(params=params, train_set=train_set)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/lightgbm/basic.py", line 3758, in __init__
+    train_set.construct()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/lightgbm/basic.py", line 2574, in construct
+    self._lazy_init(
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/lightgbm/basic.py", line 2101, in _lazy_init
+    data, feature_name, categorical_feature, self.pandas_categorical = _data_from_pandas(
+                                                                       ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/lightgbm/basic.py", line 795, in _data_from_pandas
+    _pandas_to_numpy(data, target_dtype=target_dtype),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/lightgbm/basic.py", line 739, in _pandas_to_numpy
+    _check_for_bad_pandas_dtypes(data.dtypes)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/lightgbm/basic.py", line 730, in _check_for_bad_pandas_dtypes
+    raise ValueError(
+ValueError: pandas dtypes must be int, float or bool.
+Fields with bad pandas dtypes: sec_breadth50: object

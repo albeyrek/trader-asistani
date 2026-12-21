@@ -101,6 +101,36 @@ def anomalies(prices: pd.DataFrame, market: str) -> set[str]:
     return set(px.loc[chg.abs() > lim, "yf_symbol"])
 
 
+def _max_run(flags: np.ndarray) -> int:
+    best = run = 0
+    for v in flags:
+        run = run + 1 if v else 0
+        best = max(best, run)
+    return best
+
+
+def expectation(rs: list[float], window: int = 20) -> dict | None:
+    """Kapanan işlemlerin dağılımı: kullanıcı "kaç işlemde bir kazanırım, üst üste kaç stop normal" sorusuna cevap bulsun.
+    window işlemlik kayan pencerelerde en uzun kayıp serisi ve toplam R'nin negatif olduğu pencere oranı."""
+    a = np.asarray(rs, dtype=float)
+    if len(a) < 3 * window:
+        return None
+    loss = a <= 0
+    starts = range(0, len(a) - window + 1, 5)
+    streaks = [_max_run(loss[i:i + window]) for i in starts]
+    sums = [float(a[i:i + window].sum()) for i in starts]
+    wins, losses = a[~loss], a[loss]
+    return {
+        "n": int(len(a)), "window": window, "win_rate": round(float((~loss).mean()) * 100, 1),
+        "avg_win_r": round(float(wins.mean()), 2) if len(wins) else None,
+        "avg_loss_r": round(float(losses.mean()), 2) if len(losses) else None,
+        "streak_p50": int(np.percentile(streaks, 50)), "streak_p90": int(np.percentile(streaks, 90)),
+        "streak_max": int(max(streaks)),
+        "negative_windows_pct": round(float(np.mean([s < 0 for s in sums])) * 100, 1),
+        "window_r_p10": round(float(np.percentile(sums, 10)), 1), "window_r_p50": round(float(np.percentile(sums, 50)), 1),
+    }
+
+
 def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: str | None = None,
              max_closed: int = 40, idle: str = "cash", brake: dict | None = None,
              risk_pct: float = RISK_PCT, max_positions: int = MAX_POSITIONS,
@@ -353,6 +383,7 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
         "trades": len(closed), "open_count": len(open_rows),
         "win_rate": round(float(np.mean([r > 0 for r in rs])) * 100, 1) if rs else None,
         "avg_r": round(float(np.mean(rs)), 2) if rs else None,
+        "expect": expectation(rs),
         "exposure_pct": round(float(np.mean(invested_share)) * 100, 1) if invested_share else 0.0,
         "curve": [[d.date().isoformat(), round(e, 2), round(i, 2)] for d, e, i in curve[::step]]
         + ([[curve[-1][0].date().isoformat(), round(curve[-1][1], 2), round(curve[-1][2], 2)]] if step > 1 else []),

@@ -447,6 +447,7 @@ export interface AssistantScoreMarket {
   win_rate: number | null;
   avg_r: number | null;
   total_r: number | null;
+  squeeze?: { flagged: number; flagged_avg_r: number | null; other: number; other_avg_r: number | null } | null;
   trades: AssistantTrade[];
 }
 
@@ -676,6 +677,9 @@ export interface PaperResult {
   win_rate: number | null;
   avg_r: number | null;
   exposure_pct: number;
+  /** kapanan işlemlerin dağılımı (kayan 20 işlemlik pencereler) */
+  expect?: { n: number; window: number; win_rate: number; avg_win_r: number | null; avg_loss_r: number | null; streak_p50: number;
+    streak_p90: number; streak_max: number; negative_windows_pct: number; window_r_p10: number; window_r_p50: number } | null;
   curve: [string, number, number][]; // tarih, portföy, aynı sermayeyle endeks
   open: { symbol: string; entry_date: string; fill: number; last: number; stop: number; shares: number; value: number;
     pnl_pct: number; r: number; days: number }[];

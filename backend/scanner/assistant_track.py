@@ -24,7 +24,7 @@ MAX_HOLD = 20
 MAX_SNAPSHOTS = 400
 RECENT_TRADES = 30
 PLAN_FIELDS = ("symbol", "setup", "entry_low", "entry_high", "stop", "target1", "close", "rr")
-OPTIONAL_FIELDS = ("atr", "exit_rule")  # eski kayıtlarda yok
+OPTIONAL_FIELDS = ("atr", "exit_rule", "squeeze")  # eski kayıtlarda yok (squeeze: ABD sıkışma öne alma, 21 Aralık 2026'dan itibaren)
 
 
 def load_history() -> list[dict]:
@@ -152,7 +152,7 @@ def trades_of(history: list[dict], prices: pd.DataFrame, market: str) -> list[di
             if bars is None:
                 continue
             base = {"date": h["date"], "symbol": c["symbol"], "setup": c["setup"], "regime": h.get("regime"),
-                    "planned_rr": c.get("rr")}
+                    "planned_rr": c.get("rr"), "squeeze": c.get("squeeze")}
             prev = busy.get(c["symbol"])
             if prev and h["date"] <= prev[0]:
                 trades.append({**base, "status": "repeat", "repeat_of": prev[1], "days": 0, "r": None, "fill": None,
@@ -174,6 +174,17 @@ def active_plans(history: list[dict], prices: pd.DataFrame, market: str, today: 
         elif t["status"] == "not_filled" and _busy_until(t["date"], t) >= today and t["date"] < today:
             out[t["symbol"]] = {"since": t["date"], "status": "pending", "fill": None}
     return out
+
+
+def _squeeze_split(closed: list[dict]) -> dict | None:
+    """Sıkışma öne alma kuralının ileri izlemesi: işaretli (squeeze=True) ve işaretsiz adayların canlı sonuçları (yalnızca ABD,
+    işaret 21 Aralık 2026'dan beri kayıtlı). Test beklentisi: işaretli +0,13R, genel +0,12R civarı (abdlab)."""
+    flagged = [t["r"] for t in closed if t.get("squeeze") is True]
+    other = [t["r"] for t in closed if t.get("squeeze") is False]
+    if not flagged and not other:
+        return None
+    mean = lambda xs: round(float(np.mean(xs)), 2) if xs else None  # noqa: E731
+    return {"flagged": len(flagged), "flagged_avg_r": mean(flagged), "other": len(other), "other_avg_r": mean(other)}
 
 
 def evaluate(history: list[dict], prices: pd.DataFrame) -> dict:
@@ -202,6 +213,7 @@ def evaluate(history: list[dict], prices: pd.DataFrame) -> dict:
             "avg_r": round(float(rs.mean()), 2) if len(rs) else None,
             "total_r": round(float(rs.sum()), 2) if len(rs) else None,
             "closed_rs": [round(float(x), 3) for x in rs],  # sapma alarmı için (health.drift)
+            "squeeze": _squeeze_split(closed),
             "trades": list(reversed(all_trades))[:RECENT_TRADES],
         }
     return out
