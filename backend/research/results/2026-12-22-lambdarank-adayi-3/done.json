@@ -1,0 +1,22 @@
+{
+ "id": "2026-12-22-lambdarank-adayi-3",
+ "request": "2026-12-22-lambdarank-adayi-3.json",
+ "started_at": "2026-12-21T23:08:43Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "error",
+ "exit_code": 1,
+ "files": [],
+ "finished_at": "2026-12-21T23:09:09Z",
+ "minutes": 0.4
+}
