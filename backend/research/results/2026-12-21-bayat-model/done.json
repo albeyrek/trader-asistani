@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-21-bayat-model",
+ "request": "2026-12-21-bayat-model.json",
+ "started_at": "2026-12-21T17:14:25Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "modelbayatlab_test.json"
+ ],
+ "finished_at": "2026-12-21T17:16:57Z",
+ "minutes": 2.5
+}
