@@ -1,6 +1,6 @@
 {
- "experiments": 24,
- "variants": 111,
+ "experiments": 27,
+ "variants": 121,
  "items": [
   {
    "id": "2026-12-12-abd-hacimli-bosluk",
@@ -103,6 +103,11 @@
    "variants": 14
   },
   {
+   "id": "2026-12-22-erken-giris-abd",
+   "title": "Erken giriş (zirve yorgunluğu) - ABD",
+   "variants": 7
+  },
+  {
    "id": "2026-12-22-erken-giris-bist-2",
    "title": "Erken giriş (zirve yorgunluğu) - BIST",
    "variants": 7
@@ -116,6 +121,16 @@
    "id": "2026-12-22-lambdarank-adayi-2",
    "title": "LambdaRank sıralama adayı",
    "variants": 1
+  },
+  {
+   "id": "2026-12-22-lambdarank-adayi-3",
+   "title": "LambdaRank sıralama adayı",
+   "variants": 1
+  },
+  {
+   "id": "2026-12-22-lambdarank-adayi-4",
+   "title": "LambdaRank sıralama adayı",
+   "variants": 2
   },
   {
    "id": "2026-12-22-lambdarank-adayi",

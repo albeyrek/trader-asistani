@@ -9,6 +9,7 @@ import io
 import json
 import math
 import time
+from pathlib import Path
 
 import pandas as pd
 import requests
@@ -17,6 +18,7 @@ from .config import DATA_DIR, HTTP_HEADERS
 from .universe import BIST_URL
 
 FUND_FILE = DATA_DIR / "fundamentals.json"
+SEED_FILE = Path(__file__).resolve().parent / "seed" / "us_sectors.json"  # depoda: {"US:KOD": {"sector", "industry"}}
 NASDAQ_SCREENER = "https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=10000&download=true"
 NASDAQ_HEADERS = {"Accept": "application/json",
                   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/141.0 Safari/537.36"}
@@ -90,26 +92,44 @@ def flags(f: dict | None, market: str) -> list[str]:
 
 def build() -> dict[str, dict]:
     out: dict[str, dict] = {}
-    for name, fn in (("BIST", bist), ("ABD", us)):
+    failed: list[str] = []
+    for name, fn, prefix in (("BIST", bist, "BIST:"), ("ABD", us, "US:")):
         try:
             part = fn()
             out.update(part)
             print(f"  {name}: {len(part)} hisse")
         except Exception as exc:  # bir kaynak çalışmazsa diğeri yine yazılsın
             print(f"  ! {name} temel verileri alınamadı: {exc}")
+            failed.append(prefix)
+    if failed:  # alınamayan piyasanın önceki kayıtları silinmez (Nasdaq bulutta sık zaman aşımı verir; sektör verisi kaybolmasın)
+        for key, val in _read(FUND_FILE).items():
+            if key.startswith(tuple(failed)):
+                out.setdefault(key, val)
     if out:
         DATA_DIR.mkdir(parents=True, exist_ok=True)
         FUND_FILE.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     return out
 
 
-def load() -> dict[str, dict]:
-    if not FUND_FILE.exists():
-        return {}
+def _read(path) -> dict[str, dict]:
     try:
-        return json.loads(FUND_FILE.read_text(encoding="utf-8"))
+        d = json.loads(path.read_text(encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
     except (OSError, json.JSONDecodeError):
         return {}
+
+
+def load() -> dict[str, dict]:
+    """Temel veriler. ABD'de Nasdaq buluttan çoğu zaman yanıt vermediği için depodaki sektör listesi (SEED_FILE, yalnızca sektör ve
+    endüstri; değerleme ya da piyasa değeri yok) eksik kayıtları tamamlar: sektör özellikleri ve sektör gösterimi ABD'de de çalışsın."""
+    out = _read(FUND_FILE)
+    for key, val in _read(SEED_FILE).items():
+        cur = out.get(key)
+        if cur is None:
+            out[key] = dict(val)
+        elif not cur.get("sector") and val.get("sector"):
+            out[key] = {**cur, **{k: v for k, v in val.items() if not cur.get(k)}}
+    return out
 
 
 def main() -> None:

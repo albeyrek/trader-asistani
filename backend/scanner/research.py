@@ -175,6 +175,12 @@ def features_of(kind: str) -> list[str]:
     return BASE_FEATURES + (SECTOR_FEATURES if kind == "sector" else [])
 
 
+def usable(train: pd.DataFrame, feats: list[str]) -> list[str]:
+    """Eğitimde en az 2 farklı değeri olan özellikler. Boş ya da sabit sütun bilgi taşımaz, HistGradientBoosting'i ise çökertir
+    (ör. bir piyasanın sektör verisi gelmediğinde); sonuçlar sağlam sütunlarda değişmez."""
+    return [c for c in feats if train[c].nunique(dropna=True) >= 2]
+
+
 def _predict(model, x: pd.DataFrame, target: str) -> np.ndarray:
     if target == "y_rank":  # LightGBM nesne (object) türlü sütunları kabul etmez
         x = x.astype(float)
@@ -189,9 +195,12 @@ def evaluate(d: pd.DataFrame, embargo: int, key: str) -> pd.DataFrame:
     for train, test in folds(d, embargo):
         if target == "y_win" and train[target].nunique() < 2:
             continue
-        m = fit_model(make, train, feats, target)
+        f = usable(train, feats)
+        if not f:
+            continue
+        m = fit_model(make, train, f, target)
         t = test[test["live"]].copy()
-        t["pred"] = _predict(m, t[feats], target)
+        t["pred"] = _predict(m, t[f], target)
         parts.append(t)
     return pd.concat(parts) if parts else pd.DataFrame()
 
@@ -277,7 +286,7 @@ def run(markets: tuple[str, ...] = ("BIST", "US")) -> dict:
         path = learn.MODEL_DIR / CHAMPION_FILE.name.format(market=market)
         if champ:
             _, make, kind, target = CANDIDATES[champ]
-            feats = features_of(kind)
+            feats = usable(d, features_of(kind))
             model = fit_model(make, d, feats, target)
             with open(path, "wb") as fh:
                 pickle.dump({"key": champ, "name": CANDIDATES[champ][0], "features": feats, "target": target,
