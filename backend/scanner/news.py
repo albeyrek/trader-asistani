@@ -20,6 +20,8 @@ from .sentiment import MARKET, VOLATILITY, classify, tr_lower
 
 ITEMS_FILE = DATA_DIR / "news_items.parquet"
 SUMMARY_FILE = DATA_DIR / "news_summary.parquet"
+ARCHIVE_FILE = DATA_DIR / "news_archive.parquet"  # basın haberleri birikir (yayınlanmaz; ileride test için)
+ARCHIVE_COLUMNS = ["market", "symbol", "source", "published", "title", "sentiment", "seen"]
 WATCHLIST_FILE = ROOT / "watchlist.txt"
 
 HALF_LIFE_DAYS = 7      # haberin etkisi 7 günde yarıya iner
@@ -213,6 +215,17 @@ def merge_into_scan(summary: pd.DataFrame) -> pd.DataFrame:
     return scan
 
 
+def archive(items: pd.DataFrame, now: pd.Timestamp | None = None) -> int:
+    """Basın haberlerini ilk görüldükleri anla saklar (KAP'ın kendi arşivi var). `seen` geleceği görmeyen test içindir: haber
+    o andan önce bilinmiyordu. Günlük dosya her gün üzerine yazıldığı için bu olmadan haberin etkisi sonradan sınanamaz."""
+    new = items[items["source"] != "KAP"].assign(seen=now or pd.Timestamp.now(tz="UTC"))[ARCHIVE_COLUMNS]
+    old = pd.read_parquet(ARCHIVE_FILE) if ARCHIVE_FILE.exists() else None
+    out = new if old is None else pd.concat([old, new], ignore_index=True)
+    out = out.drop_duplicates(["market", "symbol", "title"], keep="first").reset_index(drop=True)
+    out.to_parquet(ARCHIVE_FILE, index=False)
+    return len(out)
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--top", type=int, default=30, help="Her piyasada en yüksek/en düşük N hisse için haber çek")
@@ -226,6 +239,10 @@ def main() -> None:
     else:
         items = collect_items(pd.read_parquet(RESULTS_FILE), args.top, args.days)
     items.to_parquet(ITEMS_FILE, index=False)
+    try:
+        print(f"Haber arşivi: {archive(items)} basın haberi")
+    except Exception as exc:  # arşiv günlük taramayı durdurmasın
+        print(f"  ! haber arşivi yazılamadı: {exc}")
     summary = summarize(items)
     summary.to_parquet(SUMMARY_FILE, index=False)
     merged = merge_into_scan(summary)
