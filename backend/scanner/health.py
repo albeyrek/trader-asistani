@@ -91,9 +91,16 @@ def learning_checks(model_meta: dict | None, exits_rep: dict | None, kap_days: i
         if not meta:
             out.append(_check(cid, name, "warn", "Henüz çalışmadı"))
             continue
-        age = (now - pd.Timestamp(meta[key])).days
+        # Haftalık öğrenme çalışıp yeni model testi geçemezse eski model bilerek korunur ve "trained_at" değişmez;
+        # tazelik bu yüzden son denemeye göre ölçülür (yoksa sağlam sistem "Sorun var" görünür).
+        attempt = meta.get("last_attempt") or {}
+        age = (now - pd.Timestamp(attempt.get("at") or meta[key])).days
         st = "ok" if age <= 8 else "warn" if age <= 15 else "error"
-        out.append(_check(cid, name, st, f"Son güncelleme {age} gün önce (haftalık öğrenme cumartesi çalışır)"))
+        detail = f"Son güncelleme {age} gün önce (haftalık öğrenme cumartesi çalışır)"
+        if attempt.get("at") and not attempt.get("adopted", True):
+            used = pd.Timestamp(meta[key]).strftime("%d.%m.%Y")
+            detail = f"Son deneme {age} gün önce: yeni model testi geçemedi, {used} tarihli model kullanılıyor"
+        out.append(_check(cid, name, st, detail))
     if kap_days is not None:
         total = (date.today() - date(2016, 11, 1)).days
         pct = min(100.0, kap_days / total * 100)
