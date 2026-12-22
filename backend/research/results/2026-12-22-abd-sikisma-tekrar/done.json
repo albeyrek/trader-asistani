@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-22-abd-sikisma-tekrar",
+ "request": "2026-12-22-abd-sikisma-tekrar.json",
+ "started_at": "2026-12-22T05:48:40Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "abdlab_test.json"
+ ],
+ "finished_at": "2026-12-22T05:51:01Z",
+ "minutes": 2.4
+}

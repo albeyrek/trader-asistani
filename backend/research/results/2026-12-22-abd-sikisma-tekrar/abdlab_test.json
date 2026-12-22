@@ -1,0 +1,150 @@
+{
+ "generated_at": "2026-12-22T05:48:53.112562+00:00",
+ "markets": {
+  "US": {
+   "variants": {
+    "simdiki": {
+     "cagr": -3.55,
+     "max_dd": -53.77,
+     "ratio": -0.066,
+     "trades": 970,
+     "avg_r": -0.04,
+     "brake_buys": 0,
+     "years": {
+      "2018": -11.0,
+      "2019": 12.2,
+      "2020": 15.2,
+      "2021": -0.3,
+      "2022": -25.9,
+      "2023": -6.9,
+      "2024": -13.6,
+      "2025": 13.3,
+      "2026": -6.6
+     }
+    },
+    "e25": {
+     "cagr": 5.24,
+     "max_dd": -43.0,
+     "ratio": 0.122,
+     "trades": 996,
+     "avg_r": 0.11,
+     "brake_buys": 0,
+     "years": {
+      "2018": -2.9,
+      "2019": 8.2,
+      "2020": 75.7,
+      "2021": -0.3,
+      "2022": -21.8,
+      "2023": 17.8,
+      "2024": -7.9,
+      "2025": 15.3,
+      "2026": -12.3
+     },
+     "checks": {
+      "cagr": true,
+      "ratio": true,
+      "dd": true,
+      "years": true,
+      "halves": true,
+      "without_best": true,
+      "all": true,
+      "first4": true
+     }
+    },
+    "e30": {
+     "cagr": 3.56,
+     "max_dd": -54.42,
+     "ratio": 0.065,
+     "trades": 1004,
+     "avg_r": 0.1,
+     "brake_buys": 0,
+     "years": {
+      "2018": 9.8,
+      "2019": 6.6,
+      "2020": 68.6,
+      "2021": -6.1,
+      "2022": -23.3,
+      "2023": 1.0,
+      "2024": -12.9,
+      "2025": 23.7,
+      "2026": -11.5
+     },
+     "checks": {
+      "cagr": true,
+      "ratio": true,
+      "dd": true,
+      "years": true,
+      "halves": true,
+      "without_best": true,
+      "all": true,
+      "first4": true
+     }
+    },
+    "e35": {
+     "cagr": 5.53,
+     "max_dd": -33.5,
+     "ratio": 0.165,
+     "trades": 1000,
+     "avg_r": 0.08,
+     "brake_buys": 0,
+     "years": {
+      "2018": -2.6,
+      "2019": 19.3,
+      "2020": 64.6,
+      "2021": 0.4,
+      "2022": -18.2,
+      "2023": 14.5,
+      "2024": -7.1,
+      "2025": 12.6,
+      "2026": -13.9
+     },
+     "checks": {
+      "cagr": true,
+      "ratio": true,
+      "dd": true,
+      "years": true,
+      "halves": true,
+      "without_best": true,
+      "all": true,
+      "first4": true
+     }
+    },
+    "rejim_mola": {
+     "cagr": -2.33,
+     "max_dd": -45.92,
+     "ratio": -0.051,
+     "trades": 871,
+     "avg_r": -0.02,
+     "brake_buys": 0,
+     "years": {
+      "2018": -10.2,
+      "2019": 4.3,
+      "2020": 20.1,
+      "2021": 0.2,
+      "2022": -25.5,
+      "2023": -12.2,
+      "2024": 5.8,
+      "2025": 15.0,
+      "2026": -9.8
+     },
+     "checks": {
+      "cagr": false,
+      "ratio": true,
+      "dd": true,
+      "years": true,
+      "halves": false,
+      "without_best": false,
+      "all": false,
+      "first4": false
+     }
+    }
+   },
+   "chosen": "e30",
+   "passed": [
+    "e25",
+    "e30",
+    "e35"
+   ]
+  }
+ }
+}
