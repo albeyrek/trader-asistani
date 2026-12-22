@@ -1,0 +1,7 @@
+BIST: 14,861 örnek; 269,308 KAP bildirimi (2016-11-01 – 2026-12-21); örneklerin %98'inde haber geçmişi  [4 sn]
+sektor_dogrusal  ilk5 +0.911R (kural +0.746) fark +0.166 t 2.59 yıl pozitif %88 şampiyon şartı ✓
+haber            ilk5 +0.881R (kural +0.746) fark +0.135 t 2.12 yıl pozitif %75 ✗ | şampiyona karşı -0.031R t -0.87
+haber_agac       ilk5 +0.812R (kural +0.746) fark +0.066 t 1.03 yıl pozitif %50 ✗ | şampiyona karşı -0.100R t -1.81
+Öğrenilen ağırlıklar: {'kap_bedelli': 0.0464, 'kap_tedbir': -0.0329, 'kap_bedelsiz': -0.0289, 'kap_duygu7': 0.0205, 'kap_temettu': 0.0191, 'kap_pay_islemi': -0.0125, 'kap_n7': -0.0064, 'kap_yeni_is': -0.0056, 'kap_yogunluk': 0.0045, 'kap_duygu28': -0.0029, 'kap_geri_alim': 0.002}
+KARAR: haber GEÇMEDİ {'sampiyon_sarti': False, 'sampiyona_karsi': False, 'veri_kapsami': True} {'fark>=0.03': False, 't>=2.0': False, 'yillarin_%60_pozitif': False, 'iki_donemde_pozitif': False}
+Bitti (12 sn)

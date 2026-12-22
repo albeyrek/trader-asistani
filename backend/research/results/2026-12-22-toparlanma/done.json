@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-22-toparlanma",
+ "request": "2026-12-22-toparlanma.json",
+ "started_at": "2026-12-22T05:12:01Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "toparlanmalab_test.json"
+ ],
+ "finished_at": "2026-12-22T05:16:47Z",
+ "minutes": 4.8
+}

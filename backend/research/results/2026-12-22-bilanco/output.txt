@@ -1,0 +1,22 @@
+BIST: 14,861 örnek, 341 hisse, hedef r_trail3
+  bilanço: 25/341 hisse (0 hata, 62 sn)
+  bilanço: 50/341 hisse (0 hata, 125 sn)
+  bilanço: 75/341 hisse (0 hata, 314 sn)
+  bilanço: 100/341 hisse (0 hata, 314 sn)
+  bilanço: 125/341 hisse (0 hata, 511 sn)
+  bilanço: 150/341 hisse (0 hata, 647 sn)
+  bilanço: 175/341 hisse (0 hata, 705 sn)
+  bilanço: 200/341 hisse (0 hata, 879 sn)
+  bilanço: 225/341 hisse (0 hata, 1109 sn)
+  bilanço: 250/341 hisse (0 hata, 1229 sn)
+  bilanço: 275/341 hisse (0 hata, 1446 sn)
+  bilanço: 300/341 hisse (0 hata, 1510 sn)
+  bilanço: 325/341 hisse (0 hata, 1570 sn)
+  bilanço: 341 hisse soruldu, 0 alınamadı
+Bilanço: 332 şirket, 11,872 dönem (yayın tarihi KAP'tan %87); örneklerin %96'inde veri  [1659 sn]
+sektor_dogrusal  ilk5 +0.911R (kural +0.746) fark +0.165 t 2.58 yıl pozitif %88 şampiyon şartı ✓
+bilanco          ilk5 +0.881R (kural +0.746) fark +0.136 t 2.13 yıl pozitif %75 ✗ | şampiyona karşı -0.029R t -1.17
+bilanco_deger    ilk5 +0.840R (kural +0.746) fark +0.094 t 1.48 yıl pozitif %50 ✗ | şampiyona karşı -0.071R t -2.48
+bilanco_agac     ilk5 +0.757R (kural +0.746) fark +0.011 t 0.17 yıl pozitif %38 ✗ | şampiyona karşı -0.154R t -2.62
+KARAR: bilanco GEÇMEDİ {'sampiyon_sarti': False, 'sampiyona_karsi': False, 'veri_kapsami': True} {'fark>=0.03': False, 't>=2.0': False, 'yillarin_%60_pozitif': False, 'iki_donemde_pozitif': False}
+Bitti (1674 sn)

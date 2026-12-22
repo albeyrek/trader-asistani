@@ -1,0 +1,217 @@
+{
+ "generated_at": "2026-12-22T05:12:02.962997+00:00",
+ "markets": {
+  "BIST": {
+   "variants": {
+    "d30": {
+     "cagr": 7.79,
+     "max_dd": -9.77,
+     "ratio": 0.797,
+     "trades": 320,
+     "avg_r": 0.41,
+     "brake_buys": 0,
+     "years": {
+      "2018": -7.6,
+      "2019": 7.5,
+      "2020": 7.1,
+      "2021": 15.7,
+      "2022": 21.5,
+      "2023": -0.3,
+      "2024": 10.7,
+      "2025": 16.1,
+      "2026": 2.2
+     }
+    },
+    "d25": {
+     "cagr": 8.05,
+     "max_dd": -10.19,
+     "ratio": 0.79,
+     "trades": 337,
+     "avg_r": 0.41,
+     "brake_buys": 0,
+     "years": {
+      "2018": -7.6,
+      "2019": 7.4,
+      "2020": 6.8,
+      "2021": 16.2,
+      "2022": 24.1,
+      "2023": -0.3,
+      "2024": 9.0,
+      "2025": 16.8,
+      "2026": 3.1
+     }
+    },
+    "d35": {
+     "cagr": 5.96,
+     "max_dd": -11.42,
+     "ratio": 0.522,
+     "trades": 274,
+     "avg_r": 0.38,
+     "brake_buys": 0,
+     "years": {
+      "2018": -6.5,
+      "2019": 8.2,
+      "2020": 6.9,
+      "2021": 13.0,
+      "2022": 17.6,
+      "2023": -0.3,
+      "2024": 6.0,
+      "2025": 8.9,
+      "2026": 1.6
+     }
+    },
+    "choch": {
+     "cagr": 6.44,
+     "max_dd": -13.36,
+     "ratio": 0.482,
+     "trades": 255,
+     "avg_r": 0.47,
+     "brake_buys": 0,
+     "years": {
+      "2018": 0.8,
+      "2019": 6.7,
+      "2020": 1.1,
+      "2021": 5.6,
+      "2022": 7.5,
+      "2023": 5.7,
+      "2024": 14.4,
+      "2025": 16.7,
+      "2026": 0.3
+     }
+    }
+   },
+   "judge": {
+    "strategy": {
+     "checks": {
+      "islem>=150": true,
+      "ort_R>=0.20": true,
+      "yillik>=10": false,
+      "oran>=0.7": true,
+      "yillarin_%60_pozitif": true,
+      "iki_yarida_pozitif": true,
+      "komsular_ort_R>=0.10": true
+     },
+     "pass": false
+    },
+    "radar": {
+     "checks": {
+      "islem>=150": true,
+      "ort_R>=choch+0.05": false,
+      "ort_R>=0.20": true,
+      "yillarin_%60_pozitif": true,
+      "iki_yarida_pozitif": true,
+      "komsular>=choch": false
+     },
+     "pass": false
+    },
+    "choch_avg_r": 0.47
+   }
+  },
+  "US": {
+   "variants": {
+    "d30": {
+     "cagr": 0.43,
+     "max_dd": -37.09,
+     "ratio": 0.012,
+     "trades": 713,
+     "avg_r": 0.04,
+     "brake_buys": 0,
+     "years": {
+      "2018": 7.4,
+      "2019": 5.8,
+      "2020": -1.1,
+      "2021": 17.0,
+      "2022": -25.5,
+      "2023": 8.7,
+      "2024": -3.6,
+      "2025": -7.2,
+      "2026": 9.1
+     }
+    },
+    "d25": {
+     "cagr": -0.68,
+     "max_dd": -45.88,
+     "ratio": -0.015,
+     "trades": 713,
+     "avg_r": 0.02,
+     "brake_buys": 0,
+     "years": {
+      "2018": 9.6,
+      "2019": 22.4,
+      "2020": -0.8,
+      "2021": 1.4,
+      "2022": -26.5,
+      "2023": 16.1,
+      "2024": -2.4,
+      "2025": -19.8,
+      "2026": 4.4
+     }
+    },
+    "d35": {
+     "cagr": 4.5,
+     "max_dd": -34.29,
+     "ratio": 0.131,
+     "trades": 700,
+     "avg_r": 0.1,
+     "brake_buys": 0,
+     "years": {
+      "2018": 9.8,
+      "2019": 15.1,
+      "2020": -2.0,
+      "2021": 23.2,
+      "2022": -25.4,
+      "2023": 8.0,
+      "2024": 13.6,
+      "2025": -3.0,
+      "2026": 9.5
+     }
+    },
+    "choch": {
+     "cagr": 8.32,
+     "max_dd": -25.06,
+     "ratio": 0.332,
+     "trades": 674,
+     "avg_r": 0.18,
+     "brake_buys": 0,
+     "years": {
+      "2018": -9.2,
+      "2019": 23.7,
+      "2020": 6.0,
+      "2021": 16.3,
+      "2022": -3.3,
+      "2023": 22.7,
+      "2024": 16.8,
+      "2025": -1.2,
+      "2026": 7.9
+     }
+    }
+   },
+   "judge": {
+    "strategy": {
+     "checks": {
+      "islem>=150": true,
+      "ort_R>=0.20": false,
+      "yillik>=10": false,
+      "oran>=0.7": false,
+      "yillarin_%60_pozitif": false,
+      "iki_yarida_pozitif": false,
+      "komsular_ort_R>=0.10": false
+     },
+     "pass": false
+    },
+    "radar": {
+     "checks": {
+      "islem>=150": true,
+      "ort_R>=choch+0.05": false,
+      "ort_R>=0.20": false,
+      "yillarin_%60_pozitif": false,
+      "iki_yarida_pozitif": false,
+      "komsular>=choch": false
+     },
+     "pass": false
+    },
+    "choch_avg_r": 0.18
+   }
+  }
+ }
+}
