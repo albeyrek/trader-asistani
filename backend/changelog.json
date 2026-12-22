@@ -82,5 +82,9 @@
   {"date": "2026-12-22", "kind": "data", "title": "ABD sektör verisi kaybı düzeltildi",
    "detail": "Nasdaq buluttan yanıt vermediği için temel veri dosyası her gece yalnızca BIST ile yazılıyor, ABD sektör bilgisi siliniyordu ve ABD model yarışı çöküyordu. Alınamayan piyasanın önceki kayıtları artık korunuyor, ABD sektör listesi depoya eklendi."},
   {"date": "2026-12-22", "kind": "rule", "title": "Bilanço, tüm haberler ve onaylı toparlanma denendi: geçmedi",
-   "detail": "Üç fikir önceden yazılmış şartlarla 10 yıllık veride sınandı. Bilanço verisi ve bütün KAP haberleri BIST modeline eklenince seçim iyileşmedi (ikisi de bugünkü modelden 0,03R geride). Dipten yükselişe geçtiği onaylanan hisseler BIST'te yıllık %7,8 getirdi (şart %10), ABD'de işe yaramadı. Canlı kurallar ve sıralama değişmedi; kötü haberli adayı eleme kuralı sürüyor."}
+   "detail": "Üç fikir önceden yazılmış şartlarla 10 yıllık veride sınandı. Bilanço verisi ve bütün KAP haberleri BIST modeline eklenince seçim iyileşmedi (ikisi de bugünkü modelden 0,03R geride). Dipten yükselişe geçtiği onaylanan hisseler BIST'te yıllık %7,8 getirdi (şart %10), ABD'de işe yaramadı. Canlı kurallar ve sıralama değişmedi; kötü haberli adayı eleme kuralı sürüyor."},
+  {"date": "2026-12-22", "kind": "rule", "title": "Stopa yakın alım denendi: geçmedi",
+   "detail": "Aynı hisseyi giriş ile stopun ortasından almak kayıpları küçülttü ama BIST'te yıllık getiriyi %37'den %20'ye indirdi: kazanan işlemlerin yaklaşık dörtte üçü o fiyata geri dönmedi. Yükselen hissede ara dipten dönüş listesi de şartı geçmedi. Canlı kurallar değişmedi."},
+  {"date": "2026-12-22", "kind": "rule", "title": "ABD sıkışma önceliği yeniden sınandı: kaldı, beklenti düşürüldü",
+   "detail": "Aynı şartlarla güncel veride tekrarlandı ve yine geçti (yıllık %-3,6 -> %+3,6), kural canlıda kalıyor. Ama önce yazılan %+7,8 getiri ve düşüşü azaltma etkisi tekrarlanmadı (en büyük düşüş %-54). ABD hisse önerileri testte endeks fonunun (yıllık %11,9) gerisinde; temkinli kullanın."}
 ]

@@ -1,0 +1,65 @@
+BIST simdiki  yıllık % 37.44  düşüş % -30.70  oran 1.22  işlem 1581  ort. 0.56R  kazanan %41  ortanca kayıp %-8.58  [32 sn]
+BIST y50      yıllık % 19.83  düşüş % -31.09  oran 0.638  işlem 1024  ort. 0.63R  kazanan %27  ortanca kayıp %-4.82  [49 sn]
+BIST y35      yıllık %  6.57  düşüş % -38.14  oran 0.172  işlem  913  ort. 0.61R  kazanan %20  ortanca kayıp %-3.52  [64 sn]
+BIST y65      yıllık % 25.01  düşüş % -33.80  oran 0.74  işlem 1163  ort. 0.56R  kazanan %30  ortanca kayıp %-5.97  [81 sn]
+BIST y50_5    yıllık % 20.91  düşüş % -30.52  oran 0.685  işlem  891  ort. 0.77R  kazanan %28  ortanca kayıp %-4.79  [97 sn]
+BIST bugünkü işlemler: y50 seviyesine 10 günde dönen {'n': 861, 'avg_r': -0.297, 'hit': 0.185}, dönmeyen {'n': 720, 'avg_r': 1.578, 'hit': 0.685}
+      simdiki   y50   y35   y65  y50_5
+2018     -4.0 -14.5 -10.4  -9.6   -6.0
+2019     12.5   0.2  -6.4  -0.4   -1.0
+2020    107.7  78.4  18.7  76.0   77.7
+2021     -2.1   0.3 -23.9  -7.6   -9.5
+2022    185.1 105.0  72.2 197.6   91.6
+2023     13.9 -15.4 -25.6 -14.4  -15.7
+2024     46.7  54.7  38.3  69.8   45.6
+2025     25.6  26.2  37.8  36.8   36.5
+2026     31.7  -2.5  -4.4 -14.6   14.2
+BIST A (stopa yakın emir): GEÇMEDİ {'y50': {'cagr': False, 'ratio': False, 'dd': True, 'years': False, 'halves': False, 'without_best': False, 'all': False, 'first4': False}, 'y35': {'cagr': False, 'ratio': False, 'dd': False, 'years': False, 'halves': False, 'without_best': False, 'all': False, 'first4': False}, 'y65': {'cagr': False, 'ratio': False, 'dd': False, 'years': False, 'halves': False, 'without_best': False, 'all': False, 'first4': False}, 'y50_5': {'cagr': False, 'ratio': False, 'dd': True, 'years': False, 'halves': False, 'without_best': False, 'all': False, 'first4': False}}
+BIST d3       yıllık % 11.36  düşüş % -30.42  oran 0.373  işlem 1389  ort. 0.3R  kazanan %36  sinyal 2519, ortanca stop uzaklığı %6.5  [120 sn]
+BIST d2       yıllık % 11.23  düşüş % -32.48  oran 0.346  işlem 1412  ort. 0.3R  kazanan %36  sinyal 2557, ortanca stop uzaklığı %6.5  [138 sn]
+BIST d4       yıllık % 13.64  düşüş % -29.84  oran 0.457  işlem 1244  ort. 0.3R  kazanan %36  sinyal 2176, ortanca stop uzaklığı %6.5  [155 sn]
+        d3    d2    d4
+2018 -23.8 -24.2 -20.9
+2019  17.7  17.8  10.2
+2020  40.9  40.6  41.5
+2021   0.2  -1.7  -0.9
+2022 130.7 139.9 110.4
+2023 -13.5 -15.1 -16.8
+2024   3.0   2.0  23.8
+2025   6.0   4.9  28.7
+2026  -4.7  -3.4  -7.8
+BIST B (ara dip) STRATEJİ: GEÇMEDİ {'islem>=150': True, 'ort_R>=0.20': True, 'yillik>=10': True, 'oran>=0.7': False, 'yillarin_%60_pozitif': True, 'iki_yarida_pozitif': False, 'komsular_ort_R>=0.10': True}
+BIST B (ara dip) RADAR: GEÇMEDİ {'islem>=150': True, 'ort_R>=0.20': True, 'dusus>-25': False, 'yillarin_%60_pozitif': True, 'iki_yarida_pozitif': False, 'komsular_ort_R>=0.15': True}
+US simdiki  yıllık %  3.56  düşüş % -53.81  oran 0.066  işlem 1021  ort. 0.1R  kazanan %35  ortanca kayıp %-7.18  [198 sn]
+US y50      yıllık %  0.17  düşüş % -39.58  oran 0.004  işlem  764  ort. 0.1R  kazanan %22  ortanca kayıp %-3.98  [240 sn]
+US y35      yıllık %  5.92  düşüş % -31.31  oran 0.189  işlem  692  ort. 0.23R  kazanan %19  ortanca kayıp %-2.88  [280 sn]
+US y65      yıllık %  4.27  düşüş % -33.91  oran 0.126  işlem  830  ort. 0.12R  kazanan %26  ortanca kayıp %-4.75  [321 sn]
+US y50_5    yıllık %  4.57  düşüş % -25.54  oran 0.179  işlem  609  ort. 0.19R  kazanan %23  ortanca kayıp %-3.81  [361 sn]
+US bugünkü işlemler: y50 seviyesine 10 günde dönen {'n': 642, 'avg_r': -0.414, 'hit': 0.184}, dönmeyen {'n': 379, 'avg_r': 0.962, 'hit': 0.641}
+      simdiki   y50   y35   y65  y50_5
+2018      9.8 -10.3   0.2  18.1  -14.1
+2019      6.6  11.5  14.6  -0.1   -5.8
+2020     68.6  35.0  16.8  50.0   40.6
+2021     -6.1  14.6  51.3   8.9   32.4
+2022    -23.3 -19.0 -13.4 -17.0  -12.1
+2023      1.0  -0.1  -2.6  27.0   12.0
+2024     -6.3   1.0   5.8 -24.8    0.5
+2025     19.6   1.7   6.9  16.0    2.1
+2026    -14.9 -21.0 -13.4 -17.8   -1.8
+US A (stopa yakın emir): GEÇMEDİ {'y50': {'cagr': False, 'ratio': False, 'dd': True, 'years': False, 'halves': False, 'without_best': False, 'all': False, 'first4': False}, 'y35': {'cagr': False, 'ratio': True, 'dd': True, 'years': False, 'halves': False, 'without_best': False, 'all': False, 'first4': False}, 'y65': {'cagr': False, 'ratio': True, 'dd': True, 'years': False, 'halves': False, 'without_best': False, 'all': False, 'first4': False}, 'y50_5': {'cagr': False, 'ratio': True, 'dd': True, 'years': False, 'halves': False, 'without_best': False, 'all': False, 'first4': False}}
+US d3       yıllık %  2.16  düşüş % -39.45  oran 0.055  işlem 2061  ort. 0.01R  kazanan %28  sinyal 28955, ortanca stop uzaklığı %4.5  [502 sn]
+US d2       yıllık %  0.76  düşüş % -35.67  oran 0.021  işlem 2037  ort. 0.01R  kazanan %28  sinyal 29876, ortanca stop uzaklığı %4.5  [611 sn]
+US d4       yıllık % -1.35  düşüş % -35.51  oran -0.038  işlem 2066  ort. 0.06R  kazanan %29  sinyal 23169, ortanca stop uzaklığı %4.5  [720 sn]
+        d3    d2    d4
+2018  -7.2 -14.1 -21.1
+2019  36.1  38.9  32.0
+2020   3.1  -5.3  -9.0
+2021   2.8  -6.7  20.6
+2022   7.4 -14.0  -3.3
+2023 -24.9   6.4 -17.4
+2024  14.6  13.0   9.9
+2025   0.6  13.4   6.1
+2026  -2.7 -13.4 -16.8
+US B (ara dip) STRATEJİ: GEÇMEDİ {'islem>=150': True, 'ort_R>=0.20': False, 'yillik>=10': False, 'oran>=0.7': False, 'yillarin_%60_pozitif': True, 'iki_yarida_pozitif': False, 'komsular_ort_R>=0.10': False}
+US B (ara dip) RADAR: GEÇMEDİ {'islem>=150': True, 'ort_R>=0.20': False, 'dusus>-25': False, 'yillarin_%60_pozitif': True, 'iki_yarida_pozitif': False, 'komsular_ort_R>=0.15': False}
+Bitti (720 sn)

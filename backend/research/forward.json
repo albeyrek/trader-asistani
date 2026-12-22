@@ -15,7 +15,19 @@
    "review_after_weeks": 8,
    "review_on": "2027-02-15",
    "revert_if": "8 hafta sonra işaretli adayların canlı ortalama R'si 0,065'in (test 0,13R'nin yarısı) altındaysa ya da işaretsiz adaylardan kötüyse geri alma önerilir (en az 15 sonuçlanan işaretli işlem şartıyla)",
-   "live_source": "assistant_score.json -> US.squeeze (flagged_avg_r, other_avg_r)"
+   "live_source": "assistant_score.json -> US.squeeze (flagged_avg_r, other_avg_r)",
+   "repeat": {
+    "date": "2026-12-22",
+    "annual_return_pct": 3.56,
+    "base_annual_return_pct": -3.55,
+    "max_dd_pct": -54.42,
+    "base_max_dd_pct": -53.77,
+    "avg_r": 0.1,
+    "base_avg_r": -0.04,
+    "passed_acceptance": true,
+    "source": "research/reports/2026-12-22-stopa-yakin.md",
+    "note": "Üstünlük tekrarlandı, düşüşü azaltma etkisi tekrarlanmadı; geri alma kuralı değiştirilmedi"
+   }
   },
   {
    "id": "bist-uzun-hi52",
