@@ -16,7 +16,7 @@ const SAVED_KEY = 'savedFilters';
 const MAX_SHOWN = 200;
 const LEVELS: Level[] = ['Düşük', 'Orta', 'Yüksek'];
 
-const QUICK_SORT: NumField[] = ['combined_score', 'rs_rating', 'risk_reward', 'stop_pct', 'pb', 'pe'];
+const QUICK_SORT: NumField[] = ['combined_score', 'rs_rating', 'risk_reward', 'stop_pct', 'choch_days', 'pb', 'pe'];
 
 const EMPTY: ScreenFilter = { id: 'custom', name: 'Özel filtre', ranges: {}, sort: 'combined_score', desc: true };
 
@@ -181,6 +181,10 @@ function FilterEditor({ value, onChange, onSave }: {
       <View style={styles.switchRow}>
         <Text style={[styles.text, { color: t.text, flex: 1 }]}>Sadece yeni zirve bölgesindekiler</Text>
         <Switch value={!!value.newHigh} onValueChange={(v) => onChange({ ...value, newHigh: v })} />
+      </View>
+      <View style={styles.switchRow}>
+        <Text style={[styles.text, { color: t.text, flex: 1 }]}>Sadece dipten dönüş sinyali verenler (CHoCH)</Text>
+        <Switch value={!!value.reversal} onValueChange={(v) => onChange({ ...value, reversal: v })} />
       </View>
       <View style={styles.switchRow}>
         <Text style={[styles.text, { color: t.text, flex: 1 }]}>Bilançosuna 7 günden az kalanları çıkar</Text>

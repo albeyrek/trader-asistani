@@ -1,6 +1,6 @@
 {
- "experiments": 26,
- "variants": 107,
+ "experiments": 27,
+ "variants": 121,
  "items": [
   {
    "id": "2026-12-12-abd-hacimli-bosluk",
@@ -96,6 +96,11 @@
    "id": "2026-12-22-bist-uzun-vade",
    "title": "BIST uzun vade: aylık momentum / zirveye yakınlık portföyü endeksi geçiyor mu?",
    "variants": 1
+  },
+  {
+   "id": "2026-12-22-donus-kalitesi",
+   "title": "Dipten dönüş (CHoCH) kalitesi: hacim, dar stop, zayıf piyasa",
+   "variants": 14
   },
   {
    "id": "2026-12-22-erken-giris-abd",

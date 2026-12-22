@@ -79,6 +79,7 @@ def choch_signals(b: pd.DataFrame) -> pd.DataFrame:
     out = pd.DataFrame({
         "date": b["date"], "close": c, "entry_low": H2, "entry_high": np.maximum(H2, c) + 0.25 * atr, "stop": stop,
         "atr": atr, "risk_pct": risk_pct, "dip": dip, "dv": dv,
+        "vr": b["volume"] / b["volume"].shift().rolling(20, min_periods=10).mean(),  # tetik günü hacim / önceki 20 gün ortalaması
     })
     return out[ok].copy()
 
