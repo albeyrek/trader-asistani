@@ -136,7 +136,7 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
              risk_pct: float = RISK_PCT, max_positions: int = MAX_POSITIONS,
              sector_cap: int | None = None, sector_of: dict[str, str] | None = None,
              cooldown_days: int = 0, week_cap: int | None = None, confirm: str | None = None,
-             fill_worst: bool = False) -> dict:
+             fill_worst: bool = False, entry_days: int = ENTRY_DAYS) -> dict:
     """signals: date (liste günü), symbol, yf, entry_low, entry_high, stop, target1, atr, exit_rule (dict|None),
     risk_scale. Günlük adımlarla nakit, pozisyon ve özsermaye izlenir.
     idle: boştaki para "cash" (getirisiz nakit) ya da "index" (gün sonunda endeks fonuna; yeni alım için açılışta
@@ -150,6 +150,7 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
     confirm: giriş teyidi. None: bölgeye gelince aynı gün al. "kapanis": bölgeye dokunan günün kapanışı bölgenin altına
       düşmediyse ertesi gün açılışta al; "yesil": ek olarak o günün mumu yeşil (kapanış > açılış) olmalı.
     fill_worst: dolum her zaman giriş bölgesinin üst sınırından (sağlamlık testi: kötü dolum).
+    entry_days: bekleyen emrin ömrü (iş günü; varsayılan canlıdaki süre).
     week_cap: bir takvim haftasında en fazla bu kadar yeni pozisyon (aynı hafta açılıp birlikte stop olmasın)."""
     idx = _bars(prices, MAIN_INDEX[market])
     if idx is None or signals.empty:
@@ -203,7 +204,7 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
     for d0, g in by_day.items():
         if d0 <= first:
             for s in g.itertuples():
-                pending[s.symbol] = {"s": s, "left": ENTRY_DAYS}
+                pending[s.symbol] = {"s": s, "left": entry_days}
 
     periods = days.to_period("W")
     week_ends = {d for i, d in enumerate(days) if i == len(days) - 1 or periods[i + 1] != periods[i]}
@@ -338,7 +339,7 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
         # 3) günün listesi: ertesi günden itibaren bekleyen emir
         for s in by_day.get(d, pd.DataFrame()).itertuples() if d in by_day else []:
             if s.symbol not in positions and s.symbol not in pending and not cooling(s.symbol, d):
-                pending[s.symbol] = {"s": s, "left": ENTRY_DAYS}
+                pending[s.symbol] = {"s": s, "left": entry_days}
 
         # 4) boştaki nakit (idle="index"): haftanın son günü, IDLE_BUFFER'ın üstündeki nakit endeks fonuna yatırılır
         if idle == "index" and d in week_ends:
@@ -391,7 +392,7 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
         "closed": list(reversed(closed))[:max_closed],
         "settings": {"risk_pct": risk_pct * 100, "max_pos_pct": MAX_POS_PCT * 100, "max_positions": max_positions,
                      "sector_cap": sector_cap,
-                     "cost_pct": COST[market] * 100, "entry_days": ENTRY_DAYS},
+                     "cost_pct": COST[market] * 100, "entry_days": entry_days},
     }
 
 
