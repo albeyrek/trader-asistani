@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-22-bilanco",
+ "request": "2026-12-22-bilanco.json",
+ "started_at": "2026-12-22T04:37:30Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "bilancolab_test.json"
+ ],
+ "finished_at": "2026-12-22T05:05:25Z",
+ "minutes": 27.9
+}
