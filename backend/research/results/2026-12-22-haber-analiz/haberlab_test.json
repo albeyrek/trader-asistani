@@ -1,0 +1,151 @@
+{
+ "rows": {
+  "sektor_dogrusal": {
+   "weeks": 365,
+   "top_r": 0.911,
+   "rule_r": 0.746,
+   "all_r": 0.739,
+   "edge": 0.166,
+   "edge_t": 2.59,
+   "hit": 46.2,
+   "rule_hit": 43.6,
+   "all_hit": 44.0,
+   "ic": 0.055,
+   "years": {
+    "2019": 0.373,
+    "2020": 0.178,
+    "2021": 0.035,
+    "2022": 0.6,
+    "2023": 0.023,
+    "2024": 0.032,
+    "2025": 0.188,
+    "2026": -0.195
+   },
+   "years_positive": 0.88,
+   "edge_without_best_year": 0.094,
+   "passed": true,
+   "why_not": []
+  },
+  "haber": {
+   "weeks": 365,
+   "top_r": 0.881,
+   "rule_r": 0.746,
+   "all_r": 0.739,
+   "edge": 0.135,
+   "edge_t": 2.12,
+   "hit": 46.0,
+   "rule_hit": 43.6,
+   "all_hit": 44.0,
+   "ic": 0.062,
+   "years": {
+    "2019": 0.441,
+    "2020": 0.065,
+    "2021": 0.087,
+    "2022": 0.568,
+    "2023": -0.049,
+    "2024": 0.209,
+    "2025": 0.017,
+    "2026": -0.399
+   },
+   "years_positive": 0.75,
+   "edge_without_best_year": 0.063,
+   "passed": false,
+   "why_not": [
+    "fark anlamlı değil (t 2.12 < 2.5)"
+   ],
+   "vs_champion": {
+    "edge": -0.0309,
+    "t": -0.87,
+    "weeks": 365,
+    "years": {
+     "2019": 0.0683,
+     "2020": -0.1133,
+     "2021": 0.0518,
+     "2022": -0.0326,
+     "2023": -0.0724,
+     "2024": 0.1777,
+     "2025": -0.171,
+     "2026": -0.2038
+    },
+    "checks": {
+     "fark>=0.03": false,
+     "t>=2.0": false,
+     "yillarin_%60_pozitif": false,
+     "iki_donemde_pozitif": false
+    },
+    "pass": false
+   }
+  },
+  "haber_agac": {
+   "weeks": 365,
+   "top_r": 0.812,
+   "rule_r": 0.746,
+   "all_r": 0.739,
+   "edge": 0.066,
+   "edge_t": 1.03,
+   "hit": 44.5,
+   "rule_hit": 43.6,
+   "all_hit": 44.0,
+   "ic": 0.019,
+   "years": {
+    "2019": -0.002,
+    "2020": 0.034,
+    "2021": 0.138,
+    "2022": 0.356,
+    "2023": -0.061,
+    "2024": 0.089,
+    "2025": -0.036,
+    "2026": -0.127
+   },
+   "years_positive": 0.5,
+   "edge_without_best_year": 0.018,
+   "passed": false,
+   "why_not": [
+    "fark anlamlı değil (t 1.03 < 2.5)",
+    "yılların yalnızca %50'inde iyi"
+   ],
+   "vs_champion": {
+    "edge": -0.0999,
+    "t": -1.81,
+    "weeks": 365,
+    "years": {
+     "2019": -0.3751,
+     "2020": -0.1439,
+     "2021": 0.1032,
+     "2022": -0.2446,
+     "2023": -0.0843,
+     "2024": 0.0572,
+     "2025": -0.224,
+     "2026": 0.0682
+    },
+    "checks": {
+     "fark>=0.03": false,
+     "t>=2.0": false,
+     "yillarin_%60_pozitif": false,
+     "iki_donemde_pozitif": false
+    },
+    "pass": false
+   }
+  }
+ },
+ "coverage": 0.9777942264988897,
+ "weights": {
+  "kap_bedelli": 0.0464,
+  "kap_tedbir": -0.0329,
+  "kap_bedelsiz": -0.0289,
+  "kap_duygu7": 0.0205,
+  "kap_temettu": 0.0191,
+  "kap_pay_islemi": -0.0125,
+  "kap_n7": -0.0064,
+  "kap_yeni_is": -0.0056,
+  "kap_yogunluk": 0.0045,
+  "kap_duygu28": -0.0029,
+  "kap_geri_alim": 0.002
+ },
+ "checks": {
+  "sampiyon_sarti": false,
+  "sampiyona_karsi": false,
+  "veri_kapsami": true
+ },
+ "pass": false
+}

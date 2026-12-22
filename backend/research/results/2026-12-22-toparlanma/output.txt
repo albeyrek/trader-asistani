@@ -1,0 +1,33 @@
+BIST d30    sinyal    367  yıllık %  7.79  düşüş %  -9.77  oran 0.797  işlem  320  ort. 0.41R  [12 sn]
+BIST d25    sinyal    388  yıllık %  8.05  düşüş % -10.19  oran 0.79  işlem  337  ort. 0.41R  [18 sn]
+BIST d35    sinyal    310  yıllık %  5.96  düşüş % -11.42  oran 0.522  işlem  274  ort. 0.38R  [24 sn]
+BIST choch  sinyal    399  yıllık %  6.44  düşüş % -13.36  oran 0.482  işlem  255  ort. 0.47R  [30 sn]
+      d30  d25  d35  choch
+2018 -7.6 -7.6 -6.5    0.8
+2019  7.5  7.4  8.2    6.7
+2020  7.1  6.8  6.9    1.1
+2021 15.7 16.2 13.0    5.6
+2022 21.5 24.1 17.6    7.5
+2023 -0.3 -0.3 -0.3    5.7
+2024 10.7  9.0  6.0   14.4
+2025 16.1 16.8  8.9   16.7
+2026  2.2  3.1  1.6    0.3
+BIST STRATEJİ: GEÇMEDİ {'islem>=150': True, 'ort_R>=0.20': True, 'yillik>=10': False, 'oran>=0.7': True, 'yillarin_%60_pozitif': True, 'iki_yarida_pozitif': True, 'komsular_ort_R>=0.10': True}
+BIST RADAR: GEÇMEDİ {'islem>=150': True, 'ort_R>=choch+0.05': False, 'ort_R>=0.20': True, 'yillarin_%60_pozitif': True, 'iki_yarida_pozitif': True, 'komsular>=choch': False}
+US d30    sinyal   5777  yıllık %  0.43  düşüş % -37.09  oran 0.012  işlem  713  ort. 0.04R  [125 sn]
+US d25    sinyal   6511  yıllık % -0.68  düşüş % -45.88  oran -0.015  işlem  713  ort. 0.02R  [182 sn]
+US d35    sinyal   4399  yıllık %  4.50  düşüş % -34.29  oran 0.131  işlem  700  ort. 0.1R  [230 sn]
+US choch  sinyal   8695  yıllık %  8.32  düşüş % -25.06  oran 0.332  işlem  674  ort. 0.18R  [285 sn]
+       d30   d25   d35  choch
+2018   7.4   9.6   9.8   -9.2
+2019   5.8  22.4  15.1   23.7
+2020  -1.1  -0.8  -2.0    6.0
+2021  17.0   1.4  23.2   16.3
+2022 -25.5 -26.5 -25.4   -3.3
+2023   8.7  16.1   8.0   22.7
+2024  -3.6  -2.4  13.6   16.8
+2025  -7.2 -19.8  -3.0   -1.2
+2026   9.1   4.4   9.5    7.9
+US STRATEJİ: GEÇMEDİ {'islem>=150': True, 'ort_R>=0.20': False, 'yillik>=10': False, 'oran>=0.7': False, 'yillarin_%60_pozitif': False, 'iki_yarida_pozitif': False, 'komsular_ort_R>=0.10': False}
+US RADAR: GEÇMEDİ {'islem>=150': True, 'ort_R>=choch+0.05': False, 'ort_R>=0.20': False, 'yillarin_%60_pozitif': False, 'iki_yarida_pozitif': False, 'komsular>=choch': False}
+Bitti (285 sn)
