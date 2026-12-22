@@ -1,6 +1,6 @@
 {
- "experiments": 30,
- "variants": 136,
+ "experiments": 32,
+ "variants": 157,
  "items": [
   {
    "id": "2026-12-12-abd-hacimli-bosluk",
@@ -93,6 +93,11 @@
    "variants": 8
   },
   {
+   "id": "2026-12-22-abd-sikisma-tekrar",
+   "title": "ABD sıkışma önceliği: canlıya alınan kuralın yenilenen veriyle tekrarı",
+   "variants": 5
+  },
+  {
    "id": "2026-12-22-bilanco",
    "title": "Bilanço özellikleri BIST model sıralamasını iyileştiriyor mu?",
    "variants": 4
@@ -146,6 +151,11 @@
    "id": "2026-12-22-lambdarank-adayi",
    "title": "LambdaRank sıralama adayı",
    "variants": 1
+  },
+  {
+   "id": "2026-12-22-stopa-yakin",
+   "title": "Stopa (yerel dibe) yakın alım: aşağıdan emir ve ara dip listesi",
+   "variants": 16
   },
   {
    "id": "2026-12-22-toparlanma",
