@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-22-donus-kalitesi",
+ "request": "2026-12-22-donus-kalitesi.json",
+ "started_at": "2026-12-21T22:53:05Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "donuslab_test.json"
+ ],
+ "finished_at": "2026-12-21T22:58:25Z",
+ "minutes": 5.3
+}
