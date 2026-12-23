@@ -131,6 +131,16 @@ function StanceCard({ mk, market }: { mk: AssistantMarket; market: Market }) {
     <Card
       title={n ? `Günün alım adayları (${n})` : 'Bugün aday yok'}
       right={<Chip label={`Piyasa: ${mk.regime.label}`} fg={rc.fg} bg={rc.bg} />}>
+      {mk.backtest?.lagging ? (
+        // Test portföyü endeksin belirgin gerisindeyse (assistant.py: backtest.lagging) öneriler sistem değil fikir listesidir
+        <View style={{ backgroundColor: t.warnBg, borderRadius: 10, padding: 10, marginBottom: 8 }}>
+          <Text style={[styles.text, { color: t.warn, fontWeight: '700' }]}>Deneysel öneriler</Text>
+          <Text style={[styles.small, { color: t.text, marginTop: 2 }]}>
+            2018’den beri testte {market === 'BIST' ? 'BIST 100' : 'S&P 500'} endeks fonunun belirgin gerisinde kaldı. Fikir listesi olarak
+            kullanın, birikiminizi buna göre yönetmeyin.
+          </Text>
+        </View>
+      ) : null}
       {mk.form ? (
         <View style={{ marginBottom: 8 }}>
           <Chip
