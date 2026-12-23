@@ -136,7 +136,8 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
              risk_pct: float = RISK_PCT, max_positions: int = MAX_POSITIONS,
              sector_cap: int | None = None, sector_of: dict[str, str] | None = None,
              cooldown_days: int = 0, week_cap: int | None = None, confirm: str | None = None,
-             fill_worst: bool = False, entry_days: int = ENTRY_DAYS) -> dict:
+             fill_worst: bool = False, entry_days: int = ENTRY_DAYS,
+             idle_rate: pd.Series | None = None) -> dict:
     """signals: date (liste günü), symbol, yf, entry_low, entry_high, stop, target1, atr, exit_rule (dict|None),
     risk_scale. Günlük adımlarla nakit, pozisyon ve özsermaye izlenir.
     idle: boştaki para "cash" (getirisiz nakit) ya da "index" (gün sonunda endeks fonuna; yeni alım için açılışta
@@ -151,6 +152,8 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
       düşmediyse ertesi gün açılışta al; "yesil": ek olarak o günün mumu yeşil (kapanış > açılış) olmalı.
     fill_worst: dolum her zaman giriş bölgesinin üst sınırından (sağlamlık testi: kötü dolum).
     entry_days: bekleyen emrin ömrü (iş günü; varsayılan canlıdaki süre).
+    idle_rate: idle="fund" için ilan tarihi -> net yıllık faiz (%). Önceki günden devreden nakde, o gün bilinen oranla ve geçen
+      takvim günü kadar işler (para piyasası fonu yaklaşımı; rates.py).
     week_cap: bir takvim haftasında en fazla bu kadar yeni pozisyon (aynı hafta açılıp birlikte stop olmasın)."""
     idx = _bars(prices, MAIN_INDEX[market])
     if idx is None or signals.empty:
@@ -209,7 +212,14 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
     periods = days.to_period("W")
     week_ends = {d for i, d in enumerate(days) if i == len(days) - 1 or periods[i + 1] != periods[i]}
 
+    prev_day = None
     for d in days:
+        # 0) boştaki nakdin faizi (idle="fund")
+        if idle == "fund" and idle_rate is not None and prev_day is not None and cash > 0:
+            rate = idle_rate.asof(prev_day)
+            if pd.notna(rate):
+                cash *= 1 + rate / 100 * (d - prev_day).days / 365
+        prev_day = d
         # 1) açık pozisyonlarda çıkış
         for key in list(positions):
             p = positions[key]
