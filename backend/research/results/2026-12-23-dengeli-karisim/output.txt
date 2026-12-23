@@ -1,0 +1,59 @@
+Kur 2016-12-23 – 2026-12-23; test sonu 2026-12-23 [5 sn]
+model  0 (2019-07-05): endeks %12.7/%-32/S0.73  k25 %13.9/%-29/S0.87  k15 %13.5/%-30/S0.83  k35 %14.2/%-28/S0.88  k25_endeks %11.1/%-32/S0.67  strateji %13.3/%-60/S0.58  [21 sn]
+model  1 (2019-07-26): endeks %12.7/%-32/S0.73  k25 %15.2/%-28/S0.93  k15 %14.2/%-30/S0.86  k35 %15.9/%-27/S0.95  k25_endeks %11.0/%-32/S0.66  strateji %17.4/%-58/S0.69  [36 sn]
+model  2 (2019-12-06): endeks %12.7/%-32/S0.72  k25 %15.3/%-28/S0.92  k15 %14.4/%-30/S0.86  k35 %16.1/%-27/S0.95  k25_endeks %10.9/%-32/S0.65  strateji %17.5/%-60/S0.68  [51 sn]
+model  3 (2019-07-19): endeks %12.9/%-32/S0.74  k25 %15.3/%-28/S0.93  k15 %14.4/%-30/S0.87  k35 %16.1/%-28/S0.96  k25_endeks %11.1/%-32/S0.67  strateji %18.5/%-61/S0.72  [66 sn]
+model  4 (2019-10-25): endeks %13.1/%-32/S0.75  k25 %16.1/%-28/S0.98  k15 %15.0/%-30/S0.90  k35 %17.1/%-27/S1.02  k25_endeks %11.5/%-32/S0.69  strateji %21.1/%-59/S0.82  [81 sn]
+model  5 (2019-07-05): endeks %12.7/%-32/S0.73  k25 %17.2/%-28/S1.04  k15 %15.5/%-30/S0.93  k35 %18.8/%-27/S1.10  k25_endeks %11.1/%-32/S0.67  strateji %26.6/%-57/S0.95  [97 sn]
+model  6 (2019-08-30): endeks %13.3/%-32/S0.76  k25 %16.1/%-28/S0.99  k15 %15.1/%-30/S0.91  k35 %16.8/%-27/S1.02  k25_endeks %11.8/%-32/S0.70  strateji %17.8/%-58/S0.71  [112 sn]
+model  7 (2019-08-16): endeks %13.5/%-32/S0.77  k25 %14.8/%-29/S0.91  k15 %14.4/%-30/S0.87  k35 %15.2/%-28/S0.92  k25_endeks %11.8/%-32/S0.70  strateji %14.3/%-59/S0.60  [127 sn]
+model  8 (2019-08-09): endeks %13.3/%-32/S0.76  k25 %15.2/%-28/S0.93  k15 %14.5/%-29/S0.88  k35 %15.7/%-26/S0.95  k25_endeks %11.4/%-32/S0.68  strateji %16.1/%-61/S0.65  [143 sn]
+model  9 (2019-10-18): endeks %13.3/%-32/S0.75  k25 %15.3/%-29/S0.93  k15 %14.6/%-30/S0.87  k35 %15.9/%-27/S0.95  k25_endeks %11.8/%-32/S0.70  strateji %16.5/%-61/S0.67  [158 sn]
+model 10 (2019-08-16): endeks %13.5/%-32/S0.77  k25 %14.9/%-28/S0.91  k15 %14.4/%-30/S0.87  k35 %15.2/%-29/S0.92  k25_endeks %11.8/%-32/S0.70  strateji %14.0/%-62/S0.59  [173 sn]
+model 11 (2019-08-23): endeks %13.7/%-32/S0.78  k25 %16.2/%-29/S0.99  k15 %15.3/%-30/S0.93  k35 %16.9/%-27/S1.02  k25_endeks %12.1/%-32/S0.71  strateji %17.8/%-58/S0.71  [188 sn]
+model 12 (2019-11-01): endeks %12.9/%-32/S0.74  k25 %15.2/%-28/S0.93  k15 %14.4/%-30/S0.87  k35 %15.9/%-27/S0.96  k25_endeks %11.4/%-32/S0.68  strateji %17.9/%-59/S0.72  [203 sn]
+model 13 (2019-10-11): endeks %13.3/%-32/S0.76  k25 %15.5/%-29/S0.94  k15 %14.8/%-30/S0.89  k35 %16.2/%-28/S0.96  k25_endeks %11.8/%-32/S0.70  strateji %17.2/%-61/S0.68  [218 sn]
+model 14 (2019-11-15): endeks %12.7/%-32/S0.72  k25 %15.3/%-29/S0.92  k15 %14.4/%-30/S0.86  k35 %16.1/%-27/S0.95  k25_endeks %11.1/%-32/S0.66  strateji %17.5/%-60/S0.69  [233 sn]
+model 15 (2019-11-01): endeks %12.9/%-32/S0.74  k25 %15.4/%-29/S0.94  k15 %14.5/%-30/S0.87  k35 %16.2/%-27/S0.97  k25_endeks %11.4/%-32/S0.68  strateji %18.6/%-57/S0.73  [248 sn]
+model 16 (2019-11-08): endeks %12.8/%-32/S0.73  k25 %15.6/%-28/S0.95  k15 %14.6/%-29/S0.88  k35 %16.5/%-26/S0.98  k25_endeks %11.2/%-32/S0.67  strateji %18.1/%-61/S0.71  [264 sn]
+model 17 (2019-12-27): endeks %12.3/%-32/S0.70  k25 %14.8/%-29/S0.89  k15 %13.9/%-30/S0.83  k35 %15.6/%-28/S0.91  k25_endeks %10.6/%-32/S0.64  strateji %17.4/%-62/S0.67  [278 sn]
+model 18 (2019-12-06): endeks %12.7/%-32/S0.72  k25 %14.2/%-29/S0.87  k15 %13.7/%-30/S0.83  k35 %14.5/%-28/S0.88  k25_endeks %10.9/%-32/S0.65  strateji %13.6/%-60/S0.57  [294 sn]
+model 19 (2019-07-19): endeks %12.9/%-32/S0.74  k25 %15.7/%-28/S0.96  k15 %14.7/%-30/S0.89  k35 %16.6/%-27/S0.99  k25_endeks %11.1/%-32/S0.67  strateji %19.6/%-58/S0.76  [309 sn]
+model 20 (2019-09-06): endeks %13.1/%-32/S0.75  k25 %15.2/%-28/S0.94  k15 %14.5/%-30/S0.88  k35 %15.9/%-27/S0.97  k25_endeks %11.5/%-32/S0.69  strateji %17.8/%-58/S0.72  [324 sn]
+model ortanca endeks     yıllık % 12.9  düşüş % -31.8  Sharpe 0.74  en kötü yıl % -19.4  eksi yıl 1
+model ortanca k25        yıllık % 15.3  düşüş % -28.4  Sharpe 0.93  en kötü yıl %   5.0  eksi yıl 0
+model ortanca k15        yıllık % 14.5  düşüş % -29.8  Sharpe 0.87  en kötü yıl %  -5.2  eksi yıl 1
+model ortanca k35        yıllık % 16.1  düşüş % -27.2  Sharpe 0.96  en kötü yıl %   3.5  eksi yıl 0
+model ortanca k25_endeks yıllık % 11.4  düşüş % -32.4  Sharpe 0.68  en kötü yıl %  -0.5  eksi yıl 1
+model ortanca strateji   yıllık % 17.7  düşüş % -59.4  Sharpe 0.70  en kötü yıl % -34.2  eksi yıl 2
+model: GEÇMEDİ {'cagr_diff': 2.48, 'dd_diff': 3.37, 'sharpe_wins': {'endeks': 20, 'k25_endeks': 20, 'k15': 20, 'k35': 20}, 'worst_year_wins': np.int64(20), 'sharpe_diffs': {'once': 0.346, 'sonra': 0.065, 'en_iyi_yilsiz': -0.02}, 'checks': {'getiri>=-1': True, 'dusus': True, 'sharpe>=14': True, 'kotu_yil>=14': True, 'iki_donem': True, 'en_iyi_yilsiz': False, 'strateji_katkisi>=14': True, 'komsular>=14': True}, 'pass': False}
+kural  0 (2018-01-05): endeks %11.6/%-32/S0.69  k25 %11.8/%-29/S0.78  k15 %11.8/%-30/S0.76  k35 %11.6/%-28/S0.77  k25_endeks %8.5/%-32/S0.55  strateji %6.8/%-60/S0.38  [342 sn]
+kural  1 (2018-04-27): endeks %12.3/%-32/S0.73  k25 %12.4/%-29/S0.81  k15 %12.5/%-30/S0.80  k35 %12.1/%-28/S0.79  k25_endeks %9.6/%-32/S0.60  strateji %6.3/%-61/S0.35  [359 sn]
+kural  2 (2018-05-04): endeks %12.4/%-32/S0.73  k25 %12.1/%-29/S0.80  k15 %12.4/%-30/S0.79  k35 %11.7/%-28/S0.77  k25_endeks %9.8/%-32/S0.62  strateji %5.2/%-59/S0.32  [376 sn]
+kural  3 (2018-05-04): endeks %12.4/%-32/S0.73  k25 %13.0/%-29/S0.85  k15 %12.9/%-30/S0.82  k35 %13.0/%-28/S0.84  k25_endeks %9.8/%-32/S0.62  strateji %8.7/%-60/S0.43  [394 sn]
+kural  4 (2018-06-22): endeks %12.2/%-32/S0.72  k25 %13.3/%-28/S0.85  k15 %13.0/%-30/S0.81  k35 %13.5/%-27/S0.85  k25_endeks %10.2/%-32/S0.63  strateji %10.9/%-63/S0.50  [411 sn]
+kural  5 (2018-04-06): endeks %12.6/%-32/S0.74  k25 %12.2/%-28/S0.81  k15 %12.5/%-29/S0.80  k35 %11.7/%-27/S0.78  k25_endeks %9.6/%-32/S0.60  strateji %5.1/%-62/S0.32  [428 sn]
+kural  6 (2018-03-16): endeks %11.8/%-32/S0.70  k25 %12.2/%-29/S0.80  k15 %12.1/%-30/S0.78  k35 %12.0/%-28/S0.79  k25_endeks %8.8/%-32/S0.56  strateji %7.3/%-61/S0.39  [446 sn]
+kural  7 (2018-01-05): endeks %11.6/%-32/S0.69  k25 %10.9/%-29/S0.72  k15 %11.3/%-30/S0.73  k35 %10.3/%-28/S0.69  k25_endeks %8.5/%-32/S0.55  strateji %2.5/%-63/S0.23  [464 sn]
+kural  8 (2018-01-26): endeks %11.1/%-32/S0.66  k25 %10.2/%-29/S0.69  k15 %10.7/%-29/S0.70  k35 %9.7/%-28/S0.66  k25_endeks %8.1/%-32/S0.52  strateji %2.5/%-63/S0.23  [482 sn]
+kural  9 (2018-03-30): endeks %12.4/%-32/S0.73  k25 %11.8/%-28/S0.78  k15 %12.2/%-29/S0.78  k35 %11.3/%-27/S0.75  k25_endeks %9.3/%-32/S0.59  strateji %4.7/%-57/S0.30  [499 sn]
+kural 10 (2018-06-08): endeks %12.0/%-32/S0.71  k25 %13.7/%-28/S0.87  k15 %13.1/%-29/S0.83  k35 %14.1/%-26/S0.89  k25_endeks %9.9/%-32/S0.62  strateji %13.2/%-59/S0.57  [516 sn]
+kural 11 (2018-01-19): endeks %11.3/%-32/S0.68  k25 %11.1/%-28/S0.74  k15 %11.3/%-29/S0.73  k35 %10.7/%-27/S0.71  k25_endeks %8.4/%-32/S0.54  strateji %4.6/%-61/S0.30  [534 sn]
+kural 12 (2018-05-25): endeks %12.2/%-32/S0.72  k25 %12.5/%-29/S0.81  k15 %12.5/%-30/S0.79  k35 %12.3/%-28/S0.80  k25_endeks %10.0/%-32/S0.62  strateji %8.1/%-59/S0.42  [551 sn]
+kural 13 (2018-05-11): endeks %12.1/%-32/S0.72  k25 %11.7/%-29/S0.77  k15 %11.9/%-30/S0.77  k35 %11.2/%-27/S0.74  k25_endeks %9.7/%-32/S0.61  strateji %5.5/%-58/S0.33  [569 sn]
+kural 14 (2018-06-29): endeks %12.4/%-32/S0.73  k25 %13.4/%-28/S0.85  k15 %13.1/%-30/S0.82  k35 %13.6/%-27/S0.85  k25_endeks %10.3/%-32/S0.63  strateji %11.0/%-60/S0.50  [586 sn]
+kural 15 (2018-01-12): endeks %11.4/%-32/S0.68  k25 %11.3/%-28/S0.75  k15 %11.5/%-30/S0.74  k35 %11.1/%-27/S0.73  k25_endeks %8.5/%-32/S0.55  strateji %5.5/%-60/S0.33  [604 sn]
+kural 16 (2018-05-04): endeks %12.4/%-32/S0.73  k25 %12.1/%-29/S0.80  k15 %12.4/%-30/S0.79  k35 %11.8/%-28/S0.77  k25_endeks %9.8/%-32/S0.62  strateji %5.5/%-59/S0.33  [621 sn]
+kural 17 (2018-04-13): endeks %12.3/%-32/S0.73  k25 %12.3/%-29/S0.81  k15 %12.4/%-29/S0.80  k35 %12.0/%-28/S0.79  k25_endeks %9.5/%-32/S0.60  strateji %6.4/%-61/S0.36  [639 sn]
+kural 18 (2018-03-16): endeks %11.8/%-32/S0.70  k25 %11.4/%-29/S0.76  k15 %11.7/%-30/S0.76  k35 %11.0/%-28/S0.73  k25_endeks %8.8/%-32/S0.56  strateji %4.5/%-61/S0.30  [656 sn]
+kural 19 (2018-02-02): endeks %11.6/%-32/S0.69  k25 %11.5/%-29/S0.76  k15 %11.6/%-30/S0.75  k35 %11.2/%-28/S0.74  k25_endeks %8.5/%-32/S0.55  strateji %5.9/%-58/S0.34  [674 sn]
+kural 20 (2018-02-16): endeks %11.8/%-32/S0.70  k25 %11.8/%-29/S0.78  k15 %11.9/%-30/S0.77  k35 %11.6/%-28/S0.76  k25_endeks %8.7/%-32/S0.56  strateji %6.3/%-61/S0.36  [691 sn]
+kural ortanca endeks     yıllık % 12.1  düşüş % -31.8  Sharpe 0.72  en kötü yıl % -19.4  eksi yıl 2
+kural ortanca k25        yıllık % 12.1  düşüş % -28.6  Sharpe 0.80  en kötü yıl % -10.6  eksi yıl 1
+kural ortanca k15        yıllık % 12.3  düşüş % -29.6  Sharpe 0.79  en kötü yıl %  -9.4  eksi yıl 2
+kural ortanca k35        yıllık % 11.7  düşüş % -27.6  Sharpe 0.77  en kötü yıl % -11.7  eksi yıl 1
+kural ortanca k25_endeks yıllık %  9.5  düşüş % -32.4  Sharpe 0.60  en kötü yıl % -12.9  eksi yıl 2
+kural ortanca strateji   yıllık %  5.7  düşüş % -60.6  Sharpe 0.34  en kötü yıl % -38.2  eksi yıl 4
+kural: GEÇMEDİ {'cagr_diff': -0.07, 'dd_diff': 3.19, 'sharpe_wins': {'endeks': 20, 'k25_endeks': 20, 'k15': 20, 'k35': 18}, 'worst_year_wins': np.int64(20), 'sharpe_diffs': {'once': 0.148, 'sonra': -0.007, 'en_iyi_yilsiz': -0.116}, 'checks': {'getiri>=-1': True, 'dusus': True, 'sharpe>=14': True, 'kotu_yil>=14': True, 'iki_donem': False, 'en_iyi_yilsiz': False, 'strateji_katkisi>=14': True, 'komsular>=14': True}, 'pass': False}
+KARAR: dengeli karışım GEÇMEDİ
+Bitti (691 sn)
