@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-23-bosta-para",
+ "request": "2026-12-23-bosta-para.json",
+ "started_at": "2026-12-23T18:59:02Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "bostalab_test.json"
+ ],
+ "finished_at": "2026-12-23T19:22:24Z",
+ "minutes": 23.4
+}

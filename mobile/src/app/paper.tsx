@@ -8,7 +8,7 @@ import { Card, Segmented, StateView } from '@/components/ui';
 import { useApi } from '@/lib/api';
 import * as f from '@/lib/format';
 import { useTheme } from '@/lib/theme';
-import type { Market, PaperReport, PaperResult } from '@/lib/types';
+import type { IdleSummary, Market, PaperReport, PaperResult } from '@/lib/types';
 
 const HOW: Record<string, string> = { stop: 'stop', target: 'hedef', time: 'süre doldu' };
 
@@ -129,30 +129,35 @@ function Summary({ r, indexName, mode }: { r: PaperResult; indexName: string; mo
           {r.without_brake ? ` Fren olmasaydı: yıllık %${f.num(r.without_brake.cagr_pct, 1)}, en büyük düşüş ${f.pct(r.without_brake.max_dd_pct, 1)}.` : ''}
         </Text>
       ) : null}
-      {r.idle_index ? <IdleIndex r={r} indexName={indexName} /> : null}
+      {r.idle_fund ? (
+        <IdleMoney r={r} s={r.idle_fund} title="Boştaki para para piyasası fonunda olsaydı"
+          note={`Aynı işlemler; yalnızca hissede olmayan para, Merkez Bankası gecelik faizinin %${f.num(r.idle_fund.net_share * 100, 0)}’i kadar kazanır `
+            + `(bugün net yıllık %${f.num(r.idle_fund.rate_pct, 1)}; oran ${f.date(r.idle_fund.rate_date)} tarihli). Fon ücreti ve vergi için bırakılan pay `
+            + 'bir varsayımdır, gerçek fonun getirisi farklı olabilir. Faiz düşerse bu katkı da azalır.'} />
+      ) : null}
+      {r.idle_index ? (
+        <IdleMoney r={r} s={r.idle_index} title={`Boştaki para ${indexName} fonunda olsaydı`}
+          note={'Aynı işlemler; sermayenin %10’u nakitte kalır, fazlası haftada bir endeks fonuna yatırılır, yeni alımda gerekirse fon satılır '
+            + '(fon alım-satımı %0,1 maliyetli). Getiri artabilir ama düşüşler de derinleşir: eklenen getiri, eklenen piyasa riskinin karşılığıdır.'} />
+      ) : null}
     </Card>
   );
 }
 
-/** Boştaki para endekste tutulsaydı: aynı işlemler, nakit payı (%10 tampon hariç) haftada bir endeks fonuna. */
-function IdleIndex({ r, indexName }: { r: PaperResult; indexName: string }) {
+/** Boştaki para başka yerde (para piyasası ya da endeks fonu) tutulsaydı: aynı işlemlerle karşılaştırma. */
+function IdleMoney({ r, s: ii, title, note }: { r: PaperResult; s: IdleSummary; title: string; note: string }) {
   const t = useTheme();
-  const ii = r.idle_index!;
   const better = ii.return_pct > r.return_pct;
   return (
     <View style={[styles.idle, { borderTopColor: t.border }]}>
-      <Text style={[styles.small, { color: t.text, fontWeight: '700' }]}>Boştaki para {indexName} fonunda olsaydı</Text>
+      <Text style={[styles.small, { color: t.text, fontWeight: '700' }]}>{title}</Text>
       <View style={[styles.stats, { marginTop: 6 }]}>
         <Stat label="Portföy" value={f.pct(ii.return_pct, 1)} sub={f.money(ii.equity, r.market)} color={ii.return_pct >= 0 ? t.up : t.down} />
         <Stat label="Yıllık" value={ii.cagr_pct != null ? `%${f.num(ii.cagr_pct, 1)}` : '—'}
           sub={r.cagr_pct != null ? `nakitte %${f.num(r.cagr_pct, 1)}` : undefined} color={better ? t.up : t.down} />
         <Stat label="En büyük düşüş" value={f.pct(ii.max_dd_pct, 1)} sub={`nakitte ${f.pct(r.max_dd_pct, 1)}`} color={t.down} />
       </View>
-      <Text style={[styles.small, { color: t.muted, marginTop: 6 }]}>
-        Aynı işlemler; sermayenin %10’u nakitte kalır, fazlası haftada bir endeks fonuna yatırılır, yeni alımda
-        gerekirse fon satılır (fon alım-satımı %0,1 maliyetli). Getiri artar ama düşüşler de derinleşir: eklenen
-        getiri, eklenen piyasa riskinin karşılığıdır. Kısa vadeli para için para piyasası fonu da bir seçenektir.
-      </Text>
+      <Text style={[styles.small, { color: t.muted, marginTop: 6 }]}>{note}</Text>
     </View>
   );
 }

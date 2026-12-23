@@ -136,7 +136,8 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
              risk_pct: float = RISK_PCT, max_positions: int = MAX_POSITIONS,
              sector_cap: int | None = None, sector_of: dict[str, str] | None = None,
              cooldown_days: int = 0, week_cap: int | None = None, confirm: str | None = None,
-             fill_worst: bool = False, entry_days: int = ENTRY_DAYS) -> dict:
+             fill_worst: bool = False, entry_days: int = ENTRY_DAYS,
+             idle_rate: pd.Series | None = None) -> dict:
     """signals: date (liste günü), symbol, yf, entry_low, entry_high, stop, target1, atr, exit_rule (dict|None),
     risk_scale. Günlük adımlarla nakit, pozisyon ve özsermaye izlenir.
     idle: boştaki para "cash" (getirisiz nakit) ya da "index" (gün sonunda endeks fonuna; yeni alım için açılışta
@@ -151,6 +152,8 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
       düşmediyse ertesi gün açılışta al; "yesil": ek olarak o günün mumu yeşil (kapanış > açılış) olmalı.
     fill_worst: dolum her zaman giriş bölgesinin üst sınırından (sağlamlık testi: kötü dolum).
     entry_days: bekleyen emrin ömrü (iş günü; varsayılan canlıdaki süre).
+    idle_rate: idle="fund" için ilan tarihi -> net yıllık faiz (%). Önceki günden devreden nakde, o gün bilinen oranla ve geçen
+      takvim günü kadar işler (para piyasası fonu yaklaşımı; rates.py).
     week_cap: bir takvim haftasında en fazla bu kadar yeni pozisyon (aynı hafta açılıp birlikte stop olmasın)."""
     idx = _bars(prices, MAIN_INDEX[market])
     if idx is None or signals.empty:
@@ -209,7 +212,14 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
     periods = days.to_period("W")
     week_ends = {d for i, d in enumerate(days) if i == len(days) - 1 or periods[i + 1] != periods[i]}
 
+    prev_day = None
     for d in days:
+        # 0) boştaki nakdin faizi (idle="fund")
+        if idle == "fund" and idle_rate is not None and prev_day is not None and cash > 0:
+            rate = idle_rate.asof(prev_day)
+            if pd.notna(rate):
+                cash *= 1 + rate / 100 * (d - prev_day).days / 365
+        prev_day = d
         # 1) açık pozisyonlarda çıkış
         for key in list(positions):
             p = positions[key]
@@ -425,6 +435,7 @@ def live(history: list[dict], prices: pd.DataFrame, yf_of: dict[str, str]) -> di
             res = simulate(sig, prices, market, start=start, **kw)
             if res:
                 res["idle_index"] = idle_summary(simulate(sig, prices, market, start=start, idle="index", **kw))
+                res["idle_fund"] = idle_fund(sig, prices, market, start, kw)
                 out[market] = res
     return out
 
@@ -435,6 +446,16 @@ IDLE_FIELDS = ("equity", "return_pct", "cagr_pct", "max_dd_pct", "exposure_pct",
 def idle_summary(res: dict) -> dict | None:
     """Aynı işlemler, boştaki para endekste tutularak: karşılaştırma için özet (ve getiri eğrisi)."""
     return {k: res[k] for k in IDLE_FIELDS if k in res} if res else None
+
+
+def idle_fund(sig: pd.DataFrame, prices: pd.DataFrame, market: str, start: str, kw: dict) -> dict | None:
+    """Aynı işlemler, boştaki TL para piyasası fonunda (TCMB gecelik faizi x temkinli pay; rates.py). Yalnızca BIST: ABD için faiz verisi yok."""
+    from . import rates
+    rate = rates.load()
+    if market != "BIST" or rate.empty:
+        return None
+    s = idle_summary(simulate(sig, prices, market, start=start, idle="fund", idle_rate=rate, **kw))
+    return {**s, "rate_pct": round(float(rate.iloc[-1]), 1), "rate_date": rate.index[-1].date().isoformat(), "net_share": rates.FUND_NET} if s else None
 
 
 # ------------------------------------------------------------------ test: 2018'den bugüne
@@ -503,6 +524,7 @@ def backtest() -> dict:
         res = simulate(sig, prices, market, start=BACKTEST_START, **kw)
         if res:
             res["idle_index"] = idle_summary(simulate(sig, prices, market, start=BACKTEST_START, idle="index", **kw))
+            res["idle_fund"] = idle_fund(sig, prices, market, BACKTEST_START, kw)
             if BRAKE.get(market):  # karşılaştırma: fren olmasaydı (aynı düzen)
                 nb = simulate(sig, prices, market, start=BACKTEST_START, **{**kw, "brake": None})
                 res["without_brake"] = {k: nb[k] for k in ("cagr_pct", "max_dd_pct", "return_pct") if k in nb}
@@ -517,6 +539,11 @@ def main() -> None:
     p.add_argument("--backtest", action="store_true")
     a = p.parse_args()
     if a.backtest:
+        from . import rates
+        try:
+            print("TCMB gecelik faiz tablosu:", "yenilendi" if rates.refresh() else "depodaki kopya")
+        except Exception as exc:  # tablo alınamazsa son bilinen oranlar kullanılır
+            print(f"  ! TCMB faiz tablosu alınamadı: {exc!r}")
         res = backtest()
         BACKTEST_FILE.write_text(json.dumps({"generated_at": pd.Timestamp.now(tz="UTC").isoformat(), "markets": res},
                                             ensure_ascii=False), encoding="utf-8")

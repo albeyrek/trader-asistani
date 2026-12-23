@@ -662,6 +662,11 @@ export interface ExitsReport {
 
 // ------------------------------------------------------------------ sanal portföy (backend/scanner/paper.py)
 
+export interface IdleSummary {
+  equity: number; return_pct: number; cagr_pct: number | null; max_dd_pct: number; exposure_pct: number;
+  curve: [string, number, number][];
+}
+
 export interface PaperResult {
   market: Market;
   currency: 'TRY' | 'USD';
@@ -696,8 +701,9 @@ export interface PaperResult {
   without_brake?: { cagr_pct: number | null; max_dd_pct: number; return_pct: number } | null;
   brake?: { kind: string; level?: number; scale: number } | null;
   brake_buys?: number;
-  idle_index?: { equity: number; return_pct: number; cagr_pct: number | null; max_dd_pct: number; exposure_pct: number;
-    curve: [string, number, number][] } | null;
+  idle_index?: IdleSummary | null;
+  /** Aynı işlemler, boştaki TL para piyasası fonunda (yalnızca BIST): TCMB gecelik faizi x net_share, net yıllık rate_pct */
+  idle_fund?: (IdleSummary & { rate_pct: number; rate_date: string; net_share: number }) | null;
 }
 
 export interface PaperReport {

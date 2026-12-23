@@ -107,22 +107,25 @@ def _spread(rows: list[dict]) -> str:
             f"(en kötü %{min(dd):.1f})")
 
 
-def main() -> None:
-    t0 = time.time()
-    markets = tuple(sys.argv[1:]) or ("BIST", "US")
-    prices = hist.load_long()
-    hist.load_long = lambda *a, **k: prices  # her tekrarda yeniden okunmasın
-    bars = {}
-    make_bars = paper._bars
+def fast_paper(prices: pd.DataFrame) -> None:
+    """Çok tekrarlı testte aynı fiyatların her seferinde yeniden okunup süzülmesini önler (yalnızca bu süreçte; sonuç değişmez)."""
+    hist.load_long = lambda *a, **k: prices
+    by_symbol, bars, make_bars = dict(tuple(prices.groupby("yf_symbol"))), {}, paper._bars
 
-    def cached_bars(_prices, yf):  # simulate her çalıştırmada aynı hisseyi baştan süzmesin
+    def cached_bars(_prices, yf):
         if yf not in bars:
             bars[yf] = make_bars(by_symbol.get(yf, prices.iloc[:0]), yf)
         return None if bars[yf] is None else bars[yf].copy()
 
-    by_symbol = dict(tuple(prices.groupby("yf_symbol")))
     paper._bars = cached_bars
     paper.anomalies = _cached_anomalies(prices, paper.anomalies)
+
+
+def main() -> None:
+    t0 = time.time()
+    markets = tuple(sys.argv[1:]) or ("BIST", "US")
+    prices = hist.load_long()
+    fast_paper(prices)
     smap = paper._sector_map()
 
     scores = None

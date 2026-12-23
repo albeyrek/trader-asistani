@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-23-dengeli-karisim",
+ "request": "2026-12-23-dengeli-karisim.json",
+ "started_at": "2026-12-23T18:41:19Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "dengelab_test.json"
+ ],
+ "finished_at": "2026-12-23T18:52:52Z",
+ "minutes": 11.6
+}
