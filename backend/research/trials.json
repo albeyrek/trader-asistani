@@ -1,6 +1,6 @@
 {
- "experiments": 32,
- "variants": 157,
+ "experiments": 33,
+ "variants": 161,
  "items": [
   {
    "id": "2026-12-12-abd-hacimli-bosluk",
@@ -161,6 +161,11 @@
    "id": "2026-12-22-toparlanma",
    "title": "Dipten yükselişe geçtiği onaylanan hisseler (toparlanma)",
    "variants": 8
+  },
+  {
+   "id": "2026-12-23-model-portfoy",
+   "title": "Devredeki sıralama gerçek portföyde de daha iyi mi? (20 tekrar; BIST modeli, ABD endekse karşı)",
+   "variants": 4
   }
  ]
 }

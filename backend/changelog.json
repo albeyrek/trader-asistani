@@ -86,5 +86,9 @@
   {"date": "2026-12-22", "kind": "rule", "title": "Stopa yakın alım denendi: geçmedi",
    "detail": "Aynı hisseyi giriş ile stopun ortasından almak kayıpları küçülttü ama BIST'te yıllık getiriyi %37'den %20'ye indirdi: kazanan işlemlerin yaklaşık dörtte üçü o fiyata geri dönmedi. Yükselen hissede ara dipten dönüş listesi de şartı geçmedi. Canlı kurallar değişmedi."},
   {"date": "2026-12-22", "kind": "rule", "title": "ABD sıkışma önceliği yeniden sınandı: kaldı, beklenti düşürüldü",
-   "detail": "Aynı şartlarla güncel veride tekrarlandı ve yine geçti (yıllık %-3,6 -> %+3,6), kural canlıda kalıyor. Ama önce yazılan %+7,8 getiri ve düşüşü azaltma etkisi tekrarlanmadı (en büyük düşüş %-54). ABD hisse önerileri testte endeks fonunun (yıllık %11,9) gerisinde; temkinli kullanın."}
+   "detail": "Aynı şartlarla güncel veride tekrarlandı ve yine geçti (yıllık %-3,6 -> %+3,6), kural canlıda kalıyor. Ama önce yazılan %+7,8 getiri ve düşüşü azaltma etkisi tekrarlanmadı (en büyük düşüş %-54). ABD hisse önerileri testte endeks fonunun (yıllık %11,9) gerisinde; temkinli kullanın."},
+  {"date": "2026-12-23", "kind": "model", "title": "Sıralama 20 tekrarla sınandı: BIST modeli kaldı, ABD endeksin gerisinde",
+   "detail": "Her seferinde hisselerin rastgele %10'u çıkarılıp başlangıç kaydırılarak 20 portföy testi yapıldı. BIST'te model eski kurallardan 14 tekrarda iyi çıktı (ortanca yılda +2 puan); fark küçük, model kaldı. ABD önerileri 20 tekrarın hepsinde endeks fonunun gerisinde kaldı (yıllık ortanca %3,9; endeks %12): fikir listesi olarak kullanın."},
+  {"date": "2026-12-23", "kind": "data", "title": "Akşam BIST taraması düzeltildi",
+   "detail": "22 ve 23 Aralık'ta saat 18:45'teki BIST taraması, 21 Aralık'taki bir değişiklikten gelen tarih biçimi hatası yüzünden durdu; liste o günlerde ancak gece yenilendi. Düzeltildi ve teste bağlandı."}
 ]

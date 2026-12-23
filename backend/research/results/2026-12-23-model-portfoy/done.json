@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-23-model-portfoy",
+ "request": "2026-12-23-model-portfoy.json",
+ "started_at": "2026-12-23T18:07:43Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "modelportfoylab_test.json"
+ ],
+ "finished_at": "2026-12-23T18:20:21Z",
+ "minutes": 12.6
+}
