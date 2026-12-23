@@ -19,7 +19,8 @@ DAILY_WEIGHT, WEEKLY_WEIGHT = 0.4, 0.6
 
 def scan_universe(market: str | None = None) -> pd.DataFrame:
     """Taranacak hisseler: likit, hâlâ işlem gören ve güncel evrende olanlar (yf_symbol indeksli)."""
-    liq = pd.read_csv(DATA_DIR / "liquidity.csv", parse_dates=["last_date"], keep_default_na=False)
+    liq = pd.read_csv(DATA_DIR / "liquidity.csv", keep_default_na=False)
+    liq["last_date"] = pd.to_datetime(liq["last_date"], format="mixed")  # önbellekte karışık biçimli eski dosya kalmış olabilir
     liq = liq[liq["liquid"].astype(str) == "True"]
     liq = liq[liq["yf_symbol"].isin(load_universe()["yf_symbol"])]
     if market:
