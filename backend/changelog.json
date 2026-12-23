@@ -90,5 +90,9 @@
   {"date": "2026-12-23", "kind": "model", "title": "Sıralama 20 tekrarla sınandı: BIST modeli kaldı, ABD endeksin gerisinde",
    "detail": "Her seferinde hisselerin rastgele %10'u çıkarılıp başlangıç kaydırılarak 20 portföy testi yapıldı. BIST'te model eski kurallardan 14 tekrarda iyi çıktı (ortanca yılda +2 puan); fark küçük, model kaldı. ABD önerileri 20 tekrarın hepsinde endeks fonunun gerisinde kaldı (yıllık ortanca %3,9; endeks %12): fikir listesi olarak kullanın."},
   {"date": "2026-12-23", "kind": "data", "title": "Akşam BIST taraması düzeltildi",
-   "detail": "22 ve 23 Aralık'ta saat 18:45'teki BIST taraması, 21 Aralık'taki bir değişiklikten gelen tarih biçimi hatası yüzünden durdu; liste o günlerde ancak gece yenilendi. Düzeltildi ve teste bağlandı."}
+   "detail": "22 ve 23 Aralık'ta saat 18:45'teki BIST taraması, 21 Aralık'taki bir değişiklikten gelen tarih biçimi hatası yüzünden durdu; liste o günlerde ancak gece yenilendi. Düzeltildi ve teste bağlandı."},
+  {"date": "2026-12-23", "kind": "feature", "title": "Boştaki para: para piyasası fonu karşılaştırması",
+   "detail": "BIST portföyünde paranın ortalama üçte biri boşta ve testte faiz almıyordu. Aynı işlemlerle bu para Merkez Bankası gecelik faizinin %75'ini kazansaydı (temkinli varsayım) yıllık getiri 20 tekrarın ortancasında yaklaşık 10 puan artıyor, en büyük düşüş 2-2,5 puan küçülüyordu. Karşılaştırma Sanal portföy ekranında; öneriler değişmedi."},
+  {"date": "2026-12-23", "kind": "rule", "title": "Dengeli karışım denendi: geçmedi",
+   "detail": "%25 BIST stratejisi + %75 ABD endeksi, dolar bazında 20 tekrarın hepsinde endeksten sakin çıktı; ama üstünlüğü yalnızca 2022'ye dayanıyor, o yıl çıkınca kayboluyor. Önceden yazılan şart geçmediği için eklenmedi."}
 ]

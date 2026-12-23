@@ -58,3 +58,15 @@ def test_karar():
     assert not bostalab.decide([_row(g75=2)] * 20)["checks"]["fon75>=+3"]
     assert not bostalab.decide([_row(dd=-31.0)] * 20)["checks"]["dusus"]
     assert not bostalab.decide([_row(idx_dd=-20.0)] * 20)["checks"]["endeksten_dengeli>=14"]
+
+
+def test_uygulama_ozeti_yalniz_bist_icin_ve_oran_bilgisiyle():
+    d = pd.bdate_range("2025-01-06", periods=30)
+    bar = lambda s: pd.DataFrame({"date": d, "yf_symbol": s, "open": 100.0, "high": 101.0, "low": 99.0, "close": 100.0, "volume": 1e7})  # noqa: E731
+    prices = pd.concat([bar("AAA.IS"), bar(paper.MAIN_INDEX["BIST"])])
+    sig = pd.DataFrame([{"date": d[0], "symbol": "AAA", "yf": "AAA.IS", "entry_low": 1.0, "entry_high": 2.0, "stop": 0.5, "target1": 9.0,
+                         "atr": 1.0, "exit_rule": None, "risk_scale": 1.0, "regime": ""}])
+    s = paper.idle_fund(sig, prices, "BIST", "2025-01-06", {})
+    assert s["return_pct"] > 1.0 and s["net_share"] == rates.FUND_NET and np.isclose(s["rate_pct"], rates.load().iloc[-1], atol=0.06)
+    json.dumps(s)
+    assert paper.idle_fund(sig, prices, "US", "2025-01-06", {}) is None

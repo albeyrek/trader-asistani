@@ -435,6 +435,7 @@ def live(history: list[dict], prices: pd.DataFrame, yf_of: dict[str, str]) -> di
             res = simulate(sig, prices, market, start=start, **kw)
             if res:
                 res["idle_index"] = idle_summary(simulate(sig, prices, market, start=start, idle="index", **kw))
+                res["idle_fund"] = idle_fund(sig, prices, market, start, kw)
                 out[market] = res
     return out
 
@@ -445,6 +446,16 @@ IDLE_FIELDS = ("equity", "return_pct", "cagr_pct", "max_dd_pct", "exposure_pct",
 def idle_summary(res: dict) -> dict | None:
     """Aynı işlemler, boştaki para endekste tutularak: karşılaştırma için özet (ve getiri eğrisi)."""
     return {k: res[k] for k in IDLE_FIELDS if k in res} if res else None
+
+
+def idle_fund(sig: pd.DataFrame, prices: pd.DataFrame, market: str, start: str, kw: dict) -> dict | None:
+    """Aynı işlemler, boştaki TL para piyasası fonunda (TCMB gecelik faizi x temkinli pay; rates.py). Yalnızca BIST: ABD için faiz verisi yok."""
+    from . import rates
+    rate = rates.load()
+    if market != "BIST" or rate.empty:
+        return None
+    s = idle_summary(simulate(sig, prices, market, start=start, idle="fund", idle_rate=rate, **kw))
+    return {**s, "rate_pct": round(float(rate.iloc[-1]), 1), "rate_date": rate.index[-1].date().isoformat(), "net_share": rates.FUND_NET} if s else None
 
 
 # ------------------------------------------------------------------ test: 2018'den bugüne
@@ -513,6 +524,7 @@ def backtest() -> dict:
         res = simulate(sig, prices, market, start=BACKTEST_START, **kw)
         if res:
             res["idle_index"] = idle_summary(simulate(sig, prices, market, start=BACKTEST_START, idle="index", **kw))
+            res["idle_fund"] = idle_fund(sig, prices, market, BACKTEST_START, kw)
             if BRAKE.get(market):  # karşılaştırma: fren olmasaydı (aynı düzen)
                 nb = simulate(sig, prices, market, start=BACKTEST_START, **{**kw, "brake": None})
                 res["without_brake"] = {k: nb[k] for k in ("cagr_pct", "max_dd_pct", "return_pct") if k in nb}
@@ -527,6 +539,11 @@ def main() -> None:
     p.add_argument("--backtest", action="store_true")
     a = p.parse_args()
     if a.backtest:
+        from . import rates
+        try:
+            print("TCMB gecelik faiz tablosu:", "yenilendi" if rates.refresh() else "depodaki kopya")
+        except Exception as exc:  # tablo alınamazsa son bilinen oranlar kullanılır
+            print(f"  ! TCMB faiz tablosu alınamadı: {exc!r}")
         res = backtest()
         BACKTEST_FILE.write_text(json.dumps({"generated_at": pd.Timestamp.now(tz="UTC").isoformat(), "markets": res},
                                             ensure_ascii=False), encoding="utf-8")
