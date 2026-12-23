@@ -94,5 +94,7 @@
   {"date": "2026-12-23", "kind": "feature", "title": "Boştaki para: para piyasası fonu karşılaştırması",
    "detail": "BIST portföyünde paranın ortalama üçte biri boşta ve testte faiz almıyordu. Aynı işlemlerle bu para Merkez Bankası gecelik faizinin %75'ini kazansaydı (temkinli varsayım) yıllık getiri 20 tekrarın ortancasında yaklaşık 10 puan artıyor, en büyük düşüş 2-2,5 puan küçülüyordu. Karşılaştırma Sanal portföy ekranında; öneriler değişmedi."},
   {"date": "2026-12-23", "kind": "rule", "title": "Dengeli karışım denendi: geçmedi",
-   "detail": "%25 BIST stratejisi + %75 ABD endeksi, dolar bazında 20 tekrarın hepsinde endeksten sakin çıktı; ama üstünlüğü yalnızca 2022'ye dayanıyor, o yıl çıkınca kayboluyor. Önceden yazılan şart geçmediği için eklenmedi."}
+   "detail": "%25 BIST stratejisi + %75 ABD endeksi, dolar bazında 20 tekrarın hepsinde endeksten sakin çıktı; ama üstünlüğü yalnızca 2022'ye dayanıyor, o yıl çıkınca kayboluyor. Önceden yazılan şart geçmediği için eklenmedi."},
+  {"date": "2026-12-23", "kind": "rule", "title": "Güçlü hissenin ara dibi denendi: geçmedi",
+   "detail": "Önce en güçlü hisseler seçilip yalnızca onların yerel dipten dönüşü alındı (20 tekrar). Listeye eklemek de yerine koymak da iki piyasada bugünkünün gerisinde kaldı. BIST adaylarında zirveye yakın olmak sonucu kötüleştirmiyor; ABD'de adayların yarıdan fazlası zirvenin dibinde. Öneriler değişmedi."}
 ]

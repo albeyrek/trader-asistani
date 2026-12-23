@@ -1,6 +1,6 @@
 {
- "experiments": 35,
- "variants": 179,
+ "experiments": 36,
+ "variants": 193,
  "items": [
   {
    "id": "2026-12-12-abd-hacimli-bosluk",
@@ -171,6 +171,11 @@
    "id": "2026-12-23-dengeli-karisim",
    "title": "Dengeli karışım: küçük BIST stratejisi payı ABD endeksini daha tutarlı yapıyor mu? (dolar bazında)",
    "variants": 8
+  },
+  {
+   "id": "2026-12-23-guclu-dip",
+   "title": "Güçlü hissenin ara dibi: önce güçlü hisseyi seç, sonra yerel dipten dönüşünü al",
+   "variants": 14
   },
   {
    "id": "2026-12-23-model-portfoy",
