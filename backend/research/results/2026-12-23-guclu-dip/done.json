@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-23-guclu-dip",
+ "request": "2026-12-23-guclu-dip.json",
+ "started_at": "2026-12-23T19:41:02Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "gucludiplab_test.json"
+ ],
+ "finished_at": "2026-12-23T20:22:58Z",
+ "minutes": 41.9
+}
