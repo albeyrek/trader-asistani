@@ -35,6 +35,7 @@ export default function PaperScreen() {
       ) : (
         <>
           <Summary r={r} indexName={indexName} mode={mode} />
+          {data.backtest?.markets[market] ? <CompassCard bt={data.backtest.markets[market]} /> : null}
           <Card title="Getiri">
             <EquityChart curve={r.curve} indexName={indexName} capital={r.capital} />
           </Card>
@@ -105,6 +106,37 @@ export default function PaperScreen() {
   );
 }
 
+/** Pusula: strateji kaç iş günü sonra ne sıklıkla kârda, olağan aralığı ne? Yön tahmini değildir (endeks yönü testte öngörülemedi). */
+function CompassCard({ bt }: { bt: PaperResult }) {
+  const t = useTheme();
+  const rows = (bt.young ?? []).filter((y) => [20, 60, 120, 250].includes(y.days) && y.positive_pct != null);
+  if (!rows.length) return null;
+  const span: Record<number, string> = { 20: '1 ay', 60: '3 ay', 120: '6 ay', 250: '1 yıl' };
+  return (
+    <Card title="Pusula: ne zaman ne beklemeli?">
+      <Text style={[styles.small, { color: t.muted, marginBottom: 6 }]}>
+        Testte strateji her ay başında sıfırdan başlatıldı; başladıktan sonraki sonuçları. Piyasanın yönünü tahmin etmez, neyin olağan olduğunu gösterir.
+      </Text>
+      <View style={[styles.stats, { paddingBottom: 4 }]}>
+        {['Süre', 'Kârda olma', 'Ortanca', '10’da 1 kötü'].map((h) => (
+          <Text key={h} style={[styles.tiny, { color: t.muted, flex: 1 }]}>{h}</Text>
+        ))}
+      </View>
+      {rows.map((y) => (
+        <View key={y.days} style={[styles.stats, { paddingVertical: 6, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border }]}>
+          <Text style={[styles.small, { color: t.text, flex: 1, fontWeight: '700' }]}>{span[y.days]}</Text>
+          <Text style={[styles.small, { color: t.text, flex: 1 }]}>%{f.num(y.positive_pct ?? 0, 0)}</Text>
+          <Text style={[styles.small, { color: (y.quantiles['50'] ?? 0) >= 0 ? t.up : t.down, flex: 1 }]}>{f.pct(y.quantiles['50'], 1)}</Text>
+          <Text style={[styles.small, { color: (y.quantiles['10'] ?? 0) >= 0 ? t.up : t.down, flex: 1 }]}>{f.pct(y.quantiles['10'], 1)}</Text>
+        </View>
+      ))}
+      <Text style={[styles.small, { color: t.muted, marginTop: 6 }]}>
+        2018’den beri {rows[0].periods} başlangıç; dönemler örtüşür ve olağanüstü yılları içerir{bt.currency === 'TRY' ? ', getiriler TL' : ''}. Gelecek için söz değildir.
+      </Text>
+    </Card>
+  );
+}
+
 function Summary({ r, indexName, mode }: { r: PaperResult; indexName: string; mode: 'live' | 'backtest' }) {
   const t = useTheme();
   const beat = r.return_pct >= r.index_return_pct;
@@ -122,6 +154,20 @@ function Summary({ r, indexName, mode }: { r: PaperResult; indexName: string; mo
         {r.win_rate != null ? `; kârla kapanan %${f.num(r.win_rate, 0)}, işlem başına ortalama ${rText(r.avg_r)}` : ''}
         {`; sermayenin ortalama %${f.num(r.exposure_pct, 0)}’i yatırımda.`}
       </Text>
+      {r.usd ? (
+        <Text style={[styles.small, { color: t.text, marginTop: 6 }]}>
+          <Text style={{ fontWeight: '700' }}>Dolar bazında: </Text>
+          {r.usd.cagr_pct != null && r.usd.index_cagr_pct != null
+            ? `yıllık %${f.num(r.usd.cagr_pct, 1)} (endeks %${f.num(r.usd.index_cagr_pct, 1)})`
+            : `${f.pct(r.usd.return_pct, 1)} (endeks ${f.pct(r.usd.index_return_pct, 1)})`}
+          {`, en büyük düşüş ${f.pct(r.usd.max_dd_pct, 1)}. TL kazancın ne kadarının kur artışını aştığını gösterir.`}
+        </Text>
+      ) : null}
+      {r.ranking?.kind === 'champion' && r.ranking.from ? (
+        <Text style={[styles.small, { color: t.muted, marginTop: 6 }]}>
+          Sıralama canlıdakiyle aynı: {f.date(r.ranking.from)} sonrasında {r.ranking.name} (yalnızca o güne kadar bilinenlerle eğitilerek), öncesinde kurallar.
+        </Text>
+      ) : null}
       {r.brake ? (
         <Text style={[styles.small, { color: t.muted, marginTop: 6 }]}>
           Düşüş freni: portföy zirvesinden %{f.num(-(r.brake.level ?? 0) * 100, 0)} düşünce yeni pozisyonlar yarıya iner

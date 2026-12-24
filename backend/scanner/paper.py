@@ -33,6 +33,10 @@ RISK_PCT = 0.01
 MAX_POS_PCT = 0.20
 MAX_POSITIONS = 10
 ENTRY_DAYS = assistant_track.ENTRY_DAYS
+USDTRY = "USDTRY=X"
+YOUNG_DAYS = (20, 40, 60, 90, 120, 180, 250)       # canlı portföyün yaşına göre karşılaştırma (iş günü)
+YOUNG_QUANTILES = (5, 10, 20, 35, 50, 65, 80, 90, 95)
+YOUNG_MIN_PERIODS = 40
 BACKTEST_START = "2018-01-01"
 BACKTEST_TOP_K = 5
 # BIST'te günlük fiyat sınırı ±%10: tek günde bundan çok büyük sıçrama ters bölünme ya da veri hatasıdır.
@@ -137,7 +141,8 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
              sector_cap: int | None = None, sector_of: dict[str, str] | None = None,
              cooldown_days: int = 0, week_cap: int | None = None, confirm: str | None = None,
              fill_worst: bool = False, entry_days: int = ENTRY_DAYS,
-             idle_rate: pd.Series | None = None) -> dict:
+             idle_rate: pd.Series | None = None, end: str | None = None,
+             bars_cache: dict | None = None) -> dict:
     """signals: date (liste günü), symbol, yf, entry_low, entry_high, stop, target1, atr, exit_rule (dict|None),
     risk_scale. Günlük adımlarla nakit, pozisyon ve özsermaye izlenir.
     idle: boştaki para "cash" (getirisiz nakit) ya da "index" (gün sonunda endeks fonuna; yeni alım için açılışta
@@ -154,16 +159,27 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
     entry_days: bekleyen emrin ömrü (iş günü; varsayılan canlıdaki süre).
     idle_rate: idle="fund" için ilan tarihi -> net yıllık faiz (%). Önceki günden devreden nakde, o gün bilinen oranla ve geçen
       takvim günü kadar işler (para piyasası fonu yaklaşımı; rates.py).
+    end: bu tarihten sonrası oynatılmaz (kısa dönem karşılaştırması).
+    bars_cache: aynı fiyatlarla çok kez çalıştırırken hisse mumlarını yeniden süzmemek için paylaşılan sözlük.
     week_cap: bir takvim haftasında en fazla bu kadar yeni pozisyon (aynı hafta açılıp birlikte stop olmasın)."""
-    idx = _bars(prices, MAIN_INDEX[market])
+    def get_bars(yf: str) -> pd.DataFrame | None:
+        if bars_cache is None:
+            return _bars(prices, yf)
+        if yf not in bars_cache:
+            bars_cache[yf] = _bars(prices, yf)
+        return None if bars_cache[yf] is None else bars_cache[yf].copy()
+
+    idx = get_bars(MAIN_INDEX[market])
     if idx is None or signals.empty:
         return {}
     signals = signals.sort_values("date")
     first = pd.Timestamp(start) if start else signals["date"].min()
     days = idx.index[idx.index > first]
+    if end:
+        days = days[days <= pd.Timestamp(end)]
     if not len(days):
         return {}
-    bars = {yf: _bars(prices, yf) for yf in signals["yf"].dropna().unique()}
+    bars = {yf: get_bars(yf) for yf in signals["yf"].dropna().unique()}
     for b in bars.values():
         if b is not None:
             b["prev"] = b["close"].shift()
@@ -416,6 +432,12 @@ def drawdown_now(res: dict | None) -> float | None:
     return eq[-1] / max(eq) - 1 if max(eq) > 0 else None
 
 
+def age_days(res: dict, prices: pd.DataFrame) -> int:
+    """Portföyün yaşı: başlangıcından bugüne endeksin işlem günü sayısı."""
+    d = prices.loc[prices["yf_symbol"] == MAIN_INDEX[res["market"]], "date"]
+    return int(((d >= pd.Timestamp(res["start"])) & (d <= pd.Timestamp(res["end"]))).sum())
+
+
 def live(history: list[dict], prices: pd.DataFrame, yf_of: dict[str, str]) -> dict:
     out = {}
     smap = _sector_map()
@@ -436,6 +458,7 @@ def live(history: list[dict], prices: pd.DataFrame, yf_of: dict[str, str]) -> di
             if res:
                 res["idle_index"] = idle_summary(simulate(sig, prices, market, start=start, idle="index", **kw))
                 res["idle_fund"] = idle_fund(sig, prices, market, start, kw)
+                res["usd"] = usd_view(res, prices)
                 out[market] = res
     return out
 
@@ -446,6 +469,43 @@ IDLE_FIELDS = ("equity", "return_pct", "cagr_pct", "max_dd_pct", "exposure_pct",
 def idle_summary(res: dict) -> dict | None:
     """Aynı işlemler, boştaki para endekste tutularak: karşılaştırma için özet (ve getiri eğrisi)."""
     return {k: res[k] for k in IDLE_FIELDS if k in res} if res else None
+
+
+def usd_view(res: dict, prices: pd.DataFrame) -> dict | None:
+    """TL portföyün dolar karşılığı (eğri noktalarından): TL getirisi kur artışını ne kadar aşmış?"""
+    if res["currency"] != "TRY" or not res.get("curve"):
+        return None
+    fx = prices[prices["yf_symbol"] == USDTRY].set_index("date")["close"].sort_index().dropna()
+    c = pd.DataFrame(res["curve"], columns=["d", "eq", "ix"]).drop_duplicates("d", keep="last").assign(d=lambda x: pd.to_datetime(x["d"])).set_index("d")
+    if fx.empty or fx.index[0] > c.index[0] or len(c) < 2:
+        return None
+    usd = c.div(fx.reindex(fx.index.union(c.index)).ffill().reindex(c.index), axis=0)
+    # başlangıç: ilk günün sermayesi (eğrinin ilk noktası ilk günün kapanışıdır)
+    first = pd.Series({"eq": res["capital"], "ix": res["capital"]}) / float(fx.asof(c.index[0]))
+    years = (c.index[-1] - c.index[0]).days / 365.25
+    growth, dd = usd.iloc[-1] / first, (usd / usd.cummax() - 1).min()
+    cagr = {k: round((float(growth[k]) ** (1 / years) - 1) * 100, 2) if years >= 1 else None for k in ("eq", "ix")}
+    return {"return_pct": round((float(growth["eq"]) - 1) * 100, 2), "index_return_pct": round((float(growth["ix"]) - 1) * 100, 2), "cagr_pct": cagr["eq"],
+            "index_cagr_pct": cagr["ix"], "max_dd_pct": round(float(dd["eq"]) * 100, 2), "index_max_dd_pct": round(float(dd["ix"]) * 100, 2)}
+
+
+def young(sig: pd.DataFrame, prices: pd.DataFrame, market: str, kw: dict) -> list[dict]:
+    """Yeni başlayan portföy testte ne yapardı? Her ay başında sıfırdan başlatılır; YOUNG_DAYS iş günü sonraki getirinin dağılımı.
+    Canlı sonuç bununla karşılaştırılır (health.drift): kazananlar uzun açık kaldığı için genç bir portföyün kapanan işlemleri, yılların
+    ortalamasından her zaman kötü görünür."""
+    days = prices.loc[prices["yf_symbol"] == MAIN_INDEX[market], "date"].sort_values().reset_index(drop=True)
+    kw, returns = {"bars_cache": {}, **kw}, {n: [] for n in YOUNG_DAYS}
+    for s in pd.date_range(sig["date"].min(), days.iloc[-1], freq="MS"):
+        ahead = days[days > s].iloc[:max(YOUNG_DAYS)]
+        part = sig[(sig["date"] > s - pd.Timedelta(days=5)) & (sig["date"] <= ahead.iloc[-1])] if len(ahead) >= min(YOUNG_DAYS) else sig.iloc[:0]
+        if part.empty:
+            continue
+        res = simulate(part, prices, market, start=str(s.date()), end=str(ahead.iloc[-1].date()), **kw)
+        for n in YOUNG_DAYS:
+            if res and len(res["curve"]) >= n:
+                returns[n].append((res["curve"][n - 1][1] / res["capital"] - 1) * 100)
+    return [{"days": n, "periods": len(v), "positive_pct": round(float(np.mean(np.array(v) > 0)) * 100, 1), "quantiles": {str(q): round(float(np.percentile(v, q)), 2) for q in YOUNG_QUANTILES}}
+            for n, v in returns.items() if len(v) >= YOUNG_MIN_PERIODS]
 
 
 def idle_fund(sig: pd.DataFrame, prices: pd.DataFrame, market: str, start: str, kw: dict) -> dict | None:
@@ -516,15 +576,23 @@ def backtest() -> dict:
     çıkış kuralı her yıl, o yıldan önceki yıllarda en iyi olan kuraldır (exits.py kayan seçim: geleceği görmeden).
     Canlı asistanın rejim kuralları da uygulanır: zayıf piyasada liste kısalır ve pozisyon küçülür (REGIME_LIMITS),
     ABD'de zayıf/ayı piyasada yalnızca göreli gücü yüksek hisseler (BEAR_MIN_RS)."""
-    prices, inputs = backtest_signals()
+    from . import liverank
+    try:  # canlıdaki sıralama (BIST: model yarışının şampiyonu; ABD: kural + sıkışma); hesaplanamazsa kural sıralaması
+        order, ranking = liverank.live_order(liverank.load_prices())
+    except Exception as exc:
+        print(f"  ! canlı sıralama teste uygulanamadı: {exc!r}")
+        order, ranking = None, {}
+    prices, inputs = backtest_signals(adjust=order)
     smap = _sector_map()
     out = {}
     for market, (sig, wf, excluded) in inputs.items():
-        kw = _sim_kwargs(market, smap)
+        kw = {**_sim_kwargs(market, smap), "bars_cache": {}}  # aynı fiyatlarla birçok oynatma
         res = simulate(sig, prices, market, start=BACKTEST_START, **kw)
         if res:
             res["idle_index"] = idle_summary(simulate(sig, prices, market, start=BACKTEST_START, idle="index", **kw))
             res["idle_fund"] = idle_fund(sig, prices, market, BACKTEST_START, kw)
+            res["usd"], res["ranking"] = usd_view(res, prices), ranking.get(market)
+            res["young"] = young(sig, prices, market, kw)
             if BRAKE.get(market):  # karşılaştırma: fren olmasaydı (aynı düzen)
                 nb = simulate(sig, prices, market, start=BACKTEST_START, **{**kw, "brake": None})
                 res["without_brake"] = {k: nb[k] for k in ("cagr_pct", "max_dd_pct", "return_pct") if k in nb}

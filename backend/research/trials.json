@@ -1,6 +1,6 @@
 {
- "experiments": 36,
- "variants": 193,
+ "experiments": 37,
+ "variants": 205,
  "items": [
   {
    "id": "2026-12-12-abd-hacimli-bosluk",
@@ -181,6 +181,11 @@
    "id": "2026-12-23-model-portfoy",
    "title": "Devredeki sıralama gerçek portföyde de daha iyi mi? (20 tekrar; BIST modeli, ABD endekse karşı)",
    "variants": 4
+  },
+  {
+   "id": "2026-12-24-pusula",
+   "title": "Kısa ve orta vade pusulası: endeksin ortalamasına göre yeri işe yarıyor mu? (ABD 1928'den, BIST 1997'den)",
+   "variants": 12
   }
  ]
 }

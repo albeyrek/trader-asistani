@@ -23,6 +23,7 @@ HISTORY_FILE = DATA_DIR / "health_history.json"  # günlük sayılar (evren boyu
 UNIVERSE_ARCHIVE = DATA_DIR / "universe_history.parquet"  # hayatta kalan yanlılığını ileride azaltmak için
 FRESH_OK, FRESH_ERR = 0.95, 0.80
 DRIFT_MIN_TRADES = 15
+DRIFT_ALARM_PCT, DRIFT_WATCH_PCT = 5, 20  # aynı yaştaki test portföylerinin yüzdeliği
 RANK = {"ok": 0, "warn": 1, "error": 2}
 
 
@@ -140,7 +141,7 @@ def worker_checks() -> list[dict]:
     return out
 
 
-def drift(score: dict, exits_rep: dict | None) -> dict:
+def _drift_closed(score: dict, exits_rep: dict | None) -> dict:
     """Canlı işlemlerin ortalama R'si, 10 yıllık testin beklentisinden anlamlı (z <= -2) kötü mü?"""
     out = {}
     for market, sc in score.items():
@@ -163,6 +164,37 @@ def drift(score: dict, exits_rep: dict | None) -> dict:
     return out
 
 
+def percentile_of(value: float, days: int, table: list[dict]) -> tuple[float, float] | None:
+    """(yüzdelik, ortanca): aynı yaştaki test portföylerinin yüzde kaçı bu getiriden kötü? Yaşlar ve dilimler arasında doğrusal ara değer."""
+    rows = sorted(table, key=lambda r: r["days"])
+    if len(rows) < 2 or not rows[0]["days"] <= days <= rows[-1]["days"]:
+        return None
+    qs = [int(q) for q in rows[0]["quantiles"]]
+    at = [float(np.interp(days, [r["days"] for r in rows], [r["quantiles"][str(q)] for r in rows])) for q in qs]
+    return float(np.interp(value, at, qs, left=0, right=100)), at[qs.index(50)]
+
+
+def drift(score: dict, exits_rep: dict | None, live: dict | None = None, young: dict | None = None) -> dict:
+    """Canlı sonuç testin beklentisinden anlamlı kötü mü?
+    Canlı portföy gençken (YOUNG_DAYS aralığında) AYNI YAŞTAKİ test portföyleriyle karşılaştırılır: kazanan işlemler uzun açık kaldığından
+    kapananların ortalaması ilk aylarda yılların ortalamasından her zaman kötü görünür ve boş yere alarm verdirir. Yaş aralığı dışında ya da
+    tablo yokken kapanan işlemlerin ortalaması kullanılır. Alarm: aynı yaştakilerin en kötü %5'i (eski z <= -2 sınırından daha duyarlı)."""
+    out = _drift_closed(score, exits_rep)
+    for market, r in (live or {}).items():
+        got = percentile_of(r["return_pct"], r["days"], (young or {}).get(market) or [])
+        if got is None:
+            continue
+        pct, median = got
+        status = "alarm" if pct < DRIFT_ALARM_PCT else "watch" if pct < DRIFT_WATCH_PCT else "ok"
+        worse = "neredeyse hiçbiri bundan kötü değil" if pct < 1 else f"%{pct:.0f}'i bundan kötü"
+        out[market] = {**out.get(market, {}), "status": status, "days": r["days"], "live_return_pct": r["return_pct"], "percentile": round(pct, 1),
+                       "median_return_pct": round(median, 2), "method": "age",
+                       "text": (f"Canlı portföy {r['days']} iş gününde %{r['return_pct']:+.1f}; testte aynı uzunluktaki dönemlerin {worse} (ortanca %{median:+.1f})"
+                                + (" — belirgin şekilde beklentinin altında" if status == "alarm" else " — zayıf bir dönem, izleniyor" if status == "watch"
+                                   else " — olağan aralıkta")).replace(".", ",")}
+    return out
+
+
 def archive_universe(scan: pd.DataFrame, day: str) -> None:
     row = scan[["market", "symbol", "yf_symbol", "avg_turnover"]].assign(date=day)
     if UNIVERSE_ARCHIVE.exists():
@@ -172,11 +204,11 @@ def archive_universe(scan: pd.DataFrame, day: str) -> None:
 
 
 def build(scan: pd.DataFrame, prices: pd.DataFrame, news: pd.DataFrame | None, score: dict, model_meta: dict | None,
-          exits_rep: dict | None, kap_days: int | None) -> dict:
+          exits_rep: dict | None, kap_days: int | None, live: dict | None = None, young: dict | None = None) -> dict:
     today = date.today()
     checks = (data_checks(scan, prices, today) + universe_checks(scan, today) + source_checks(news)
               + learning_checks(model_meta, exits_rep, kap_days) + worker_checks())
-    dr = drift(score, exits_rep)
+    dr = drift(score, exits_rep, live, young)
     for market, d in dr.items():
         status = {"alarm": "error", "watch": "warn"}.get(d["status"], "ok")
         checks.append(_check(f"drift_{market}", f"Canlı sonuç / test beklentisi ({market})", status, d["text"], market))

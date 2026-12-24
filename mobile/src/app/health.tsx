@@ -56,9 +56,9 @@ export default function HealthScreen() {
       {drift.length ? (
         <Card title="Canlı sonuç ve test beklentisi">
           <Text style={[styles.small, { color: t.muted, marginBottom: 6 }]}>
-            Asistanın gerçek listelerindeki kapanmış işlemlerin ortalama getirisi (R), 10 yıllık testin beklentisiyle
-            karşılaştırılır. Fark istatistiksel olarak belirginse (z ≤ −2) asistan temkin moduna geçer: liste kısalır,
-            önerilen pozisyon yarıya iner.
+            Asistanın sanal portföyü, testte sıfırdan başlatılıp aynı süre beklenen portföylerle karşılaştırılır (kazananlar uzun
+            açık kaldığı için genç bir portföy yılların ortalamasıyla kıyaslanamaz). En kötü %5’e girerse asistan temkin moduna
+            geçer: liste kısalır, önerilen pozisyon yarıya iner.
           </Text>
           {drift.map(([market, d]) => (
             <View key={market} style={[styles.row, { borderTopColor: t.border }]}>

@@ -1,0 +1,32 @@
+  2/2 sembol işlendi
+== BIST: 1997-07-01 – 2026-12-23 (7,364 gün)
+BIST orta n=200 eski (2002-2015): pusula %17.0/%-33  hep endeks %14.2/%-63  geçiş 39 | 60 gün sonra yeşil %6.3 (yükselen %62.7) kırmızı %7.0 (%56.7)  kötü %10: -17.9 / -16.2  t -0.05
+BIST orta n=200 yeni (2016-2026): pusula %23.4/%-28  hep endeks %28.4/%-32  geçiş 30 | 60 gün sonra yeşil %7.0 (yükselen %61.4) kırmızı %9.0 (%77.1)  kötü %10: -11.8 / -5.3  t -0.46
+BIST orta n=150 eski (2002-2015): pusula %17.4/%-36  hep endeks %14.2/%-63  geçiş 39 | 60 gün sonra yeşil %6.5 (yükselen %63.1) kırmızı %7.2 (%57.4)  kötü %10: -17.9 / -16.1  t -0.2
+BIST orta n=150 yeni (2016-2026): pusula %22.8/%-24  hep endeks %28.4/%-32  geçiş 40 | 60 gün sonra yeşil %6.7 (yükselen %61.3) kırmızı %9.2 (%74.0)  kötü %10: -11.7 / -5.6  t -0.15
+BIST orta n=250 eski (2002-2015): pusula %13.0/%-35  hep endeks %14.2/%-63  geçiş 39 | 60 gün sonra yeşil %6.6 (yükselen %62.3) kırmızı %7.4 (%58.5)  kötü %10: -17.0 / -16.8  t -0.28
+BIST orta n=250 yeni (2016-2026): pusula %23.2/%-28  hep endeks %28.4/%-32  geçiş 26 | 60 gün sonra yeşil %7.0 (yükselen %61.0) kırmızı %8.9 (%79.7)  kötü %10: -12.0 / -4.8  t -0.54
+BIST orta: RİSK GEÇMEDİ {'eski': True, 'yeni': False, 'komsular': False}  YÖN GEÇMEDİ {'ortalama': False, 'siklik>=5': False, 't>=2': False}
+BIST kisa n= 50 eski (2002-2015): pusula %14.2/%-37  hep endeks %14.2/%-63  geçiş 124 | 20 gün sonra yeşil %2.3 (yükselen %56.2) kırmızı %2.1 (%55.3)  kötü %10: -10.3 / -11.5  t 0.14
+BIST kisa n= 50 yeni (2016-2026): pusula %25.0/%-24  hep endeks %28.4/%-32  geçiş 102 | 20 gün sonra yeşil %2.5 (yükselen %58.9) kırmızı %2.1 (%61.8)  kötü %10: -7.1 / -7.2  t 0.19
+BIST kisa n= 40 eski (2002-2015): pusula %15.4/%-28  hep endeks %14.2/%-63  geçiş 126 | 20 gün sonra yeşil %2.1 (yükselen %55.5) kırmızı %2.5 (%56.5)  kötü %10: -10.8 / -10.8  t -0.26
+BIST kisa n= 40 yeni (2016-2026): pusula %22.9/%-27  hep endeks %28.4/%-32  geçiş 102 | 20 gün sonra yeşil %2.4 (yükselen %58.8) kırmızı %2.2 (%61.9)  kötü %10: -7.0 / -7.3  t 0.34
+BIST kisa n= 60 eski (2002-2015): pusula %13.1/%-34  hep endeks %14.2/%-63  geçiş 120 | 20 gün sonra yeşil %2.3 (yükselen %56.4) kırmızı %1.9 (%54.7)  kötü %10: -10.1 / -12.0  t 0.35
+BIST kisa n= 60 yeni (2016-2026): pusula %27.9/%-23  hep endeks %28.4/%-32  geçiş 78 | 20 gün sonra yeşil %2.4 (yükselen %59.0) kırmızı %2.2 (%61.6)  kötü %10: -7.1 / -7.3  t 0.05
+BIST kisa: RİSK GEÇMEDİ {'eski': True, 'yeni': False, 'komsular': False}  YÖN GEÇMEDİ {'ortalama': True, 'siklik>=5': False, 't>=2': False}
+== US: 1928-01-18 – 2026-12-23 (24,851 gün)
+US orta n=200 eski (1930-2015): pusula %5.5/%-50  hep endeks %5.5/%-83  geçiş 146 | 60 gün sonra yeşil %2.2 (yükselen %66.6) kırmızı %0.8 (%53.8)  kötü %10: -6.2 / -12.8  t 1.17
+US orta n=200 yeni (2016-2026): pusula %7.0/%-24  hep endeks %12.6/%-34  geçiş 22 | 60 gün sonra yeşil %2.8 (yükselen %77.2) kırmızı %5.2 (%75.0)  kötü %10: -5.2 / -5.9  t -0.95
+US orta n=150 eski (1930-2015): pusula %5.3/%-42  hep endeks %5.5/%-83  geçiş 182 | 60 gün sonra yeşil %2.1 (yükselen %66.4) kırmızı %1.0 (%54.9)  kötü %10: -6.3 / -12.4  t 1.05
+US orta n=150 yeni (2016-2026): pusula %7.4/%-26  hep endeks %12.6/%-34  geçiş 24 | 60 gün sonra yeşil %2.7 (yükselen %76.9) kırmızı %5.5 (%76.1)  kötü %10: -5.1 / -7.0  t -0.75
+US orta n=250 eski (1930-2015): pusula %5.7/%-58  hep endeks %5.5/%-83  geçiş 108 | 60 gün sonra yeşil %2.1 (yükselen %66.5) kırmızı %0.8 (%53.4)  kötü %10: -6.1 / -12.7  t 0.98
+US orta n=250 yeni (2016-2026): pusula %8.0/%-22  hep endeks %12.6/%-34  geçiş 16 | 60 gün sonra yeşil %2.8 (yükselen %76.8) kırmızı %5.5 (%76.6)  kötü %10: -5.4 / -4.7  t -0.86
+US orta: RİSK GEÇMEDİ {'eski': True, 'yeni': False, 'komsular': True}  YÖN GEÇMEDİ {'ortalama': False, 'siklik>=5': False, 't>=2': False}
+US kisa n= 50 eski (1930-2015): pusula %2.5/%-51  hep endeks %5.5/%-83  geçiş 582 | 20 gün sonra yeşil %0.5 (yükselen %58.5) kırmızı %0.7 (%60.2)  kötü %10: -4.6 / -6.1  t -0.82
+US kisa n= 50 yeni (2016-2026): pusula %6.6/%-23  hep endeks %12.6/%-34  geçiş 66 | 20 gün sonra yeşil %0.7 (yükselen %68.3) kırmızı %2.0 (%68.6)  kötü %10: -3.7 / -5.4  t -1.44
+US kisa n= 40 eski (1930-2015): pusula %1.9/%-59  hep endeks %5.5/%-83  geçiş 671 | 20 gün sonra yeşil %0.5 (yükselen %58.4) kırmızı %0.7 (%60.5)  kötü %10: -4.7 / -5.9  t -0.71
+US kisa n= 40 yeni (2016-2026): pusula %6.5/%-19  hep endeks %12.6/%-34  geçiş 78 | 20 gün sonra yeşil %0.8 (yükselen %68.9) kırmızı %1.7 (%67.3)  kötü %10: -3.6 / -5.4  t -1.28
+US kisa n= 60 eski (1930-2015): pusula %3.0/%-48  hep endeks %5.5/%-83  geçiş 529 | 20 gün sonra yeşil %0.5 (yükselen %58.9) kırmızı %0.6 (%59.6)  kötü %10: -4.5 / -6.2  t -0.54
+US kisa n= 60 yeni (2016-2026): pusula %4.6/%-26  hep endeks %12.6/%-34  geçiş 62 | 20 gün sonra yeşil %0.7 (yükselen %68.0) kırmızı %2.2 (%69.5)  kötü %10: -3.8 / -5.2  t -1.56
+US kisa: RİSK GEÇMEDİ {'eski': False, 'yeni': False, 'komsular': False}  YÖN GEÇMEDİ {'ortalama': False, 'siklik>=5': False, 't>=2': False}
+Bitti (2 sn)

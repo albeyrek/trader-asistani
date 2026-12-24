@@ -1,0 +1,669 @@
+{
+ "generated_at": "2026-12-24T04:18:29.803231+00:00",
+ "markets": {
+  "BIST orta": {
+   "variants": {
+    "200": {
+     "eski": {
+      "pusula": {
+       "cagr": 16.99,
+       "max_dd": -33.0
+      },
+      "endeks": {
+       "cagr": 14.17,
+       "max_dd": -63.4
+      },
+      "from": "2002-03-01",
+      "to": "2015-12-31",
+      "switches": 39,
+      "forward": {
+       "green_mean": 6.3,
+       "red_mean": 7.0,
+       "green_up": 62.7,
+       "red_up": 56.7,
+       "green_p10": -17.9,
+       "red_p10": -16.2,
+       "green_share": 64.0,
+       "t": -0.05
+      }
+     },
+     "yeni": {
+      "pusula": {
+       "cagr": 23.44,
+       "max_dd": -28.3
+      },
+      "endeks": {
+       "cagr": 28.41,
+       "max_dd": -31.8
+      },
+      "from": "2016-01-04",
+      "to": "2026-12-23",
+      "switches": 30,
+      "forward": {
+       "green_mean": 7.0,
+       "red_mean": 9.0,
+       "green_up": 61.4,
+       "red_up": 77.1,
+       "green_p10": -11.8,
+       "red_p10": -5.3,
+       "green_share": 77.7,
+       "t": -0.46
+      }
+     }
+    },
+    "150": {
+     "eski": {
+      "pusula": {
+       "cagr": 17.43,
+       "max_dd": -35.8
+      },
+      "endeks": {
+       "cagr": 14.17,
+       "max_dd": -63.4
+      },
+      "from": "2002-03-01",
+      "to": "2015-12-31",
+      "switches": 39,
+      "forward": {
+       "green_mean": 6.5,
+       "red_mean": 7.2,
+       "green_up": 63.1,
+       "red_up": 57.4,
+       "green_p10": -17.9,
+       "red_p10": -16.1,
+       "green_share": 62.7,
+       "t": -0.2
+      }
+     },
+     "yeni": {
+      "pusula": {
+       "cagr": 22.76,
+       "max_dd": -24.4
+      },
+      "endeks": {
+       "cagr": 28.41,
+       "max_dd": -31.8
+      },
+      "from": "2016-01-04",
+      "to": "2026-12-23",
+      "switches": 40,
+      "forward": {
+       "green_mean": 6.7,
+       "red_mean": 9.2,
+       "green_up": 61.3,
+       "red_up": 74.0,
+       "green_p10": -11.7,
+       "red_p10": -5.6,
+       "green_share": 71.7,
+       "t": -0.15
+      }
+     }
+    },
+    "250": {
+     "eski": {
+      "pusula": {
+       "cagr": 13.03,
+       "max_dd": -35.3
+      },
+      "endeks": {
+       "cagr": 14.17,
+       "max_dd": -63.4
+      },
+      "from": "2002-03-01",
+      "to": "2015-12-31",
+      "switches": 39,
+      "forward": {
+       "green_mean": 6.6,
+       "red_mean": 7.4,
+       "green_up": 62.3,
+       "red_up": 58.5,
+       "green_p10": -17.0,
+       "red_p10": -16.8,
+       "green_share": 64.7,
+       "t": -0.28
+      }
+     },
+     "yeni": {
+      "pusula": {
+       "cagr": 23.25,
+       "max_dd": -27.8
+      },
+      "endeks": {
+       "cagr": 28.41,
+       "max_dd": -31.8
+      },
+      "from": "2016-01-04",
+      "to": "2026-12-23",
+      "switches": 26,
+      "forward": {
+       "green_mean": 7.0,
+       "red_mean": 8.9,
+       "green_up": 61.0,
+       "red_up": 79.7,
+       "green_p10": -12.0,
+       "red_p10": -4.8,
+       "green_share": 79.2,
+       "t": -0.54
+      }
+     }
+    }
+   },
+   "decision": {
+    "risk": {
+     "checks": {
+      "eski": true,
+      "yeni": false,
+      "komsular": false
+     },
+     "pass": false
+    },
+    "yon": {
+     "checks": {
+      "ortalama": false,
+      "siklik>=5": false,
+      "t>=2": false
+     },
+     "pass": false
+    }
+   }
+  },
+  "BIST kisa": {
+   "variants": {
+    "50": {
+     "eski": {
+      "pusula": {
+       "cagr": 14.23,
+       "max_dd": -37.1
+      },
+      "endeks": {
+       "cagr": 14.17,
+       "max_dd": -63.4
+      },
+      "from": "2002-03-01",
+      "to": "2015-12-31",
+      "switches": 124,
+      "forward": {
+       "green_mean": 2.3,
+       "red_mean": 2.1,
+       "green_up": 56.2,
+       "red_up": 55.3,
+       "green_p10": -10.3,
+       "red_p10": -11.5,
+       "green_share": 58.6,
+       "t": 0.14
+      }
+     },
+     "yeni": {
+      "pusula": {
+       "cagr": 25.01,
+       "max_dd": -24.5
+      },
+      "endeks": {
+       "cagr": 28.41,
+       "max_dd": -31.8
+      },
+      "from": "2016-01-04",
+      "to": "2026-12-23",
+      "switches": 102,
+      "forward": {
+       "green_mean": 2.5,
+       "red_mean": 2.1,
+       "green_up": 58.9,
+       "red_up": 61.8,
+       "green_p10": -7.1,
+       "red_p10": -7.2,
+       "green_share": 61.9,
+       "t": 0.19
+      }
+     }
+    },
+    "40": {
+     "eski": {
+      "pusula": {
+       "cagr": 15.42,
+       "max_dd": -28.2
+      },
+      "endeks": {
+       "cagr": 14.17,
+       "max_dd": -63.4
+      },
+      "from": "2002-03-01",
+      "to": "2015-12-31",
+      "switches": 126,
+      "forward": {
+       "green_mean": 2.1,
+       "red_mean": 2.5,
+       "green_up": 55.5,
+       "red_up": 56.5,
+       "green_p10": -10.8,
+       "red_p10": -10.8,
+       "green_share": 58.3,
+       "t": -0.26
+      }
+     },
+     "yeni": {
+      "pusula": {
+       "cagr": 22.94,
+       "max_dd": -27.4
+      },
+      "endeks": {
+       "cagr": 28.41,
+       "max_dd": -31.8
+      },
+      "from": "2016-01-04",
+      "to": "2026-12-23",
+      "switches": 102,
+      "forward": {
+       "green_mean": 2.4,
+       "red_mean": 2.2,
+       "green_up": 58.8,
+       "red_up": 61.9,
+       "green_p10": -7.0,
+       "red_p10": -7.3,
+       "green_share": 61.9,
+       "t": 0.34
+      }
+     }
+    },
+    "60": {
+     "eski": {
+      "pusula": {
+       "cagr": 13.06,
+       "max_dd": -34.0
+      },
+      "endeks": {
+       "cagr": 14.17,
+       "max_dd": -63.4
+      },
+      "from": "2002-03-01",
+      "to": "2015-12-31",
+      "switches": 120,
+      "forward": {
+       "green_mean": 2.3,
+       "red_mean": 1.9,
+       "green_up": 56.4,
+       "red_up": 54.7,
+       "green_p10": -10.1,
+       "red_p10": -12.0,
+       "green_share": 59.0,
+       "t": 0.35
+      }
+     },
+     "yeni": {
+      "pusula": {
+       "cagr": 27.89,
+       "max_dd": -23.3
+      },
+      "endeks": {
+       "cagr": 28.41,
+       "max_dd": -31.8
+      },
+      "from": "2016-01-04",
+      "to": "2026-12-23",
+      "switches": 78,
+      "forward": {
+       "green_mean": 2.4,
+       "red_mean": 2.2,
+       "green_up": 59.0,
+       "red_up": 61.6,
+       "green_p10": -7.1,
+       "red_p10": -7.3,
+       "green_share": 62.3,
+       "t": 0.05
+      }
+     }
+    }
+   },
+   "decision": {
+    "risk": {
+     "checks": {
+      "eski": true,
+      "yeni": false,
+      "komsular": false
+     },
+     "pass": false
+    },
+    "yon": {
+     "checks": {
+      "ortalama": true,
+      "siklik>=5": false,
+      "t>=2": false
+     },
+     "pass": false
+    }
+   }
+  },
+  "US orta": {
+   "variants": {
+    "200": {
+     "eski": {
+      "pusula": {
+       "cagr": 5.49,
+       "max_dd": -50.1
+      },
+      "endeks": {
+       "cagr": 5.46,
+       "max_dd": -83.0
+      },
+      "from": "1930-01-02",
+      "to": "2015-12-31",
+      "switches": 146,
+      "forward": {
+       "green_mean": 2.2,
+       "red_mean": 0.8,
+       "green_up": 66.6,
+       "red_up": 53.8,
+       "green_p10": -6.2,
+       "red_p10": -12.8,
+       "green_share": 66.1,
+       "t": 1.17
+      }
+     },
+     "yeni": {
+      "pusula": {
+       "cagr": 7.0,
+       "max_dd": -24.4
+      },
+      "endeks": {
+       "cagr": 12.57,
+       "max_dd": -33.9
+      },
+      "from": "2016-01-04",
+      "to": "2026-12-23",
+      "switches": 22,
+      "forward": {
+       "green_mean": 2.8,
+       "red_mean": 5.2,
+       "green_up": 77.2,
+       "red_up": 75.0,
+       "green_p10": -5.2,
+       "red_p10": -5.9,
+       "green_share": 80.9,
+       "t": -0.95
+      }
+     }
+    },
+    "150": {
+     "eski": {
+      "pusula": {
+       "cagr": 5.34,
+       "max_dd": -42.4
+      },
+      "endeks": {
+       "cagr": 5.46,
+       "max_dd": -83.0
+      },
+      "from": "1930-01-02",
+      "to": "2015-12-31",
+      "switches": 182,
+      "forward": {
+       "green_mean": 2.1,
+       "red_mean": 1.0,
+       "green_up": 66.4,
+       "red_up": 54.9,
+       "green_p10": -6.3,
+       "red_p10": -12.4,
+       "green_share": 64.4,
+       "t": 1.05
+      }
+     },
+     "yeni": {
+      "pusula": {
+       "cagr": 7.42,
+       "max_dd": -26.1
+      },
+      "endeks": {
+       "cagr": 12.57,
+       "max_dd": -33.9
+      },
+      "from": "2016-01-04",
+      "to": "2026-12-23",
+      "switches": 24,
+      "forward": {
+       "green_mean": 2.7,
+       "red_mean": 5.5,
+       "green_up": 76.9,
+       "red_up": 76.1,
+       "green_p10": -5.1,
+       "red_p10": -7.0,
+       "green_share": 80.8,
+       "t": -0.75
+      }
+     }
+    },
+    "250": {
+     "eski": {
+      "pusula": {
+       "cagr": 5.66,
+       "max_dd": -58.3
+      },
+      "endeks": {
+       "cagr": 5.46,
+       "max_dd": -83.0
+      },
+      "from": "1930-01-02",
+      "to": "2015-12-31",
+      "switches": 108,
+      "forward": {
+       "green_mean": 2.1,
+       "red_mean": 0.8,
+       "green_up": 66.5,
+       "red_up": 53.4,
+       "green_p10": -6.1,
+       "red_p10": -12.7,
+       "green_share": 66.8,
+       "t": 0.98
+      }
+     },
+     "yeni": {
+      "pusula": {
+       "cagr": 7.95,
+       "max_dd": -21.8
+      },
+      "endeks": {
+       "cagr": 12.57,
+       "max_dd": -33.9
+      },
+      "from": "2016-01-04",
+      "to": "2026-12-23",
+      "switches": 16,
+      "forward": {
+       "green_mean": 2.8,
+       "red_mean": 5.5,
+       "green_up": 76.8,
+       "red_up": 76.6,
+       "green_p10": -5.4,
+       "red_p10": -4.7,
+       "green_share": 83.1,
+       "t": -0.86
+      }
+     }
+    }
+   },
+   "decision": {
+    "risk": {
+     "checks": {
+      "eski": true,
+      "yeni": false,
+      "komsular": true
+     },
+     "pass": false
+    },
+    "yon": {
+     "checks": {
+      "ortalama": false,
+      "siklik>=5": false,
+      "t>=2": false
+     },
+     "pass": false
+    }
+   }
+  },
+  "US kisa": {
+   "variants": {
+    "50": {
+     "eski": {
+      "pusula": {
+       "cagr": 2.53,
+       "max_dd": -51.2
+      },
+      "endeks": {
+       "cagr": 5.46,
+       "max_dd": -83.0
+      },
+      "from": "1930-01-02",
+      "to": "2015-12-31",
+      "switches": 582,
+      "forward": {
+       "green_mean": 0.5,
+       "red_mean": 0.7,
+       "green_up": 58.5,
+       "red_up": 60.2,
+       "green_p10": -4.6,
+       "red_p10": -6.1,
+       "green_share": 60.8,
+       "t": -0.82
+      }
+     },
+     "yeni": {
+      "pusula": {
+       "cagr": 6.59,
+       "max_dd": -22.7
+      },
+      "endeks": {
+       "cagr": 12.57,
+       "max_dd": -33.9
+      },
+      "from": "2016-01-04",
+      "to": "2026-12-23",
+      "switches": 66,
+      "forward": {
+       "green_mean": 0.7,
+       "red_mean": 2.0,
+       "green_up": 68.3,
+       "red_up": 68.6,
+       "green_p10": -3.7,
+       "red_p10": -5.4,
+       "green_share": 73.8,
+       "t": -1.44
+      }
+     }
+    },
+    "40": {
+     "eski": {
+      "pusula": {
+       "cagr": 1.89,
+       "max_dd": -58.9
+      },
+      "endeks": {
+       "cagr": 5.46,
+       "max_dd": -83.0
+      },
+      "from": "1930-01-02",
+      "to": "2015-12-31",
+      "switches": 671,
+      "forward": {
+       "green_mean": 0.5,
+       "red_mean": 0.7,
+       "green_up": 58.4,
+       "red_up": 60.5,
+       "green_p10": -4.7,
+       "red_p10": -5.9,
+       "green_share": 59.6,
+       "t": -0.71
+      }
+     },
+     "yeni": {
+      "pusula": {
+       "cagr": 6.5,
+       "max_dd": -18.9
+      },
+      "endeks": {
+       "cagr": 12.57,
+       "max_dd": -33.9
+      },
+      "from": "2016-01-04",
+      "to": "2026-12-23",
+      "switches": 78,
+      "forward": {
+       "green_mean": 0.8,
+       "red_mean": 1.7,
+       "green_up": 68.9,
+       "red_up": 67.3,
+       "green_p10": -3.6,
+       "red_p10": -5.4,
+       "green_share": 71.3,
+       "t": -1.28
+      }
+     }
+    },
+    "60": {
+     "eski": {
+      "pusula": {
+       "cagr": 3.04,
+       "max_dd": -47.9
+      },
+      "endeks": {
+       "cagr": 5.46,
+       "max_dd": -83.0
+      },
+      "from": "1930-01-02",
+      "to": "2015-12-31",
+      "switches": 529,
+      "forward": {
+       "green_mean": 0.5,
+       "red_mean": 0.6,
+       "green_up": 58.9,
+       "red_up": 59.6,
+       "green_p10": -4.5,
+       "red_p10": -6.2,
+       "green_share": 61.4,
+       "t": -0.54
+      }
+     },
+     "yeni": {
+      "pusula": {
+       "cagr": 4.63,
+       "max_dd": -25.6
+      },
+      "endeks": {
+       "cagr": 12.57,
+       "max_dd": -33.9
+      },
+      "from": "2016-01-04",
+      "to": "2026-12-23",
+      "switches": 62,
+      "forward": {
+       "green_mean": 0.7,
+       "red_mean": 2.2,
+       "green_up": 68.0,
+       "red_up": 69.5,
+       "green_p10": -3.8,
+       "red_p10": -5.2,
+       "green_share": 74.3,
+       "t": -1.56
+      }
+     }
+    }
+   },
+   "decision": {
+    "risk": {
+     "checks": {
+      "eski": false,
+      "yeni": false,
+      "komsular": false
+     },
+     "pass": false
+    },
+    "yon": {
+     "checks": {
+      "ortalama": false,
+      "siklik>=5": false,
+      "t>=2": false
+     },
+     "pass": false
+    }
+   }
+  }
+ }
+}

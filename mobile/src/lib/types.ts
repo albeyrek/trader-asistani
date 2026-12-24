@@ -345,6 +345,12 @@ export interface DriftInfo {
   live: number | null;
   z?: number;
   text: string;
+  /** "age": canlı portföy, aynı yaştaki test portföyleriyle karşılaştırıldı (percentile: yüzde kaçı bundan kötü) */
+  method?: 'age';
+  days?: number;
+  live_return_pct?: number;
+  median_return_pct?: number;
+  percentile?: number;
 }
 
 export interface HealthCheck {
@@ -702,6 +708,12 @@ export interface PaperResult {
   brake?: { kind: string; level?: number; scale: number } | null;
   brake_buys?: number;
   idle_index?: IdleSummary | null;
+  /** Testte her ay başında sıfırdan başlayan portföyün `days` iş günü sonraki getirisi (%): dilimler ve kârda olma sıklığı */
+  young?: { days: number; periods: number; positive_pct?: number; quantiles: Record<string, number> }[] | null;
+  /** TL portföyün ve endeksin dolar karşılığı (yalnızca BIST) */
+  usd?: { return_pct: number; index_return_pct: number; cagr_pct: number | null; index_cagr_pct: number | null; max_dd_pct: number; index_max_dd_pct: number } | null;
+  /** Testte adayları sıralayan düzen: canlıdakiyle aynı (from: model puanlarının başladığı tarih) */
+  ranking?: { kind: 'champion' | 'rules' | 'rules+squeeze'; name?: string; from?: string } | null;
   /** Aynı işlemler, boştaki TL para piyasası fonunda (yalnızca BIST): TCMB gecelik faizi x net_share, net yıllık rate_pct */
   idle_fund?: (IdleSummary & { rate_pct: number; rate_date: string; net_share: number }) | null;
 }
