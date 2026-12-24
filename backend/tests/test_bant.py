@@ -1,0 +1,59 @@
+import numpy as np
+import pandas as pd
+
+from scanner import bantlab as b
+
+
+def _bars(close):
+    c = np.asarray(close, float)
+    o = np.r_[c[0], c[:-1]]
+    return pd.DataFrame({"date": pd.bdate_range("2023-01-02", periods=len(c)), "open": o, "high": np.maximum(o, c) + 0.3, "low": np.minimum(o, c) - 0.3, "close": c, "volume": 1e6})
+
+
+def _wave(n=300, tail=0):
+    """100 çevresinde 20 günlük dalga; tail: son dalganın kaçıncı gününde bitsin."""
+    return 100 + 8 * np.sin(2 * np.pi * np.arange(n + tail) / 20)
+
+
+def test_salinan_tepede_ile_trendli_tepede_ayrilir():
+    wave = b.band(_bars(_wave(300, 6))).iloc[-1]  # dalganın tepesi
+    trend = b.band(_bars(np.linspace(50, 120, 300))).iloc[-1]
+    assert wave["konum"] > 0.9 and wave["verim"] < 0.15 and trend["konum"] > 0.9 and trend["verim"] > 0.95
+    d = pd.DataFrame([wave, trend])
+    assert b.swinging_top(d, 0.75).tolist() == [True, False]
+
+
+def test_bant_dibinden_donuste_sinyal_ve_plan():
+    bars = _bars(_wave(300, 17))
+    s = b.bottom_signals(bars, 0.25)
+    assert len(s) >= 3
+    x = s.iloc[-1]
+    assert x["stop"] < x["entry_low"] < x["close"] < x["entry_high"] < x["target"] and x["rr"] >= 1.5 and x["close"] < 100
+    assert b.bottom_signals(_bars(np.linspace(120, 50, 300)), 0.25).empty  # düşen hisse salınan sayılmaz
+    full, cut = b.bottom_signals(bars, 0.25), b.bottom_signals(bars.iloc[:280], 0.25)
+    assert full[full["date"] <= bars["date"].iloc[279]]["date"].tolist() == cut["date"].tolist()  # geleceğe bakmaz
+
+
+def _r(c, dd=-30.0, late=10.0, r=0.3, n=300):
+    return {"cagr": c, "max_dd": dd, "years": {"2020": 10.0, "2024": late}, "avg_r": r, "trades": n}
+
+
+def _cands(gap):
+    dates = pd.to_datetime(["2024-01-05"] * 40)
+    top = np.arange(40) < 10
+    return pd.DataFrame({"date": dates, "verim": np.where(top, 0.05, 0.5), "konum": 0.9, "r_rule": np.where(top, 0.5 + gap, 0.5)})
+
+
+def test_eleme_karari_dogrulama_donemini_de_ister():
+    good = {"simdiki": _r(20), "e75": _r(22, late=12), "e70": _r(21), "e80": _r(21)}
+    assert b.decide_drop([good] * 20, _cands(-0.3))["pass"]
+    assert not b.decide_drop([good] * 20, _cands(0.0))["checks"]["2023+_elenen_kotu"]
+    assert not b.decide_drop([{**good, "e75": _r(22, late=8)}] * 20, _cands(-0.3))["checks"]["2023+_portfoy"]
+    assert not b.decide_drop([{**good, "e80": _r(19)}] * 20, _cands(-0.3))["checks"]["komsular>=14"]
+
+
+def test_bant_dibi_karari_ve_gruplar():
+    p = {"d25": _r(10, -20), "d20": _r(9, -20), "d30": _r(9, -20)}
+    assert b.decide_bottom([p] * 20)["pass"] and not b.decide_bottom([{**p, "d25": _r(10, -28)}] * 20)["pass"]
+    g = {(x["dönem"][:4], x["tür"]): x["n"] for x in b.groups(_cands(-0.3))}
+    assert g == {("2023", "salınan-tepede"): 10, ("2023", "trendli-tepede"): 30}
