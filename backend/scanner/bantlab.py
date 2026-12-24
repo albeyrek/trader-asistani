@@ -56,6 +56,16 @@ def band(b: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame({"date": b["date"], "tepe": hi, "dip_": lo, "konum": (c - lo) / (hi - lo).where(hi > lo), "verim": (c - c.shift(WINDOW)).abs() / path.where(path > 0)})
 
 
+def last_band(daily: pd.DataFrame) -> dict | None:
+    """Uygulamadaki bilgi: hissenin 40 günlük bandı, içindeki yeri (%) ve yönsüz salınıp salınmadığı."""
+    if len(daily) <= WINDOW:
+        return None
+    x = band(daily.sort_values("date").tail(WINDOW + 1).reset_index(drop=True)).iloc[-1]
+    if not (np.isfinite(x["konum"]) and np.isfinite(x["verim"])):
+        return None
+    return {"low": round(float(x["dip_"]), 4), "high": round(float(x["tepe"]), 4), "pos_pct": round(float(x["konum"]) * 100), "swinging": bool(x["verim"] <= SWING)}
+
+
 def features(prices: pd.DataFrame, symbols) -> pd.DataFrame:
     parts = [band(g.sort_values("date")).assign(yf_symbol=yf)[["yf_symbol", "date", "konum", "verim"]]
              for yf, g in prices[prices["yf_symbol"].isin(set(symbols))].groupby("yf_symbol")]

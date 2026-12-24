@@ -46,6 +46,31 @@
    "review_on": "2027-02-16",
    "revert_if": "8 hafta sonra canlı getiri XU100'ün altındaysa ya da en büyük düşüş endeksin 5 puandan fazla altındaysa listeyi kaldır",
    "live_source": "radar.json -> bist_longterm.forward"
+  },
+  {
+   "id": "bist-bant-dibi",
+   "title": "BIST bant dibi (uygulamada gösterilmiyor, yalnızca izleniyor): yönsüz salınan hissenin 40 günlük bandının dibinden dönüşü",
+   "adopted": "2026-12-24",
+   "market": "BIST",
+   "test": {
+    "avg_r": 0.43,
+    "trades": 698,
+    "annual_return_pct": 12.0,
+    "max_dd_pct": -23.2,
+    "source": "research/reports/2026-12-24-bant.md",
+    "passed_acceptance": true
+   },
+   "review_after_closed_trades": 40,
+   "review_on": "2027-06-30",
+   "live_source": "radar.json -> bist_band.forward",
+   "status": "izleme",
+   "after_test": {
+    "period": "2026-06-13 - 2026-10-30",
+    "trades": 71,
+    "avg_r": -0.46,
+    "note": "test 12 Haziran 2026'da bitiyordu; sonrası düşen piyasa"
+   },
+   "show_if": "24 Aralık 2026'dan sonraki sinyallerden 40 işlem kapanınca ortalama R >= +0,25 ve sanal getiri endeksin üstündeyse uygulamada deneysel liste olarak gösterilmesi önerilir; 30 Haziran 2027'de ort. R < +0,15 ise izleme bırakılır"
   }
  ]
 }

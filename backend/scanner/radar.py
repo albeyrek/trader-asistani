@@ -2,6 +2,8 @@
 
 python -m scanner.radar   -> data/radar.json (bulut dışa aktarımı export.py bunu her gün yazar)
 
+3) Bant dibi (yalnızca BIST): yönsüz salınan hissenin 40 günlük bandının dibinden dönüşü (scanner/bantlab.py d25). Şartı
+   geçti ama test döneminden sonra (13 Haziran - 30 Ekim 2026) 71 işlemde ort. -0,46R kaybetti: uygulamada GÖSTERİLMEZ, radar.json'da izlenir.
 Hiçbiri asistanın asıl adaylarını, riskini ya da sıralamasını değiştirmez; ayrı ve "deneysel" etiketli listelerdir.
 1) Dönüş radarı: düşen yapı (alçalan tepe ve dip) bozulup kapanış son alçalan tepeyi ilk kez aştığında (CHoCH), son dip 120 günlük dibe
    yakınsa (dipten dönüş) aday listelenir (scanner/chochlab.py ile aynı tanım). Plan: giriş bölgesi, stop = dibin altı, hedef 3R.
@@ -16,7 +18,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from . import bistuzunlab, chochlab
+from . import bantlab, bistuzunlab, chochlab, paper
 from . import us_strategy as us
 from .config import DATA_DIR
 
@@ -26,6 +28,8 @@ TOP = 15               # piyasa başına en çok kaç aday (stop uzaklığı en 
 SCAN_MAX_DAYS = 30     # tarama listesinde bu kadar günden eski CHoCH gösterilmez
 TARGET_R = 3.0
 FORWARD_START = "2026-12-22"
+BAND_START = "2026-12-24"  # bant dibi listesinin ileriye dönük izlemesi bu günden sonraki sinyallerle
+BAND_TEST = {"avg_r": 0.43, "trades": 698, "cagr_pct": 12.0, "max_dd_pct": -23.2}  # 20 tekrarın ortancası, Temmuz 2019 - Haziran 2026
 LT_NAME = "hi52_20_trend"
 TEST_NOTE = {"BIST": {"avg_r": 0.42, "trades": 256}, "US": {"avg_r": 0.18, "trades": 679}}
 
@@ -92,6 +96,39 @@ def reversal(prices: pd.DataFrame, scan: pd.DataFrame, market: str, raw: pd.Data
     return {"date": pd.Timestamp(last_date).date().isoformat(), "test": TEST_NOTE[market], "items": to_rows(raw, last_close, names, cutoff)}
 
 
+def band_rows(raw: pd.DataFrame, last_close: dict[str, float], names: dict[str, str], cutoff: pd.Timestamp, top: int = TOP) -> list[dict]:
+    """Son sinyallerden bugün hâlâ geçerli olanlar: stopun üstünde ve hedefin altında; ödül/riski yüksek olan önce."""
+    rows = []
+    for x in raw[raw["date"] >= cutoff].itertuples():
+        last = last_close.get(x.yf)
+        if last is None or not np.isfinite(last) or not x.stop < last < x.target:
+            continue
+        status = "bölgede" if x.entry_low <= last <= x.entry_high else "bölgenin üstünde" if last > x.entry_high else "bölgenin altında"
+        rows.append({"symbol": x.symbol, "yf": x.yf, "name": names.get(x.yf, x.symbol), "signal_date": pd.Timestamp(x.date).date().isoformat(),
+                     "entry_low": round(float(x.entry_low), 4), "entry_high": round(float(x.entry_high), 4), "stop": round(float(x.stop), 4),
+                     "target": round(float(x.target), 4), "rr": round(float(x.rr), 1), "last": round(float(last), 4),
+                     "risk_pct": round(float((x.close - x.stop) / x.close * 100), 1), "status": status})
+    rows.sort(key=lambda r: (-r["rr"], r["symbol"]))
+    return rows[:top]
+
+
+def band_bottom(prices: pd.DataFrame, scan: pd.DataFrame) -> dict:
+    """BIST bant dibi listesi ve BAND_START'tan sonraki sinyallerin sanal portföyü (testteki kurallarla)."""
+    raw = bantlab.build(prices, "BIST")["d25"]
+    px = prices[prices["yf_symbol"].str.endswith(".IS")]
+    days, last_close = np.sort(px["date"].unique()), px.sort_values("date").groupby("yf_symbol")["close"].last().to_dict()
+    names = {r.yf_symbol: r.name for r in scan[scan["market"] == "BIST"].itertuples()}
+    new, forward = raw[raw["date"] >= pd.Timestamp(BAND_START)], None
+    if len(new):
+        sig = bantlab.to_signals(new, pd.Series(1.0, index=[pd.Timestamp(BAND_START)]))
+        res = paper.simulate(sig, prices, "BIST", start=BAND_START, **paper._sim_kwargs("BIST", paper._sector_map()))
+        if res:
+            forward = {"start": BAND_START, "end": res["end"], "signals": int(len(new)), "closed": res["trades"], "open": res["open_count"], "avg_r": res["avg_r"],
+                       "return_pct": res["return_pct"], "index_return_pct": res["index_return_pct"]}
+    return {"date": pd.Timestamp(days[-1]).date().isoformat(), "test": BAND_TEST, "items": band_rows(raw, last_close, names, pd.Timestamp(days[-min(SESSIONS, len(days))])),
+            "forward": forward}
+
+
 def bist_longterm(prices: pd.DataFrame, scan: pd.DataFrame) -> dict:
     close, dv, idx = bistuzunlab.panels(prices)
     sig = us.signals(close, dv, idx)
@@ -134,7 +171,7 @@ def _forward(close, dv, idx, sig, eligible, names) -> dict | None:
 
 
 def build(prices: pd.DataFrame, scan: pd.DataFrame, raw: pd.DataFrame | None = None) -> dict:
-    out = {"generated_at": pd.Timestamp.now(tz="UTC").isoformat(), "reversal": {}, "bist_longterm": None}
+    out = {"generated_at": pd.Timestamp.now(tz="UTC").isoformat(), "reversal": {}, "bist_longterm": None, "bist_band": None}
     for market in ("BIST", "US"):
         try:
             out["reversal"][market] = reversal(prices, scan, market, raw)
@@ -144,6 +181,10 @@ def build(prices: pd.DataFrame, scan: pd.DataFrame, raw: pd.DataFrame | None = N
         out["bist_longterm"] = bist_longterm(prices, scan)
     except Exception as exc:
         print(f"  ! BIST uzun vade: {exc!r}")
+    try:
+        out["bist_band"] = band_bottom(prices, scan)
+    except Exception as exc:
+        print(f"  ! BIST bant dibi: {exc!r}")
     return out
 
 
