@@ -96,6 +96,24 @@ def market_last_day(df: pd.DataFrame, symbols: list[str]) -> dict[str, pd.Timest
     return out
 
 
+SESSION_END = {"BIST": ("Europe/Istanbul", 18, 10), "US": ("America/New_York", 16, 0)}  # günün mumu bu yerel saatten sonra kapanıştır
+
+
+def drop_open_session(df: pd.DataFrame, now: pd.Timestamp | None = None) -> pd.DataFrame:
+    """Borsa henüz kapanmadıysa bugünün mumu atılır: seans içinde (elle) başlatılan tarama yarım günü kapanış sanmasın.
+    Hisselerin çoğunda bugünün mumu olduğu için market_last_day bunu ayıramaz. Döviz (=) dokunulmaz."""
+    now = now or pd.Timestamp.now(tz="UTC")
+    fx, market = df["yf_symbol"].str.contains("=", regex=False), df["yf_symbol"].map(_market_of)
+    drop = pd.Series(False, index=df.index)
+    for m, (tz, hour, minute) in SESSION_END.items():
+        local = now.tz_convert(tz)
+        if (local.hour, local.minute) < (hour, minute):
+            drop |= ~fx & (market == m) & (df["date"] >= local.normalize().tz_localize(None))
+    if drop.any():
+        print(f"  seans sürüyor, bugünün {int(drop.sum())} mumu atıldı")
+    return df[~drop]
+
+
 def drop_partial_days(df: pd.DataFrame, symbols: list[str]) -> pd.DataFrame:
     """Piyasanın son işlem gününden (market_last_day) sonraki mumlar atılır (yarım/boş gün; sonraki tarama yeniden
     indirir). Endeksler de kendi piyasasına göre; döviz (=) dokunulmaz."""
@@ -151,7 +169,7 @@ def update_prices(yf_symbols: list[str]) -> pd.DataFrame:
     else:
         df = download_prices(yf_symbols, HISTORY_PERIOD)
     df = _retry_missing(df, yf_symbols)
-    df = drop_partial_days(df, yf_symbols)
+    df = drop_partial_days(drop_open_session(df), yf_symbols)
     df = fix_bist_splits(df)
     df = df.sort_values(["yf_symbol", "date"]).reset_index(drop=True)
     DATA_DIR.mkdir(parents=True, exist_ok=True)

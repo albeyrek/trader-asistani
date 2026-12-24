@@ -440,3 +440,13 @@ def test_kaplab_proven_by_year_does_not_look_ahead():
     p = kaplab.proven_by_year(m, [2019, 2020, 2021, 2022])
     assert p[2019] == {} and p[2020] == {}       # 2020 için yalnızca 1 yıllık geçmiş var
     assert p[2022] == {"temettu": 1}               # 2019-2021 ile kanıtlandı, olumlu
+
+
+def test_seans_surerken_bugunun_mumu_atilir():
+    from scanner import prices
+    d = pd.to_datetime(["2026-12-23", "2026-12-24"])
+    df = pd.DataFrame([{"yf_symbol": s, "date": x, "close": 1.0} for s in ("BIMAS.IS", "XU100.IS", "AAPL", "USDTRY=X") for x in d])
+    left = lambda utc: {s: g["date"].max().day for s, g in prices.drop_open_session(df, pd.Timestamp(utc, tz="UTC")).groupby("yf_symbol")}  # noqa: E731
+    assert left("2026-12-24 09:13") == {"BIMAS.IS": 23, "XU100.IS": 23, "AAPL": 23, "USDTRY=X": 24}   # BIST açık, ABD açılmadı
+    assert left("2026-12-24 15:45") == {"BIMAS.IS": 24, "XU100.IS": 24, "AAPL": 23, "USDTRY=X": 24}   # akşam taraması
+    assert set(left("2026-12-24 22:15").values()) == {24}                                               # gece taraması

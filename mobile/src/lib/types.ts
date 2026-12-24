@@ -3,6 +3,7 @@ export type Level = 'Düşük' | 'Orta' | 'Yüksek';
 export type Outlook = 'Güçlü Yükseliş' | 'Yükseliş' | 'Nötr' | 'Düşüş' | 'Güçlü Düşüş';
 
 export interface StockSummary {
+  date?: string | null; // fiyatın ait olduğu işlem günü
   symbol: string;
   market: Market;
   name: string;

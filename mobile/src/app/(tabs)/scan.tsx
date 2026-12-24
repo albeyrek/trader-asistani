@@ -7,6 +7,7 @@ import { StockRow } from '@/components/StockRow';
 import { Segmented, StateView } from '@/components/ui';
 import { useApi } from '@/lib/api';
 import * as f from '@/lib/format';
+import { QUOTE_VIEWABILITY, quoteKey, useVisibleQuotes } from '@/lib/quotes';
 import { levelColors, regimeColors, useTheme } from '@/lib/theme';
 import type { Market, MarketOverview, Meta, StockSummary } from '@/lib/types';
 
@@ -19,6 +20,7 @@ const LIST_HINT: Record<ListKind, string> = {
 };
 
 export default function ScanScreen() {
+  const { quotes, onViewableItemsChanged } = useVisibleQuotes<StockSummary>();
   const t = useTheme();
   const [market, setMarket] = useState<Market>('BIST');
   const [kind, setKind] = useState<ListKind>('up');
@@ -98,7 +100,10 @@ export default function ScanScreen() {
     <FlatList
       data={data?.items ?? []}
       keyExtractor={(s) => `${s.market}:${s.symbol}`}
-      renderItem={({ item }) => <StockRow item={item} />}
+      renderItem={({ item }) => <StockRow item={item} quote={quotes[quoteKey(item.symbol, item.market)]} />}
+      extraData={quotes}
+      onViewableItemsChanged={onViewableItemsChanged}
+      viewabilityConfig={QUOTE_VIEWABILITY}
       ListHeaderComponent={header}
       ListEmptyComponent={
         <StateView loading={loading && !data} error={error} empty="Bu listede hisse yok." onRetry={reload} />

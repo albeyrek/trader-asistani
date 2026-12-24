@@ -11,7 +11,7 @@ from .indicators import ema
 
 JSON_COLUMNS = ("daily_reasons", "weekly_reasons", "risk_flags", "top_news", "alerts")
 LIST_FIELDS = [
-    "symbol", "market", "name", "sector", "close", "change_pct", "combined_score", "daily_score",
+    "symbol", "market", "name", "sector", "date", "close", "change_pct", "combined_score", "daily_score",
     "weekly_score", "outlook", "overall_risk", "volatility", "news_score", "news_risk", "at_new_high",
     "at_new_low", "alerts", "earnings_date", "earnings_status",
     "rs_rating", "rs_3m", "pe", "pb", "market_cap", "free_float", "rsi", "atr_pct",
