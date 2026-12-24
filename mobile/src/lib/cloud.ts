@@ -51,6 +51,7 @@ export async function cloudGet<T>(path: string, signal?: AbortSignal): Promise<T
   if (url.pathname === '/api/paper') return get<T>('paper.json', signal);
   if (url.pathname === '/api/us_strategy') return get<T>('us_strategy.json', signal);
   if (url.pathname === '/api/radar') return get<T>('radar.json', signal);
+  if (url.pathname === '/api/arena') return get<T>('arena.json', signal);
   if (url.pathname === '/api/health') return get<T>('health.json', signal);
   if (url.pathname === '/api/changelog') return get<T>('changelog.json', signal);
   if (url.pathname === '/api/research') return get<T>('research.json', signal);

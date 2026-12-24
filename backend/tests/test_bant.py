@@ -2,7 +2,6 @@ import numpy as np
 import pandas as pd
 
 from scanner import bantlab as b
-from scanner import paper, radar
 
 
 def _bars(close):
@@ -64,25 +63,3 @@ def test_kart_bilgisi():
     x = b.last_band(_bars(_wave(300, 6)))
     assert x["swinging"] and x["pos_pct"] > 90 and x["low"] < 93 and x["high"] > 107
     assert b.last_band(_bars(np.linspace(50, 120, 300)))["swinging"] is False and b.last_band(_bars([1.0] * 20)) is None
-
-
-def test_bant_dibi_listesi_ve_ileri_izleme(monkeypatch):
-    bars = _bars(_wave(300, 17)).assign(volume=1e7)
-    s = b.bottom_signals(bars, 0.25)
-    end = s["date"].iloc[-1]
-    bars = bars[bars["date"] <= end]
-    prices = pd.concat([bars.assign(yf_symbol="AAA.IS"), bars.assign(yf_symbol=paper.MAIN_INDEX["BIST"])], ignore_index=True)
-    monkeypatch.setattr(radar, "BAND_START", str((s["date"].iloc[-2] - pd.Timedelta(days=1)).date()))
-    monkeypatch.setattr(paper, "_sector_map", lambda: None)
-    scan = pd.DataFrame({"market": ["BIST"], "yf_symbol": ["AAA.IS"], "name": ["A Şirketi"]})
-    out = radar.band_bottom(prices, scan)
-    assert [x["symbol"] for x in out["items"]] == ["AAA"] and out["items"][0]["name"] == "A Şirketi" and out["items"][0]["signal_date"] == str(end.date())
-    i = out["items"][0]
-    assert i["stop"] < i["last"] < i["target"] and out["forward"]["signals"] == 2 and out["forward"]["closed"] + out["forward"]["open"] >= 1
-
-
-def test_hedefe_ulasan_ya_da_stopun_altina_inen_listede_kalmaz():
-    raw = pd.DataFrame([{"date": pd.Timestamp("2026-12-24"), "yf": f"S{k}", "symbol": f"S{k}", "close": 100.0, "entry_low": 98.0, "entry_high": 101.0, "stop": 95.0,
-                         "target": 112.0, "rr": 1.8} for k in range(3)])
-    out = radar.band_rows(raw, {"S0": 100.0, "S1": 113.0, "S2": 94.0}, {}, pd.Timestamp("2026-12-20"))
-    assert [x["symbol"] for x in out] == ["S0"] and out[0]["status"] == "bölgede"

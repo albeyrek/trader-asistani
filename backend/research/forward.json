@@ -48,29 +48,16 @@
    "live_source": "radar.json -> bist_longterm.forward"
   },
   {
-   "id": "bist-bant-dibi",
-   "title": "BIST bant dibi (uygulamada gösterilmiyor, yalnızca izleniyor): yönsüz salınan hissenin 40 günlük bandının dibinden dönüşü",
+   "id": "canli-arena",
+   "title": "Canlı arena: bant dibi, dipten dönüş, onaylı toparlanma (kurallar 24 Aralık 2026'da donduruldu)",
    "adopted": "2026-12-24",
-   "market": "BIST",
-   "test": {
-    "avg_r": 0.43,
-    "trades": 698,
-    "annual_return_pct": 12.0,
-    "max_dd_pct": -23.2,
-    "source": "research/reports/2026-12-24-bant.md",
-    "passed_acceptance": true
-   },
-   "review_after_closed_trades": 40,
-   "review_on": "2027-06-30",
-   "live_source": "radar.json -> bist_band.forward",
+   "market": "BIST+US",
    "status": "izleme",
-   "after_test": {
-    "period": "2026-06-13 - 2026-10-30",
-    "trades": 71,
-    "avg_r": -0.46,
-    "note": "test 12 Haziran 2026'da bitiyordu; sonrası düşen piyasa"
-   },
-   "show_if": "24 Aralık 2026'dan sonraki sinyallerden 40 işlem kapanınca ortalama R >= +0,25 ve sanal getiri endeksin üstündeyse uygulamada deneysel liste olarak gösterilmesi önerilir; 30 Haziran 2027'de ort. R < +0,15 ise izleme bırakılır"
+   "promote_if": "24 Aralık 2026'dan sonra en az 40 kapanan işlem, ort. R >= +0,25 ve getiri hem asistanın önerilerinden hem endeksten (BIST'te ayrıca fondan) yüksekse uygulamada öne çıkarılması önerilir",
+   "drop_if": "31 Aralık 2027'ye kadar şartı sağlamayan yaklaşım arenadan çıkarılır",
+   "note": "Bant dibi BIST testinde şartı geçti (+0,43R) ama testten sonra (13 Haziran - 30 Ekim 2026) 71 işlemde -0,46R; bu yüzden yalnızca arenada",
+   "review_on": "2027-03-31",
+   "live_source": "arena.json"
   }
  ]
 }

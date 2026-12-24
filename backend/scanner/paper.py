@@ -438,20 +438,25 @@ def age_days(res: dict, prices: pd.DataFrame) -> int:
     return int(((d >= pd.Timestamp(res["start"])) & (d <= pd.Timestamp(res["end"]))).sum())
 
 
+def history_signals(history: list[dict], market: str, yf_of: dict[str, str]) -> pd.DataFrame:
+    """Asistanın yayınlanmış günlük listeleri -> simulate girdisi."""
+    rows = []
+    for h in (x for x in history if x["market"] == market):
+        for c in h["candidates"]:
+            rows.append({"date": pd.Timestamp(h["date"]), "symbol": c["symbol"],
+                         "yf": c.get("yf") or yf_of.get(f"{market}:{c['symbol']}"), "entry_low": c["entry_low"],
+                         "entry_high": c["entry_high"], "stop": c["stop"], "target1": c["target1"],
+                         "atr": c.get("atr"), "exit_rule": c.get("exit_rule"), "risk_scale": h.get("risk_scale", 1.0)})
+    sig = pd.DataFrame(rows)
+    return sig.dropna(subset=["yf"]) if len(sig) else sig
+
+
 def live(history: list[dict], prices: pd.DataFrame, yf_of: dict[str, str]) -> dict:
     out = {}
     smap = _sector_map()
     for market in ("BIST", "US"):
-        rows = []
-        for h in (x for x in history if x["market"] == market):
-            for c in h["candidates"]:
-                rows.append({"date": pd.Timestamp(h["date"]), "symbol": c["symbol"],
-                             "yf": c.get("yf") or yf_of.get(f"{market}:{c['symbol']}"), "entry_low": c["entry_low"],
-                             "entry_high": c["entry_high"], "stop": c["stop"], "target1": c["target1"],
-                             "atr": c.get("atr"), "exit_rule": c.get("exit_rule"), "risk_scale": h.get("risk_scale", 1.0)})
-        sig = pd.DataFrame(rows)
+        sig = history_signals(history, market, yf_of)
         if len(sig):
-            sig = sig.dropna(subset=["yf"])
             start = str(sig["date"].min().date())
             kw = _sim_kwargs(market, smap)
             res = simulate(sig, prices, market, start=start, **kw)

@@ -8,7 +8,7 @@ import { Card, Segmented, StateView } from '@/components/ui';
 import { useApi } from '@/lib/api';
 import * as f from '@/lib/format';
 import { useTheme } from '@/lib/theme';
-import type { IdleSummary, Market, PaperReport, PaperResult } from '@/lib/types';
+import type { Arena, IdleSummary, Market, PaperReport, PaperResult } from '@/lib/types';
 
 const HOW: Record<string, string> = { stop: 'stop', target: 'hedef', time: 'süre doldu' };
 
@@ -19,6 +19,7 @@ export default function PaperScreen() {
   const [market, setMarket] = useState<Market>(params.market === 'US' ? 'US' : 'BIST');
   const [mode, setMode] = useState<'live' | 'backtest'>(params.mode === 'backtest' ? 'backtest' : 'live');
   const { data, error, loading, reload } = useApi<PaperReport>('/api/paper');
+  const arena = useApi<Arena>('/api/arena');
   if (!data) return <StateView loading={loading} error={error} onRetry={reload} />;
   const r = mode === 'live' ? data.live[market] : data.backtest?.markets[market];
   const indexName = market === 'BIST' ? 'BIST 100' : 'S&P 500';
@@ -35,6 +36,7 @@ export default function PaperScreen() {
       ) : (
         <>
           <Summary r={r} indexName={indexName} mode={mode} />
+          {mode === 'live' ? <ArenaCard arena={arena.data} market={market} /> : null}
           {data.backtest?.markets[market] ? <CompassCard bt={data.backtest.markets[market]} /> : null}
           <Card title="Getiri">
             <EquityChart curve={r.curve} indexName={indexName} capital={r.capital} />
@@ -103,6 +105,50 @@ export default function PaperScreen() {
         </>
       )}
     </ScrollView>
+  );
+}
+
+/** Canlı arena: denenen yaklaşımlar aynı gün, aynı sermayeyle gerçek piyasada (sanal). Geçmiş test değil. */
+function ArenaCard({ arena, market }: { arena: Arena | null | undefined; market: Market }) {
+  const t = useTheme();
+  const m = arena?.markets[market];
+  if (!arena || !m?.rows.length) return null;
+  const lead = m.rows.find((r) => r.key === m.leader);
+  return (
+    <Card title="Canlı arena: hangi yaklaşım çalışıyor?">
+      <Text style={[styles.small, { color: t.muted, marginBottom: 6 }]}>
+        Yaklaşımların kuralları {f.date(arena.start)}’te donduruldu; her gün gerçek piyasada, sanal parayla yarışıyorlar.
+      </Text>
+      <View style={[styles.stats, { paddingBottom: 4 }]}>
+        <Text style={[styles.tiny, { color: t.muted, flex: 2 }]}>Yaklaşım</Text>
+        <Text style={[styles.tiny, { color: t.muted, flex: 1 }]}>{f.date(arena.start)}’ten</Text>
+        <Text style={[styles.tiny, { color: t.muted, flex: 1 }]}>{f.date(arena.info_start)}’den</Text>
+      </View>
+      {m.rows.map((r) => (
+        <View key={r.key} style={[styles.stats, { paddingVertical: 6, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border }]}>
+          <View style={{ flex: 2 }}>
+            <Text style={[styles.small, { color: t.text, fontWeight: r.key === 'asil' ? '700' : '400' }]}>{r.name}</Text>
+            {r.official?.closed != null ? (
+              <Text style={[styles.tiny, { color: t.muted }]}>
+                {r.official.closed} kapandı, {r.official.open ?? 0} açık{r.official.avg_r != null ? ` · ort. ${rText(r.official.avg_r)}` : ''}
+              </Text>
+            ) : null}
+          </View>
+          {[r.official, r.info].map((x, i) => (
+            <Text key={i} style={[styles.small, { flex: 1, color: !x || x.return_pct === 0 ? t.muted : x.return_pct > 0 ? t.up : t.down }]}>
+              {x ? f.pct(x.return_pct, 1) : '—'}
+            </Text>
+          ))}
+        </View>
+      ))}
+      <Text style={[styles.small, { color: t.text, marginTop: 6 }]}>
+        {lead ? `${lead.name} öne çıkma şartını sağladı.`
+          : `Henüz öne çıkan yok: en az ${arena.promote.closed} kapanan işlem, ortalama +${f.num(arena.promote.avg_r, 2)}R ve hem önerileri hem endeksi geçmek gerekir.`}
+      </Text>
+      <Text style={[styles.small, { color: t.muted, marginTop: 4 }]}>
+        İkinci sütun yalnızca bilgidir: yaklaşımlar o dönem yaşandıktan sonra seçildi. İlk haftalardaki sıralama büyük ölçüde şanstır.
+      </Text>
+    </Card>
   );
 }
 
