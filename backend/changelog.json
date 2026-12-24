@@ -100,5 +100,11 @@
   {"date": "2026-12-24", "kind": "rule", "title": "Canlı sonuç artık adil karşılaştırılıyor",
    "detail": "Yeni başlayan canlı portföy, yılların ortalamasıyla kıyaslandığı için olduğundan kötü görünüyordu (kazananlar uzun açık kalır, kaybedenler hemen kapanır). Artık testte aynı süre beklenen portföylerle karşılaştırılıyor. Temkin modu en kötü %5'te devreye girer; koruma gevşetilmedi. BIST testi canlıdaki modelin sıralamasıyla ve dolar karşılığıyla yayınlanıyor."},
   {"date": "2026-12-24", "kind": "feature", "title": "Pusula: ne zaman ne beklemeli?",
-   "detail": "Sanal portföy ekranında stratejinin 1, 3, 6 ay ve 1 yıl sonra testte ne sıklıkla kârda olduğu, ortancası ve kötü sınırı. Piyasa yönü söylemez: endeksin ortalamasına bakan yön pusulası ABD'de 1930'dan, BIST'te 1997'den beri sınandı ve hiçbir vadede geçmedi."}
+   "detail": "Sanal portföy ekranında stratejinin 1, 3, 6 ay ve 1 yıl sonra testte ne sıklıkla kârda olduğu, ortancası ve kötü sınırı. Piyasa yönü söylemez: endeksin ortalamasına bakan yön pusulası ABD'de 1930'dan, BIST'te 1997'den beri sınandı ve hiçbir vadede geçmedi."},
+  {"date": "2026-12-24", "kind": "feature", "title": "Öneri kartlarında bant bilgisi",
+   "detail": "Kartlar artık hissenin son 40 günlük bandını, fiyatın bandın neresinde olduğunu ve yönsüz inip çıkıp çıkmadığını yazıyor. Salınırken tepede olanı elemek sınandı, geçmedi. Bandın dibinden almak BIST testinde şartı geçti (+0,43R) ama testten sonraki düşen piyasada kaybettirdi (-0,46R); bu yüzden gösterilmiyor, arka planda izleniyor. Asıl öneriler değişmedi."},
+  {"date": "2026-12-24", "kind": "feature", "title": "Canlı arena: hangi yaklaşım çalışıyor?",
+   "detail": "Asistanın önerileri, bandın dibinden alma, dipten dönüş, onaylı toparlanma, endeks ve para piyasası fonu 24 Aralık 2026'dan itibaren gerçek piyasada sanal parayla yan yana izleniyor. Öne çıkmak için en az 40 kapanan işlem, ortalama +0,25R ve hem önerileri hem endeksi geçmek gerekir. Sanal portföy ekranında."},
+  {"date": "2026-12-24", "kind": "rule", "title": "Uyarlanma denendi: geçmedi",
+   "detail": "Eski yılları unutan model ve son aylarda en iyi giden yaklaşıma geçmek, düşüş dönemi dahil sınandı. İkisi de iki piyasada sonucu kötüleştirdi: BIST'te en iyi gidene geçmek yılda yaklaşık 20 puan kaybettiriyor. Öneri kuralları değişmedi."}
 ]

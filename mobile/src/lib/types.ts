@@ -297,6 +297,8 @@ export interface Candidate {
   /** Süren plan: önceki günlerden listede, planı hâlâ açık ya da giriş bekliyor (yeni alım değil, yeniden alma) */
   repeat?: { since: string; status: 'open' | 'pending' } | null;
   exit_note?: string | null;
+  /** 40 günlük bandın neresinde (bilgi; seçimi etkilemez). swinging: yönsüz inip çıkıyor */
+  band?: { low: number; high: number; pos_pct: number; swinging: boolean } | null;
   atr?: number;
 }
 
@@ -732,6 +734,13 @@ export interface ReversalItem {
   rr: number; last: number; risk_pct: number; status: 'bölgede' | 'bölgenin üstünde' | 'bölgenin altında';
 }
 export interface ReversalList { date: string; test: { avg_r: number; trades: number }; items: ReversalItem[] }
+/** Canlı arena (backend/scanner/arena.py): dondurulmuş yaklaşımların gerçek piyasada sanal yarışı */
+export interface ArenaResult { return_pct: number; max_dd_pct: number; closed?: number; open?: number; win_rate?: number | null; avg_r?: number | null }
+export interface ArenaRow { key: string; name: string; official: ArenaResult | null; info: ArenaResult | null }
+export interface Arena {
+  generated_at: string; start: string; info_start: string; promote: { closed: number; avg_r: number };
+  markets: Partial<Record<Market, { rows: ArenaRow[]; leader: string | null }>>;
+}
 export interface BistLongTerm {
   strategy: string; date: string; in_market: boolean; index_close: number; index_ma200: number;
   holdings: { symbol: string; name: string; to_high_pct: number; mom_pct: number | null }[];

@@ -197,6 +197,12 @@ def export(out: Path) -> None:
         _write(data / "radar.json", radar.build(all_prices, scan, choch_raw))
     except Exception as exc:  # deneysel çıktı ana dışa aktarmayı durdurmasın
         print(f"  ! deneysel listeler: {exc!r}")
+    # Canlı arena: dondurulmuş yaklaşımların gerçek piyasada sanal yarışı (scanner/arena.py)
+    try:
+        from . import arena
+        _write(data / "arena.json", arena.build(all_prices, a_hist, yf_of, choch_raw))
+    except Exception as exc:
+        print(f"  ! arena: {exc!r}")
     # Çıkış kuralları karşılaştırması (haftalık öğrenmede güncellenir: scanner/exits.py)
     if exits_rep:
         rep = exits_rep

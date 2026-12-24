@@ -117,6 +117,13 @@ export function CandidateCard({ c, quote, riskScale }: { c: Candidate; quote?: Q
           Giriş bölgesi ortasından: stopa -%{f.num(((entry - c.stop) / entry) * 100, 1)} · {c.exit_rule?.trail ? 'ilk dirence' : 'hedef 1’e'} +%{f.num(((c.target1 - entry) / entry) * 100, 1)} · risk/ödül 1 : {f.num((c.target1 - entry) / (entry - c.stop), 1)}
         </Text>
       ) : null}
+      {c.band ? (
+        <Text style={[styles.small, { color: c.band.swinging && c.band.pos_pct >= 75 ? t.warn : t.muted, marginTop: 6 }]}>
+          Son 40 günün bandı {f.price(c.band.low)} – {f.price(c.band.high)}, fiyat bandın %{c.band.pos_pct}’inde
+          {c.band.swinging ? ' ve net bir yönü yok, bantta inip çıkıyor.' : '; belirgin bir yönü var.'}
+          {c.band.swinging && c.band.pos_pct >= 75 ? ' Üst sınıra yakın: buradan geri çekilebilir (testte bu durum tek başına sonucu kötüleştirmedi).' : ''}
+        </Text>
+      ) : null}
       {c.exit_note ? (
         <Text style={[styles.small, { color: t.muted, marginTop: 6 }]}>Çıkış kuralı: {c.exit_note}</Text>
       ) : null}

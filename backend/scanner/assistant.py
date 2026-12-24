@@ -450,6 +450,7 @@ def candidates(scan: pd.DataFrame, prices: pd.DataFrame, overview: dict, side: "
                 c["exit_note"] = exit_note
             c["quality"] = _quality(r, plan, checks)
             c["squeeze"] = bool(market in SQUEEZE_BOOST_MARKETS and squeeze.is_squeezed(daily))
+            c["band"] = last_band(daily)  # yalnızca bilgi: seçimi ve sıralamayı etkilemez
             rows.append(c)
         min_rs = BEAR_MIN_RS if regime["label"] in ("Zayıf", "Ayı") and market in BEAR_MIN_RS_MARKETS else MIN_RS
         rejected = 0
@@ -514,6 +515,12 @@ def candidates(scan: pd.DataFrame, prices: pd.DataFrame, overview: dict, side: "
             "radar": [{k: c[k] for k in RADAR_FIELDS} for c in radar],
         }
     return out
+
+
+def last_band(daily: pd.DataFrame) -> dict | None:
+    """40 günlük bandın neresinde (bantlab.last_band; bantlab bu modülü içe aktardığı için burada geç yüklenir)."""
+    from . import bantlab
+    return bantlab.last_band(daily)
 
 
 def build(scan: pd.DataFrame, prices: pd.DataFrame, overview: dict, side: "views.SideData",
