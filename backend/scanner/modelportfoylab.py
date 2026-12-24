@@ -37,28 +37,12 @@ from .abdlab import base as tiebreak
 from .abdlab import make as make_squeeze
 from .config import DATA_DIR
 from .drawdown import summary
+from .liverank import walk_forward_scores
 
 OUT_FILE = DATA_DIR / "model" / "modelportfoylab_test.json"
 CHAMPION = "sektor_dogrusal"
 REPEATS, NEED = 20, 14
 DROP, MAX_SHIFT_WEEKS = 0.10, 25
-
-
-def walk_forward_scores(samples: pd.DataFrame, trades: pd.DataFrame, secs: pd.DataFrame, rule: str) -> pd.DataFrame:
-    """Her canlı süzgeçten geçen BIST örneği için, o tarihten önce bitmiş işlemlerle eğitilmiş modelin tahmini. Sonucu belli olmayan ya
-    da dolmayan adaylar da puanlanır (canlıda da seçim anında dolup dolmayacağı bilinmez)."""
-    d, embargo = research.dataset("BIST", samples, trades, secs, rule)
-    s = samples[(samples["market"] == "BIST") & learn.live_like(samples)].copy()
-    s[learn.FEATURES] = s[learn.FEATURES].replace([np.inf, -np.inf], np.nan)
-    s = s.join(secs, on=["date", "yf_symbol"])
-    _, make, kind, target = research.CANDIDATES[CHAMPION]
-    parts = []
-    for train, test in research.folds(d, embargo):
-        f = research.usable(train, research.features_of(kind))
-        model = research.fit_model(make, train, f, target)
-        part = s[(s["date"] >= test["date"].min()) & (s["date"] <= test["date"].max())]
-        parts.append(part[["yf_symbol", "date"]].assign(pred=research._predict(model, part[f], target)))
-    return pd.concat(parts, ignore_index=True).drop_duplicates(["yf_symbol", "date"])
 
 
 def perturb(symbols: list[str], seed: int, first: pd.Timestamp) -> tuple[set[str], pd.Timestamp]:
