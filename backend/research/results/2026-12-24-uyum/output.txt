@@ -1,0 +1,81 @@
+BIST model h0   ilk5 +0.858R (kural +0.730)  2026: +0.686R (kural +0.709)  son hafta 2026-06-19  [46 sn]
+BIST model h52  ilk5 +0.841R (kural +0.730)  2026: +0.454R (kural +0.709)  h0'a karşı -0.017R t -0.45  son hafta 2026-06-19  [46 sn]
+BIST model h26  ilk5 +0.783R (kural +0.730)  2026: +0.445R (kural +0.709)  h0'a karşı -0.075R t -1.77  son hafta 2026-06-19  [46 sn]
+BIST model h104 ilk5 +0.882R (kural +0.730)  2026: +0.401R (kural +0.709)  h0'a karşı +0.024R t 0.83  son hafta 2026-06-19  [46 sn]
+BIST A (unutan model): GEÇMEDİ {'fark>=0.03': False, 't>=2.0': False, 'yillarin_%60_pozitif': False, 'iki_donemde_pozitif': False, 'komsular_pozitif': False}
+BIST  0: asil %50.9/%-26/son%-1  bant %17.3/%-17/son%-11  donus %21.7/%-6/son%7  toparlanma %23.1/%-7/son%6  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %28.6/%-24/son%-10  form_60 %40.8/%-23/son%-3  [79 sn]
+BIST  1: asil %51.4/%-25/son%4  bant %16.4/%-16/son%-13  donus %22.4/%-6/son%7  toparlanma %22.0/%-7/son%8  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %36.0/%-18/son%3  form_60 %42.6/%-21/son%3  [98 sn]
+BIST  2: asil %47.3/%-25/son%-2  bant %17.8/%-16/son%-10  donus %22.1/%-6/son%8  toparlanma %22.2/%-7/son%8  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %26.2/%-25/son%-9  form_60 %37.2/%-22/son%-1  [118 sn]
+BIST  3: asil %51.3/%-25/son%-5  bant %18.1/%-18/son%-9  donus %22.4/%-6/son%8  toparlanma %23.7/%-5/son%7  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %36.1/%-26/son%-6  form_60 %43.8/%-24/son%-6  [137 sn]
+BIST  4: asil %52.5/%-24/son%-4  bant %18.3/%-17/son%-11  donus %22.1/%-5/son%8  toparlanma %22.7/%-7/son%6  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %29.2/%-26/son%-18  form_60 %44.5/%-23/son%-5  [157 sn]
+BIST  5: asil %49.9/%-24/son%-2  bant %18.0/%-18/son%-8  donus %22.2/%-6/son%6  toparlanma %22.2/%-6/son%8  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %31.5/%-24/son%-4  form_60 %38.9/%-20/son%-4  [176 sn]
+BIST  6: asil %47.0/%-24/son%-5  bant %16.4/%-17/son%-7  donus %23.2/%-5/son%10  toparlanma %21.8/%-7/son%8  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %28.1/%-26/son%-9  form_60 %41.9/%-22/son%11  [195 sn]
+BIST  7: asil %46.0/%-26/son%-9  bant %16.1/%-18/son%-10  donus %22.8/%-5/son%8  toparlanma %21.9/%-7/son%6  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %27.5/%-24/son%-9  form_60 %40.8/%-23/son%8  [215 sn]
+BIST  8: asil %52.2/%-24/son%-0  bant %19.5/%-15/son%-10  donus %22.0/%-6/son%9  toparlanma %21.3/%-8/son%5  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %32.1/%-24/son%-11  form_60 %41.2/%-22/son%-4  [235 sn]
+BIST  9: asil %50.8/%-24/son%-3  bant %15.2/%-19/son%-12  donus %21.2/%-6/son%7  toparlanma %22.6/%-7/son%6  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %24.3/%-21/son%-10  form_60 %39.4/%-18/son%11  [254 sn]
+BIST 10: asil %53.0/%-25/son%-1  bant %16.8/%-18/son%-8  donus %21.6/%-7/son%7  toparlanma %22.1/%-8/son%4  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %29.5/%-25/son%-2  form_60 %44.9/%-22/son%-2  [273 sn]
+BIST 11: asil %49.1/%-24/son%-3  bant %15.8/%-17/son%-13  donus %21.3/%-7/son%7  toparlanma %22.7/%-7/son%5  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %26.0/%-25/son%-9  form_60 %40.1/%-23/son%-5  [293 sn]
+BIST 12: asil %48.7/%-25/son%-3  bant %16.1/%-19/son%-9  donus %21.6/%-6/son%7  toparlanma %22.6/%-7/son%8  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %28.6/%-25/son%-9  form_60 %39.8/%-22/son%-3  [312 sn]
+BIST 13: asil %45.8/%-25/son%2  bant %16.3/%-17/son%-12  donus %22.3/%-6/son%9  toparlanma %22.4/%-8/son%7  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %28.9/%-25/son%0  form_60 %37.0/%-22/son%0  [332 sn]
+BIST 14: asil %48.7/%-24/son%-2  bant %17.6/%-14/son%-10  donus %22.4/%-6/son%8  toparlanma %22.8/%-7/son%8  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %25.8/%-25/son%-8  form_60 %41.5/%-22/son%-3  [351 sn]
+BIST 15: asil %48.8/%-25/son%-3  bant %16.8/%-17/son%-10  donus %22.3/%-6/son%8  toparlanma %22.5/%-9/son%7  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %28.7/%-23/son%-14  form_60 %40.8/%-20/son%-6  [370 sn]
+BIST 16: asil %52.0/%-25/son%3  bant %15.0/%-17/son%-12  donus %22.5/%-6/son%9  toparlanma %23.9/%-7/son%6  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %25.4/%-25/son%-8  form_60 %43.8/%-21/son%2  [390 sn]
+BIST 17: asil %49.5/%-25/son%-7  bant %17.3/%-18/son%-10  donus %22.2/%-5/son%8  toparlanma %22.2/%-6/son%6  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %30.1/%-25/son%-16  form_60 %41.4/%-23/son%-7  [410 sn]
+BIST 18: asil %46.5/%-24/son%-11  bant %18.2/%-17/son%-10  donus %22.3/%-5/son%8  toparlanma %23.6/%-9/son%7  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %28.8/%-28/son%-9  form_60 %42.1/%-23/son%7  [430 sn]
+BIST 19: asil %48.9/%-25/son%-1  bant %17.8/%-17/son%-9  donus %21.5/%-5/son%8  toparlanma %23.0/%-7/son%7  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %27.6/%-26/son%-9  form_60 %39.7/%-22/son%-3  [450 sn]
+BIST 20: asil %52.4/%-23/son%-3  bant %17.5/%-20/son%-11  donus %22.7/%-7/son%8  toparlanma %23.1/%-7/son%7  endeks %28.5/%-30/son%-25  bekle %19.1/%0/son%14  en_iyi_60 %27.1/%-26/son%-10  form_60 %44.6/%-22/son%-6  [469 sn]
+BIST ortanca asil        yıllık % 49.3  düşüş % -24.5  Haziran 2026 sonrası %  -2.6
+BIST ortanca bant        yıllık % 17.1  düşüş % -17.3  Haziran 2026 sonrası % -10.2
+BIST ortanca donus       yıllık % 22.3  düşüş %  -5.8  Haziran 2026 sonrası %   8.0
+BIST ortanca toparlanma  yıllık % 22.5  düşüş %  -7.1  Haziran 2026 sonrası %   7.0
+BIST ortanca endeks      yıllık % 28.5  düşüş % -29.8  Haziran 2026 sonrası % -25.3
+BIST ortanca bekle       yıllık % 19.1  düşüş %   0.0  Haziran 2026 sonrası %  14.0
+BIST ortanca en_iyi_60   yıllık % 28.7  düşüş % -25.2  Haziran 2026 sonrası %  -8.9  geçiş 54  pay {'asil': 40, 'endeks': 23, 'bekle': 19, 'donus': 7, 'toparlanma': 7, 'bant': 4}  şimdi bekle
+BIST ortanca en_iyi_40   yıllık % 27.5  düşüş % -26.8  Haziran 2026 sonrası %  -8.5  geçiş 60  pay {'asil': 36, 'endeks': 24, 'bekle': 17, 'donus': 11, 'toparlanma': 7, 'bant': 6}  şimdi bekle
+BIST ortanca en_iyi_90   yıllık % 36.0  düşüş % -22.5  Haziran 2026 sonrası %   7.1  geçiş 41  pay {'asil': 45, 'endeks': 18, 'donus': 16, 'bekle': 14, 'toparlanma': 6, 'bant': 1}  şimdi bekle
+BIST ortanca form_60     yıllık % 41.3  düşüş % -22.2  Haziran 2026 sonrası %  -3.2  geçiş 25  pay {'asil': 66, 'bekle': 34}  şimdi bekle
+BIST ortanca form_40     yıllık % 41.2  düşüş % -17.7  Haziran 2026 sonrası %  -4.7  geçiş 31  pay {'asil': 62, 'bekle': 38}  şimdi bekle
+BIST ortanca form_90     yıllık % 40.7  düşüş % -22.2  Haziran 2026 sonrası %   8.8  geçiş 23  pay {'asil': 67, 'bekle': 33}  şimdi bekle
+BIST B (en_iyi): GEÇMEDİ {'median_cagr_diff': -20.1, 'median_dd_diff': -0.27, 'ratio_wins': {60: np.int64(0), 40: np.int64(0), 90: np.int64(1)}, 'half_ratio_diff': {'once': -0.38, 'sonra': -1.37}, 'recent_diff': -5.59, 'checks': {'kazanc_ya_da_tutarlilik': False, 'oran>=14': False, 'iki_donem': False, 'haziran_sonrasi': False, 'komsular>=14': False}, 'pass': False}
+BIST B (form): GEÇMEDİ {'median_cagr_diff': -8.18, 'median_dd_diff': 2.49, 'ratio_wins': {60: np.int64(4), 40: np.int64(20), 90: np.int64(3)}, 'half_ratio_diff': {'once': 0.49, 'sonra': -0.54}, 'recent_diff': -0.83, 'checks': {'kazanc_ya_da_tutarlilik': False, 'oran>=14': False, 'iki_donem': False, 'haziran_sonrasi': False, 'komsular>=14': False}, 'pass': False}
+US model h0   ilk5 +0.130R (kural +0.026)  2026: +0.332R (kural +0.029)  son hafta 2026-08-14  [766 sn]
+US model h52  ilk5 +0.071R (kural +0.026)  2026: +0.104R (kural +0.029)  h0'a karşı -0.060R t -1.79  son hafta 2026-08-14  [766 sn]
+US model h26  ilk5 +0.063R (kural +0.026)  2026: +0.038R (kural +0.029)  h0'a karşı -0.068R t -1.77  son hafta 2026-08-14  [766 sn]
+US model h104 ilk5 +0.087R (kural +0.026)  2026: +0.144R (kural +0.029)  h0'a karşı -0.043R t -1.55  son hafta 2026-08-14  [766 sn]
+US A (unutan model): GEÇMEDİ {'fark>=0.03': False, 't>=2.0': False, 'yillarin_%60_pozitif': False, 'iki_donemde_pozitif': False, 'komsular_pozitif': False}
+US  0: asil %5.7/%-35/son%-6  bant %1.3/%-45/son%-12  donus %8.4/%-20/son%-16  toparlanma %0.6/%-35/son%6  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %-0.6/%-37/son%5  form_60 %-2.6/%-53/son%-7  [914 sn]
+US  1: asil %3.2/%-51/son%-8  bant %-1.2/%-36/son%-14  donus %6.5/%-22/son%-13  toparlanma %-1.4/%-33/son%-1  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %2.2/%-31/son%-8  form_60 %-3.2/%-58/son%-0  [959 sn]
+US  2: asil %6.0/%-38/son%-11  bant %-1.4/%-33/son%-15  donus %7.8/%-19/son%-15  toparlanma %1.7/%-33/son%7  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %-0.2/%-35/son%0  form_60 %1.8/%-46/son%-4  [1004 sn]
+US  3: asil %5.3/%-49/son%-5  bant %-2.4/%-44/son%-3  donus %5.9/%-23/son%-19  toparlanma %-1.4/%-42/son%1  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %1.2/%-38/son%-12  form_60 %-0.7/%-59/son%-7  [1050 sn]
+US  4: asil %3.4/%-38/son%-10  bant %-0.6/%-32/son%-7  donus %6.9/%-21/son%-17  toparlanma %-1.1/%-38/son%-14  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %-4.7/%-47/son%-6  form_60 %-1.2/%-54/son%0  [1095 sn]
+US  5: asil %5.8/%-30/son%-12  bant %-6.5/%-49/son%-20  donus %9.1/%-17/son%-7  toparlanma %-0.5/%-41/son%6  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %0.1/%-56/son%1  form_60 %0.1/%-54/son%-4  [1141 sn]
+US  6: asil %2.0/%-50/son%-14  bant %0.7/%-35/son%-4  donus %8.7/%-22/son%-11  toparlanma %1.4/%-33/son%5  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %-4.9/%-47/son%-13  form_60 %-3.8/%-65/son%-5  [1186 sn]
+US  7: asil %6.6/%-37/son%-8  bant %-2.1/%-38/son%-6  donus %4.0/%-23/son%-18  toparlanma %-0.5/%-40/son%1  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %-0.9/%-43/son%-10  form_60 %-0.9/%-45/son%-8  [1231 sn]
+US  8: asil %7.7/%-38/son%-16  bant %-5.2/%-46/son%-3  donus %8.6/%-21/son%-14  toparlanma %-0.1/%-36/son%5  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %-0.3/%-31/son%-6  form_60 %1.9/%-49/son%-6  [1276 sn]
+US  9: asil %5.4/%-45/son%-14  bant %3.7/%-38/son%-10  donus %6.0/%-22/son%-18  toparlanma %4.2/%-32/son%10  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %-1.3/%-43/son%-0  form_60 %3.0/%-50/son%-2  [1322 sn]
+US 10: asil %5.0/%-41/son%-15  bant %-2.5/%-35/son%-11  donus %8.4/%-21/son%-17  toparlanma %0.3/%-40/son%14  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %-2.7/%-44/son%1  form_60 %-1.0/%-57/son%0  [1367 sn]
+US 11: asil %5.8/%-40/son%-17  bant %-1.9/%-39/son%-15  donus %4.7/%-24/son%-17  toparlanma %2.0/%-36/son%4  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %-1.0/%-39/son%-14  form_60 %2.1/%-52/son%-1  [1412 sn]
+US 12: asil %7.7/%-46/son%-14  bant %-3.4/%-48/son%-9  donus %9.2/%-17/son%-11  toparlanma %1.0/%-38/son%-2  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %1.7/%-51/son%1  form_60 %1.4/%-63/son%-1  [1457 sn]
+US 13: asil %6.5/%-44/son%-8  bant %-3.2/%-44/son%-12  donus %6.4/%-24/son%-16  toparlanma %2.4/%-38/son%9  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %2.5/%-43/son%-0  form_60 %2.0/%-58/son%-6  [1503 sn]
+US 14: asil %4.7/%-40/son%-15  bant %-0.7/%-31/son%-7  donus %10.2/%-19/son%-13  toparlanma %2.5/%-34/son%3  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %-1.9/%-41/son%-9  form_60 %2.2/%-45/son%-1  [1547 sn]
+US 15: asil %6.2/%-50/son%-4  bant %-2.9/%-49/son%-16  donus %9.8/%-20/son%-15  toparlanma %-0.3/%-35/son%1  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %1.7/%-37/son%-5  form_60 %2.1/%-52/son%-5  [1592 sn]
+US 16: asil %6.5/%-34/son%-11  bant %-6.3/%-50/son%-13  donus %6.9/%-25/son%-18  toparlanma %-0.4/%-38/son%6  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %-0.2/%-37/son%-12  form_60 %-1.2/%-49/son%-2  [1637 sn]
+US 17: asil %2.3/%-39/son%-12  bant %2.8/%-32/son%9  donus %11.6/%-19/son%-16  toparlanma %1.2/%-39/son%6  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %-1.5/%-45/son%-9  form_60 %-3.7/%-57/son%-1  [1682 sn]
+US 18: asil %2.8/%-40/son%-16  bant %-2.3/%-41/son%-4  donus %9.0/%-17/son%-8  toparlanma %0.2/%-35/son%-7  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %1.5/%-35/son%-7  form_60 %-1.5/%-45/son%-7  [1727 sn]
+US 19: asil %6.4/%-41/son%-13  bant %-8.3/%-57/son%-13  donus %5.9/%-20/son%-16  toparlanma %1.2/%-39/son%7  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %2.1/%-44/son%1  form_60 %-0.5/%-57/son%-9  [1772 sn]
+US 20: asil %4.5/%-36/son%-11  bant %-2.9/%-53/son%-7  donus %6.5/%-21/son%-17  toparlanma %1.6/%-32/son%-3  endeks %11.6/%-32/son%-3  bekle %0.0/%0/son%0  en_iyi_60 %-2.9/%-40/son%-11  form_60 %-3.1/%-63/son%-0  [1817 sn]
+US ortanca asil        yıllık %  5.6  düşüş % -40.3  Haziran 2026 sonrası % -11.8
+US ortanca bant        yıllık % -2.4  düşüş % -40.0  Haziran 2026 sonrası %  -9.5
+US ortanca donus       yıllık %  7.3  düşüş % -21.1  Haziran 2026 sonrası % -15.6
+US ortanca toparlanma  yıllık %  0.7  düşüş % -37.0  Haziran 2026 sonrası %   4.1
+US ortanca endeks      yıllık % 11.6  düşüş % -31.8  Haziran 2026 sonrası %  -2.7
+US ortanca bekle       yıllık %  0.0  düşüş %   0.0  Haziran 2026 sonrası %   0.0
+US ortanca en_iyi_60   yıllık % -0.3  düşüş % -42.0  Haziran 2026 sonrası %  -6.4  geçiş 56  pay {'bant': 24, 'asil': 22, 'endeks': 19, 'donus': 13, 'toparlanma': 12, 'bekle': 10}  şimdi bekle
+US ortanca en_iyi_40   yıllık % -4.3  düşüş % -45.9  Haziran 2026 sonrası %  -7.5  geçiş 68  pay {'bant': 22, 'asil': 20, 'toparlanma': 18, 'endeks': 16, 'bekle': 15, 'donus': 10}  şimdi toparlanma
+US ortanca en_iyi_90   yıllık %  0.4  düşüş % -35.4  Haziran 2026 sonrası %  -5.6  geçiş 44  pay {'asil': 24, 'bant': 24, 'endeks': 17, 'donus': 15, 'bekle': 11, 'toparlanma': 9}  şimdi toparlanma
+US ortanca form_60     yıllık % -0.6  düşüş % -54.0  Haziran 2026 sonrası %  -3.0  geçiş 29  pay {'asil': 57, 'bekle': 43}  şimdi bekle
+US ortanca form_40     yıllık % -0.8  düşüş % -47.9  Haziran 2026 sonrası %  -6.1  geçiş 35  pay {'asil': 52, 'bekle': 48}  şimdi bekle
+US ortanca form_90     yıllık %  1.6  düşüş % -49.7  Haziran 2026 sonrası %  -3.7  geçiş 25  pay {'asil': 60, 'bekle': 40}  şimdi bekle
+US B (en_iyi): GEÇMEDİ {'median_cagr_diff': -6.42, 'median_dd_diff': -0.23, 'ratio_wins': {60: np.int64(1), 40: np.int64(0), 90: np.int64(3)}, 'half_ratio_diff': {'once': -0.26, 'sonra': -0.14}, 'recent_diff': 4.87, 'checks': {'kazanc_ya_da_tutarlilik': False, 'oran>=14': False, 'iki_donem': False, 'haziran_sonrasi': True, 'komsular>=14': False}, 'pass': False}
+US B (form): GEÇMEDİ {'median_cagr_diff': -5.77, 'median_dd_diff': -12.99, 'ratio_wins': {60: np.int64(0), 40: np.int64(0), 90: np.int64(0)}, 'half_ratio_diff': {'once': -0.2, 'sonra': -0.12}, 'recent_diff': 8.54, 'checks': {'kazanc_ya_da_tutarlilik': False, 'oran>=14': False, 'iki_donem': False, 'haziran_sonrasi': True, 'komsular>=14': False}, 'pass': False}
+Bitti (1817 sn)

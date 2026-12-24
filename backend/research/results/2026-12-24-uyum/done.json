@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-24-uyum",
+ "request": "2026-12-24-uyum.json",
+ "started_at": "2026-12-24T07:52:26Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "uyumlab_test.json"
+ ],
+ "finished_at": "2026-12-24T08:22:45Z",
+ "minutes": 30.3
+}
