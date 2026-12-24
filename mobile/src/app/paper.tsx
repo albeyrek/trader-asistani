@@ -143,7 +143,11 @@ function ArenaCard({ arena, market }: { arena: Arena | null | undefined; market:
       ))}
       <Text style={[styles.small, { color: t.text, marginTop: 6 }]}>
         {lead ? `${lead.name} öne çıkma şartını sağladı.`
-          : `Henüz öne çıkan yok: en az ${arena.promote.closed} kapanan işlem, ortalama +${f.num(arena.promote.avg_r, 2)}R ve hem önerileri hem endeksi geçmek gerekir.`}
+          : `Henüz öne çıkan yok: en az ${arena.promote.closed} kapanan işlem, ortalama +${f.num(arena.promote.avg_r, 2)}R; ayrıca ${market === 'BIST' ? 'önerileri, endeksi ve para piyasası fonunu' : 'önerileri ve endeksi'} geçmek gerekir.`}
+      </Text>
+      <Text style={[styles.small, { color: t.muted, marginTop: 4 }]}>
+        “ort.” yalnızca kapanan işlemleri sayar. Zarar eden işlem stopta hemen kapanır, kazanan haftalarca açık kalabilir; bu yüzden ilk aylarda olduğundan
+        kötü görünür. Açık işlemleri de içeren getiri yüzdesine bakın.
       </Text>
       <Text style={[styles.small, { color: t.muted, marginTop: 4 }]}>
         İkinci sütun yalnızca bilgidir: yaklaşımlar o dönem yaşandıktan sonra seçildi. İlk haftalardaki sıralama büyük ölçüde şanstır.
