@@ -49,7 +49,9 @@ function StockRowBase({ item, quote, onRemove }: { item: StockSummary; quote?: Q
       <View style={styles.right}>
         <Text style={[styles.price, { color: t.text }]}>{f.price(price, item.market)}</Text>
         <Text style={[styles.change, { color: changeColor }]}>{f.pct(change)}</Text>
-        {quote ? <Text style={[styles.quoteTime, { color: t.muted }]}>{f.quoteTime(quote)}</Text> : null}
+        {quote || item.date ? (
+          <Text style={[styles.quoteTime, { color: t.muted }]}>{quote ? f.quoteTime(quote) : `${f.date(item.date)} kapanışı`}</Text>
+        ) : null}
         <ScoreBadge value={item.combined_score} />
       </View>
       {onRemove ? (

@@ -7,6 +7,7 @@ import { FlatList, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, V
 import { StockRow } from '@/components/StockRow';
 import { Card, Segmented, StateView } from '@/components/ui';
 import { useApi } from '@/lib/api';
+import { QUOTE_VIEWABILITY, quoteKey, useVisibleQuotes } from '@/lib/quotes';
 import { parseNumber } from '@/lib/risk';
 import { applyFilter, ASC_FIELDS, describe, NUM_FIELDS, PRESETS, type NumField, type Range, type ScreenFilter } from '@/lib/screener';
 import { useTheme } from '@/lib/theme';
@@ -21,6 +22,7 @@ const QUICK_SORT: NumField[] = ['combined_score', 'rs_rating', 'risk_reward', 's
 const EMPTY: ScreenFilter = { id: 'custom', name: 'Özel filtre', ranges: {}, sort: 'combined_score', desc: true };
 
 export default function ScreenerScreen() {
+  const { quotes, onViewableItemsChanged } = useVisibleQuotes<StockSummary>();
   const t = useTheme();
   const [market, setMarket] = useState<Market>('BIST');
   const [saved, setSaved] = useState<ScreenFilter[]>([]);
@@ -122,7 +124,10 @@ export default function ScreenerScreen() {
       <FlatList
         data={results.slice(0, MAX_SHOWN)}
         keyExtractor={(s) => `${s.market}:${s.symbol}`}
-        renderItem={({ item }) => <StockRow item={item} />}
+        renderItem={({ item }) => <StockRow item={item} quote={quotes[quoteKey(item.symbol, item.market)]} />}
+        extraData={quotes}
+        onViewableItemsChanged={onViewableItemsChanged}
+        viewabilityConfig={QUOTE_VIEWABILITY}
         ListHeaderComponent={header}
         ListEmptyComponent={<StateView loading={loading && !data} error={error} empty="Bu filtreye uyan hisse yok." onRetry={reload} />}
         contentContainerStyle={styles.content}

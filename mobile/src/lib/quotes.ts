@@ -32,7 +32,7 @@ export function useQuotes(items: { symbol: string; market: Market }[]): Record<s
         fetch(`${WORKER_URL}/api/quotes?s=${encodeURIComponent(keys)}`)
           .then((r) => (r.ok ? r.json() : null))
           .then((d: { quotes?: Record<string, Quote> } | null) => {
-            if (!cancelled && d?.quotes) setQuotes(d.quotes);
+            if (!cancelled && d?.quotes) setQuotes((prev) => ({ ...prev, ...d.quotes })); // kaydırınca önce gelenler kalsın
           })
           .catch(() => {
             // fiyat gelmezse günlük kapanış gösterilmeye devam eder
@@ -46,4 +46,18 @@ export function useQuotes(items: { symbol: string; market: Market }[]): Record<s
     }, [keys]),
   );
   return quotes;
+}
+
+const MAX_VISIBLE = 40; // sunucunun tek istekte kabul ettiği en çok hisse
+/** Hızlı kaydırırken istek yağmasın diye satır en az yarım saniye ekranda kalmalı. */
+export const QUOTE_VIEWABILITY = { itemVisiblePercentThreshold: 50, minimumViewTime: 500 };
+
+/** Uzun listelerde yalnızca ekranda görünen satırların gün içi fiyatı (FlatList'e onViewableItemsChanged verilir). */
+export function useVisibleQuotes<T extends { symbol: string; market: Market }>() {
+  const [visible, setVisible] = useState<T[]>([]);
+  const quotes = useQuotes(visible);
+  const onViewableItemsChanged = useCallback(({ viewableItems }: { viewableItems: { item: T }[] }) => {
+    setVisible(viewableItems.map((v) => v.item).slice(0, MAX_VISIBLE));
+  }, []);
+  return { quotes, onViewableItemsChanged };
 }
