@@ -1,6 +1,6 @@
 {
- "experiments": 38,
- "variants": 219,
+ "experiments": 39,
+ "variants": 243,
  "items": [
   {
    "id": "2026-12-12-abd-hacimli-bosluk",
@@ -191,6 +191,11 @@
    "id": "2026-12-24-pusula",
    "title": "Kısa ve orta vade pusulası: endeksin ortalamasına göre yeri işe yarıyor mu? (ABD 1928'den, BIST 1997'den)",
    "variants": 12
+  },
+  {
+   "id": "2026-12-24-uyum",
+   "title": "Uyarlanma: yakın geçmişten öğrenen model ve son aylarda çalışan yaklaşıma geçmek",
+   "variants": 24
   }
  ]
 }
