@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-26-guvene-gore-pozisyon",
+ "request": "2026-12-26-guvene-gore-pozisyon.json",
+ "started_at": "2026-12-26T08:29:01Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "guvenlab_test.json"
+ ],
+ "finished_at": "2026-12-26T08:29:41Z",
+ "minutes": 0.7
+}
