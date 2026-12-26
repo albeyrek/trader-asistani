@@ -106,5 +106,7 @@
   {"date": "2026-12-24", "kind": "feature", "title": "Canlı arena: hangi yaklaşım çalışıyor?",
    "detail": "Asistanın önerileri, bandın dibinden alma, dipten dönüş, onaylı toparlanma, endeks ve para piyasası fonu 24 Aralık 2026'dan itibaren gerçek piyasada sanal parayla yan yana izleniyor. Öne çıkmak için en az 40 kapanan işlem, ortalama +0,25R ve hem önerileri hem endeksi geçmek gerekir. Sanal portföy ekranında."},
   {"date": "2026-12-24", "kind": "rule", "title": "Uyarlanma denendi: geçmedi",
-   "detail": "Eski yılları unutan model ve son aylarda en iyi giden yaklaşıma geçmek, düşüş dönemi dahil sınandı. İkisi de iki piyasada sonucu kötüleştirdi: BIST'te en iyi gidene geçmek yılda yaklaşık 20 puan kaybettiriyor. Öneri kuralları değişmedi."}
+   "detail": "Eski yılları unutan model ve son aylarda en iyi giden yaklaşıma geçmek, düşüş dönemi dahil sınandı. İkisi de iki piyasada sonucu kötüleştirdi: BIST'te en iyi gidene geçmek yılda yaklaşık 20 puan kaybettiriyor. Öneri kuralları değişmedi."},
+  {"date": "2026-12-26", "kind": "data", "title": "ABD bilanço tarihleri geri geldi",
+   "detail": "Nasdaq takvimi en geç 21 Aralık'tan beri cevap vermiyordu; ABD hisselerinde bilanço tarihi görünmüyor, bilançosu yaklaşan hisse listeden çıkarılamıyordu (o günlerde listeye böyle bir hisse girmemiş). Artık yedek olarak Yahoo'nun takvimi kullanılıyor, o da gelmezse son bilinen tarihler korunuyor. Takvim boşalırsa sistem sağlığı ekranı uyarıyor."}
 ]
