@@ -6,6 +6,7 @@ Durumlar: ok (sorun yok), warn (dikkat), error (asistanın önerilerini etkileye
   - veri hatası: BIST'te günlük sınırı (±%10) aşan sıçrama (bölünme/veri hatası şüphesi)
   - evren: taranan hisse sayısı son günlere göre düştü mü
   - haberler ve KAP: son günlerde gelen haber ve bildirim var mı
+  - bilanço takvimi: tarihler geliyor mu (bilançosu yaklaşan hisse bunlarla elenir)
   - öğrenme: model ve çıkış kuralı raporu ne kadar eski
   - bulut bekçisi: gündem ve haber turları çalışıyor mu
   - sapma: asistanın canlı işlemleri, 10 yıllık testin beklentisinden istatistiksel olarak kötü mü
@@ -17,11 +18,13 @@ import numpy as np
 import pandas as pd
 import requests
 
+from . import events
 from .config import DATA_DIR, HTTP_HEADERS, WORKER_URL
 
 HISTORY_FILE = DATA_DIR / "health_history.json"  # günlük sayılar (evren boyutu karşılaştırması için)
 UNIVERSE_ARCHIVE = DATA_DIR / "universe_history.parquet"  # hayatta kalan yanlılığını ileride azaltmak için
 FRESH_OK, FRESH_ERR = 0.95, 0.80
+CALENDAR_MAX_AGE = 3  # gün: hafta sonu tarama yok
 DRIFT_MIN_TRADES = 15
 DRIFT_ALARM_PCT, DRIFT_WATCH_PCT = 5, 20  # aynı yaştaki test portföylerinin yüzdeliği
 RANK = {"ok": 0, "warn": 1, "error": 2}
@@ -82,6 +85,23 @@ def source_checks(news: pd.DataFrame | None) -> list[dict]:
     kap = int(((news["source"] == "KAP") & (pub >= now - pd.Timedelta(days=4))).sum())
     st = "ok" if n48 > 0 and kap > 0 else "warn"
     return [_check("news", "Haberler ve KAP", st, f"Son 48 saatte {n48} haber; son 4 günde {kap} KAP bildirimi")]
+
+
+def calendar_checks(status: dict[str, dict], now: pd.Timestamp | None = None) -> list[dict]:
+    """Bilanço tarihleri geliyor mu? Asistan bilançosu yaklaşan hisseyi bunlarla eler; boş takvim sessizce elemeyi kapatır."""
+    now = now or pd.Timestamp.now(tz="UTC")
+    out = []
+    for market, s in sorted(status.items()):
+        last = pd.Timestamp(s["last_ok"]) if s.get("last_ok") else None
+        age = (now - last).days if last is not None else None
+        ok = bool(s.get("count")) and age is not None and age <= CALENDAR_MAX_AGE
+        if ok:
+            detail = f"{s['count']} hissede bilanço tarihi var" + (f" (kaynak: {s['source']})" if s.get("source") else "")
+        else:
+            since = f"{age} gündür" if age is not None else "Bir süredir"
+            detail = f"{since} tam alınamıyor; {s.get('count') or 0} hissede tarih var. Yaklaşan bilanço uyarısı eksik olabilir"
+        out.append(_check(f"calendar_{market}", f"Bilanço takvimi ({market})", "ok" if ok else "warn", detail, market))
+    return out
 
 
 def learning_checks(model_meta: dict | None, exits_rep: dict | None, kap_days: int | None) -> list[dict]:
@@ -206,7 +226,7 @@ def archive_universe(scan: pd.DataFrame, day: str) -> None:
 def build(scan: pd.DataFrame, prices: pd.DataFrame, news: pd.DataFrame | None, score: dict, model_meta: dict | None,
           exits_rep: dict | None, kap_days: int | None, live: dict | None = None, young: dict | None = None) -> dict:
     today = date.today()
-    checks = (data_checks(scan, prices, today) + universe_checks(scan, today) + source_checks(news)
+    checks = (data_checks(scan, prices, today) + universe_checks(scan, today) + source_checks(news) + calendar_checks(events.load_status())
               + learning_checks(model_meta, exits_rep, kap_days) + worker_checks())
     dr = drift(score, exits_rep, live, young)
     for market, d in dr.items():
