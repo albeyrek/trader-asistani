@@ -1,6 +1,6 @@
 {
  "experiments": 40,
- "variants": 244,
+ "variants": 247,
  "items": [
   {
    "id": "2026-12-12-abd-hacimli-bosluk",
@@ -200,7 +200,7 @@
   {
    "id": "2026-12-26-guvene-gore-pozisyon",
    "title": "Güvene göre pozisyon (BIST): modelin güvendiği adayda pozisyon büyür, güvenmediğinde küçülür",
-   "variants": 1
+   "variants": 4
   }
  ]
 }
