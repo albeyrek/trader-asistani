@@ -1,0 +1,10 @@
+BIST model puanları: 7,007 aday, 2019-07-05 - 2026-06-19 [3 sn]
+BIST simdiki    yıllık % 56.76  düşüş % -30.8  oran 1.845  işlem 1225  ort.R 0.78 [13 sn]
+BIST kademe25   yıllık % 54.61  düşüş % -30.3  oran 1.802  işlem 1228  ort.R 0.78 [21 sn]
+BIST kademe50   yıllık % 56.04  düşüş % -30.4  oran 1.842  işlem 1225  ort.R 0.78 [30 sn]
+BIST alt_yarim  yıllık % 49.23  düşüş % -27.7  oran 1.778  işlem 1278  ort.R 0.75 [38 sn]
+BIST kademe25: iyileşti=False yılların_iyisi=0.38
+BIST kademe50: iyileşti=False yılların_iyisi=0.5
+BIST alt_yarim: iyileşti=False yılların_iyisi=0.12
+BIST KARAR: {'chosen': None, 'passed': []}
+Bitti (38 sn)

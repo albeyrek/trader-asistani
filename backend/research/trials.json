@@ -1,6 +1,6 @@
 {
- "experiments": 39,
- "variants": 243,
+ "experiments": 40,
+ "variants": 247,
  "items": [
   {
    "id": "2026-12-12-abd-hacimli-bosluk",
@@ -196,6 +196,11 @@
    "id": "2026-12-24-uyum",
    "title": "Uyarlanma: yakın geçmişten öğrenen model ve son aylarda çalışan yaklaşıma geçmek",
    "variants": 24
+  },
+  {
+   "id": "2026-12-26-guvene-gore-pozisyon",
+   "title": "Güvene göre pozisyon (BIST): modelin güvendiği adayda pozisyon büyür, güvenmediğinde küçülür",
+   "variants": 4
   }
  ]
 }
