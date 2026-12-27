@@ -7,6 +7,10 @@ Durumlar: ok (sorun yok), warn (dikkat), error (asistanın önerilerini etkileye
   - evren: taranan hisse sayısı son günlere göre düştü mü
   - haberler ve KAP: son günlerde gelen haber ve bildirim var mı
   - bilanço takvimi: tarihler geliyor mu (bilançosu yaklaşan hisse bunlarla elenir)
+  - şirket verileri: piyasa değeri geliyor mu (küçük şirket uyarısı buna bakar)
+  - listeler: son işlem günlerinin hepsinde asistan listesi yayınlandı mı
+  - atlanan adımlar: taramada hata verip geçilen yan adımlar (skips.py)
+  - TCMB faizi: para piyasası fonu karşılaştırmasındaki oran ne zaman doğrulandı
   - öğrenme: model ve çıkış kuralı raporu ne kadar eski
   - bulut bekçisi: gündem ve haber turları çalışıyor mu
   - sapma: asistanın canlı işlemleri, 10 yıllık testin beklentisinden istatistiksel olarak kötü mü
@@ -18,13 +22,17 @@ import numpy as np
 import pandas as pd
 import requests
 
-from . import events
+from . import events, rates, skips
 from .config import DATA_DIR, HTTP_HEADERS, WORKER_URL
 
 HISTORY_FILE = DATA_DIR / "health_history.json"  # günlük sayılar (evren boyutu karşılaştırması için)
 UNIVERSE_ARCHIVE = DATA_DIR / "universe_history.parquet"  # hayatta kalan yanlılığını ileride azaltmak için
 FRESH_OK, FRESH_ERR = 0.95, 0.80
 CALENDAR_MAX_AGE = 3  # gün: hafta sonu tarama yok
+KAP_MAX_AGE = 4       # gün
+RATE_MAX_AGE = 50     # gün: TCMB yaklaşık 6-8 haftada bir karar açıklar
+FUND_OK = 0.5         # hisselerin en az bu kadarında piyasa değeri olmalı
+LIST_SESSIONS = 3     # en son gün hariç bu kadar işlem gününün listesi aranır
 DRIFT_MIN_TRADES = 15
 DRIFT_ALARM_PCT, DRIFT_WATCH_PCT = 5, 20  # aynı yaştaki test portföylerinin yüzdeliği
 RANK = {"ok": 0, "warn": 1, "error": 2}
@@ -104,7 +112,48 @@ def calendar_checks(status: dict[str, dict], now: pd.Timestamp | None = None) ->
     return out
 
 
-def learning_checks(model_meta: dict | None, exits_rep: dict | None, kap_days: int | None) -> list[dict]:
+def coverage_checks(scan: pd.DataFrame) -> list[dict]:
+    if "market_cap" not in scan.columns:
+        return []
+    out = []
+    for market, g in scan.groupby("market"):
+        share = float(g["market_cap"].notna().mean())
+        ok = share >= FUND_OK
+        out.append(_check(f"fund_{market}", f"Şirket verileri ({market})", "ok" if ok else "warn",
+                          f"Hisselerin %{share * 100:.0f}'inde piyasa değeri var" + ("" if ok else "; küçük şirket uyarısı eksik olabilir"), market))
+    return out
+
+
+def list_checks(history: list[dict], prices: pd.DataFrame) -> list[dict]:
+    """Son işlem günlerinde liste yayınlandı mı? En son gün hariç: onun listesi bu dışa aktarmada kaydedilir."""
+    from .paper import MAIN_INDEX
+    out = []
+    for market in sorted({h["market"] for h in history}):
+        days = sorted(prices.loc[prices["yf_symbol"] == MAIN_INDEX[market], "date"].unique())[-LIST_SESSIONS - 1:-1]
+        have = {h["date"] for h in history if h["market"] == market}
+        gone = [pd.Timestamp(d).strftime("%d.%m") for d in days if pd.Timestamp(d).date().isoformat() not in have]
+        out.append(_check(f"lists_{market}", f"Günlük listeler ({market})", "warn" if gone else "ok",
+                          f"Liste yayınlanmayan işlem günü: {', '.join(gone)}" if gone else f"Son {len(days)} işlem gününün listesi tam", market))
+    return out
+
+
+def rate_check(today: date) -> dict:
+    age = (pd.Timestamp(today) - rates.checked_on()).days
+    return _check("tcmb", "TCMB faizi", "ok" if age <= RATE_MAX_AGE else "warn",
+                  f"Oran {max(age, 0)} gün önce doğrulandı" + ("" if age <= RATE_MAX_AGE else "; değiştiyse para piyasası fonu karşılaştırması eskidir"))
+
+
+def finish(hl: dict) -> dict:
+    """Dışa aktarmanın sonunda: atlanan adımlar eklenir, genel durum yeniden hesaplanır."""
+    names = skips.NOTES
+    c = _check("skipped", "Atlanan adımlar", "warn" if names else "ok",
+               f"Son taramada {len(names)} adım atlandı: {', '.join(names[:4])}{' ...' if len(names) > 4 else ''}" if names
+               else "Son taramada atlanan adım yok")
+    checks = [x for x in hl["checks"] if x["id"] != "skipped"] + [c]
+    return {**hl, "checks": checks, "overall": max((hl["overall"], c["status"]), key=lambda s: RANK[s])}
+
+
+def learning_checks(model_meta: dict | None, exits_rep: dict | None, kap: tuple[int, str] | None) -> list[dict]:
     now = pd.Timestamp.now(tz="UTC")
     out = []
     for cid, name, meta, key in (("model", "Öğrenen model", model_meta, "trained_at"),
@@ -122,10 +171,13 @@ def learning_checks(model_meta: dict | None, exits_rep: dict | None, kap_days: i
             used = pd.Timestamp(meta[key]).strftime("%d.%m.%Y")
             detail = f"Son deneme {age} gün önce: yeni model testi geçemedi, {used} tarihli model kullanılıyor"
         out.append(_check(cid, name, st, detail))
-    if kap_days is not None:
+    if kap is not None:
+        days, last = kap
         total = (date.today() - date(2016, 11, 1)).days
-        pct = min(100.0, kap_days / total * 100)
-        out.append(_check("kap_archive", "KAP arşivi", "ok", f"%{pct:.0f} tamamlandı ({kap_days} gün)"))
+        pct = min(100.0, days / total * 100)
+        age = (date.today() - date.fromisoformat(last)).days
+        out.append(_check("kap_archive", "KAP arşivi", "ok" if age <= KAP_MAX_AGE else "warn",
+                          f"%{pct:.0f} tamamlandı ({days} gün)" + ("" if age <= KAP_MAX_AGE else f"; {age} gündür yeni bildirim eklenmedi")))
     return out
 
 
@@ -224,10 +276,12 @@ def archive_universe(scan: pd.DataFrame, day: str) -> None:
 
 
 def build(scan: pd.DataFrame, prices: pd.DataFrame, news: pd.DataFrame | None, score: dict, model_meta: dict | None,
-          exits_rep: dict | None, kap_days: int | None, live: dict | None = None, young: dict | None = None) -> dict:
+          exits_rep: dict | None, kap: tuple[int, str] | None, live: dict | None = None, young: dict | None = None,
+          history: list[dict] | None = None) -> dict:
     today = date.today()
     checks = (data_checks(scan, prices, today) + universe_checks(scan, today) + source_checks(news) + calendar_checks(events.load_status())
-              + learning_checks(model_meta, exits_rep, kap_days) + worker_checks())
+              + coverage_checks(scan) + list_checks(history or [], prices) + [rate_check(today)]
+              + learning_checks(model_meta, exits_rep, kap) + worker_checks())
     dr = drift(score, exits_rep, live, young)
     for market, d in dr.items():
         status = {"alarm": "error", "watch": "warn"}.get(d["status"], "ok")
@@ -238,11 +292,13 @@ def build(scan: pd.DataFrame, prices: pd.DataFrame, news: pd.DataFrame | None, s
             "blocked_markets": blocked}
 
 
-def kap_archive_days() -> int | None:
+def kap_archive() -> tuple[int, str] | None:
+    """(arşivdeki gün sayısı, en son gün)"""
     from . import kap_history
     if not kap_history.HISTORY_FILE.exists():
         return None
-    return int(pd.read_parquet(kap_history.HISTORY_FILE, columns=["day"])["day"].nunique())
+    days = pd.read_parquet(kap_history.HISTORY_FILE, columns=["day"])["day"].dropna()
+    return (int(days.nunique()), str(days.max())) if len(days) else None
 
 
 def safe_build(*args) -> dict:

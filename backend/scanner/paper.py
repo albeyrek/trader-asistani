@@ -21,7 +21,7 @@ import math
 import numpy as np
 import pandas as pd
 
-from . import assistant_track
+from . import assistant_track, skips
 from .config import DATA_DIR, MAIN_INDEX
 
 LIVE_FILE = DATA_DIR / "paper_live.json"
@@ -82,7 +82,7 @@ def _sector_map() -> dict[str, str] | None:
         from . import research
         return research.sector_map()
     except Exception as exc:  # sektör bilgisi yoksa sektör sınırı uygulanmaz
-        print(f"  ! sektör eşlemesi: {exc!r}")
+        skips.note("sektör sınırı (sektör eşlemesi)", exc)
         return None
 
 

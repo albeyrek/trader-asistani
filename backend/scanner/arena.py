@@ -13,7 +13,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from . import bantlab, chochlab, paper, rates, toparlanmalab
+from . import bantlab, chochlab, paper, rates, skips, toparlanmalab
 from .config import DATA_DIR
 
 OUT_FILE = DATA_DIR / "arena.json"
@@ -110,7 +110,7 @@ def build(prices: pd.DataFrame, history: list[dict], yf_of: dict[str, str], choc
             table = rank(list(rows.values()))
             out["markets"][market] = {"rows": table, "leader": leader(table)}
         except Exception as exc:  # bir piyasanın hatası diğerini ve ana dışa aktarmayı durdurmasın
-            print(f"  ! arena {market}: {exc!r}")
+            skips.note(f"arena {market}", exc)
     return out
 
 

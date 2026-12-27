@@ -3,6 +3,7 @@
 - KAP: tüm BIST hisseleri için son D günün bildirimleri (tek kaynaktan toplu çekilir).
 - Google Haberler (BIST) ve Yahoo Finance (ABD): taramada en yüksek ve en düşük skorlu N'er hisse
   ile backend/watchlist.txt içindeki hisseler için (istek limitlerine takılmamak için).
+- Asistanın listesine girecek hisse bunların dışındaysa haberleri liste kurulurken ayrıca okunur (read_symbol).
 - Sonuç tarama tablosuna eklenir: haber skoru, risk bayrakları, öne çıkan haberler, uyarılar, genel risk.
 """
 import argparse
@@ -13,6 +14,7 @@ import time
 import numpy as np
 import pandas as pd
 
+from . import skips
 from .config import DATA_DIR, ROOT
 from .news_sources import REQUEST_PAUSE_SEC, fetch_google_news_tr, fetch_kap, fetch_yahoo_news
 from .scan import RESULTS_FILE
@@ -22,7 +24,9 @@ ITEMS_FILE = DATA_DIR / "news_items.parquet"
 SUMMARY_FILE = DATA_DIR / "news_summary.parquet"
 ARCHIVE_FILE = DATA_DIR / "news_archive.parquet"  # basın haberleri birikir (yayınlanmaz; ileride test için)
 ARCHIVE_COLUMNS = ["market", "symbol", "source", "published", "title", "sentiment", "seen"]
+CHECKED_FILE = DATA_DIR / "news_checked.json"  # son taramada basın haberleri gerçekten okunan hisseler ("PİYASA:KOD")
 WATCHLIST_FILE = ROOT / "watchlist.txt"
+FAILED_SHARE = 0.2      # hisselerin bu kadarından fazlasında haber okunamazsa sağlık ekranı uyarır
 
 HALF_LIFE_DAYS = 7      # haberin etkisi 7 günde yarıya iner
 SHRINK = 2.0            # az haberli hisselerde skoru sıfıra çeker (tek haber ±100 yapmasın)
@@ -58,19 +62,30 @@ def collect_items(scan: pd.DataFrame, top: int, days: int) -> pd.DataFrame:
 
     cands = select_candidates(scan, top)
     print(f"Haber başlıkları: {len(cands)} aday hisse...")
+    checked: list[str] = []
     for i, row in enumerate(cands.itertuples(), 1):
         try:
             if row.market == "BIST":
                 items += fetch_google_news_tr(row.symbol, days)
             else:
                 items += fetch_yahoo_news(row.symbol, row.yf_symbol)
+            checked.append(f"{row.market}:{row.symbol}")
         except Exception as exc:  # Bir hissenin haberleri gelmezse diğerleri devam etsin
             print(f"  ! {row.symbol}: {exc}")
         if i % 25 == 0:
             print(f"  {i}/{len(cands)}")
         time.sleep(REQUEST_PAUSE_SEC)
+    CHECKED_FILE.write_text(json.dumps(checked), encoding="utf-8")
+    if len(cands) - len(checked) > FAILED_SHARE * len(cands):
+        skips.note("basın haberleri", f"{len(cands)} hissenin {len(cands) - len(checked)} tanesinde okunamadı")
+    return _prepare(items, scan, days)
 
+
+def _prepare(items: list[dict], scan: pd.DataFrame, days: int) -> pd.DataFrame:
+    """Ham başlıklar -> son `days` günün tekil, şirketle ilgili ve sınıflandırılmış haberleri."""
     df = pd.DataFrame(items)
+    if df.empty:
+        return df
     df["published"] = pd.to_datetime(df["published"], utc=True)
     cutoff = pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=days)
     df = df[df["published"].isna() | (df["published"] >= cutoff)]
@@ -226,6 +241,40 @@ def archive(items: pd.DataFrame, now: pd.Timestamp | None = None) -> int:
     return len(out)
 
 
+def load_checked() -> set[str]:
+    try:
+        return set(json.loads(CHECKED_FILE.read_text(encoding="utf-8")))
+    except (OSError, json.JSONDecodeError):
+        return set()
+
+
+def read_symbol(r: pd.Series, days: int = 30) -> dict | None:
+    """Tek hissenin basın haberlerini şimdi okur. r: tarama satırı. Döner: satırın güncel haber sütunları; kaynağa ulaşılamazsa None."""
+    market, symbol = r["market"], r["symbol"]
+    try:
+        raw = fetch_google_news_tr(symbol, days) if market == "BIST" else fetch_yahoo_news(symbol, r["yf_symbol"])
+    except Exception as exc:
+        skips.note(f"{symbol} haberleri", exc)
+        return None
+    items = _prepare(raw, pd.DataFrame([{"market": market, "symbol": symbol, "name": r["name"]}]), days)
+    try:
+        if len(items):
+            archive(items)
+    except Exception as exc:
+        skips.note("haber arşivi", exc)
+    if ITEMS_FILE.exists():  # KAP bildirimleri taramada zaten toplandı
+        old = pd.read_parquet(ITEMS_FILE)
+        old = old[(old["market"] == market) & (old["symbol"] == symbol)]
+        items = pd.concat([x for x in (items, old) if len(x)], ignore_index=True) if len(items) or len(old) else items
+    out = {"news_score": None, "news_count": 0, "news_positive": 0, "news_negative": 0, "circuit_breakers": 0,
+           "news_risk": "Düşük", "risk_flags": "[]", "top_news": "[]"}
+    if len(items) and not items["routine"].astype(bool).all():
+        items = items.assign(routine=items["routine"].astype(bool)).sort_values("published", ascending=False)
+        out.update(summarize(items).iloc[0].drop(["market", "symbol"]).to_dict())
+    row = {**r.to_dict(), **out}
+    return {**out, "overall_risk": _overall_risk(row), "alerts": json.dumps(_alerts(row), ensure_ascii=False)}
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--top", type=int, default=30, help="Her piyasada en yüksek/en düşük N hisse için haber çek")
@@ -242,7 +291,7 @@ def main() -> None:
     try:
         print(f"Haber arşivi: {archive(items)} basın haberi")
     except Exception as exc:  # arşiv günlük taramayı durdurmasın
-        print(f"  ! haber arşivi yazılamadı: {exc}")
+        skips.note("haber arşivi", exc)
     summary = summarize(items)
     summary.to_parquet(SUMMARY_FILE, index=False)
     merged = merge_into_scan(summary)

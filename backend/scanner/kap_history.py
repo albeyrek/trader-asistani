@@ -94,8 +94,11 @@ def update(start: date, end: date, budget_min: float | None = None, pause: float
         else:
             if len(res) >= KAP_MAX_ROWS:
                 print(f"  ! {day}: {KAP_MAX_ROWS} kayıt sınırı, bazı bildirimler eksik olabilir", flush=True)
-            rows.extend({**r, "day": iso} for r in _rows(res))
-            if not res:  # boş gün de "yapıldı" sayılsın (tekrar sorgulanmasın)
+            found = _rows(res)
+            rows.extend({**r, "day": iso} for r in found)
+            # Şirket bildirimi olmayan gün de "yapıldı" sayılsın. Yalnızca genel duyuru içeren 222 hafta sonu günü sayılmadığı için her sabah
+            # yeniden soruluyor, iş 26 dakika sürüyor ve KAP istek sınırına takılıyordu.
+            if not found:
                 rows.append({"day": iso, "published": pd.NaT, "symbol": "", "subject": "", "summary": "",
                              "disclosure_index": -day.toordinal(), "disclosure_class": None, "category": None,
                              "is_late": False})

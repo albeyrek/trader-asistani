@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 import requests
 
-from . import events, levels, squeeze, views
+from . import events, levels, skips, squeeze, views
 from .config import HTTP_HEADERS, WORKER_URL
 from .sectors import agenda_sector
 from .patterns import PIVOT_K, Pivots
@@ -25,6 +25,7 @@ MIN_RS = 70               # göreli güç (1-99)
 MAX_RSI = 78              # daha yukarısı "kovalama"
 MAX_EXT_ATR = 3.0         # fiyat 20 günlük ortalamadan bu kadar ATR'den uzaksa giriş geç kalmış sayılır
 MIN_NEWS_SCORE = -15      # haber skoru (-100..100)
+NEWS_TRIES = 15           # piyasa başına en çok bu kadar adayın haberi liste kurulurken ayrıca okunur
 EARNINGS_BLACKOUT = 5     # bu kadar gün içinde bilanço varsa aday olmaz (sonucu yazı-tura)
 MIN_RR = 1.5              # ilk hedefe göre ödül/risk
 MIN_ATR_PCT = 1.0         # günlük ortalama oynaklık bundan azsa (ör. birleşme teklifi) aday olmaz
@@ -111,6 +112,16 @@ def _round(v: float) -> float:
     return round(float(v), 4 if v < 10 else 2)
 
 
+def news_passes(g: pd.DataFrame) -> pd.Series:
+    """Haber ve risk koruması: kötü haber akışı, ciddi risk haberi ya da uyarısı olan hisse aday olmaz."""
+    return (
+        (pd.to_numeric(g["news_score"], errors="coerce").fillna(0) >= MIN_NEWS_SCORE)
+        & (g["news_risk"] != "Yüksek")
+        & (g["overall_risk"] != "Yüksek")
+        & (g["alerts"].fillna("[]") == "[]")  # aşırı devre kesici, ciddi haber gibi uyarılar
+    )
+
+
 def prefilter(g: pd.DataFrame) -> pd.DataFrame:
     """Planı hesaplanacak hisseler (ucuz sütun kontrolleri)."""
     m = (
@@ -119,10 +130,7 @@ def prefilter(g: pd.DataFrame) -> pd.DataFrame:
         & (g["weekly_score"].fillna(1) > 0)
         & (g["rs_rating"].fillna(0) >= MIN_RS)
         & (g["rsi"] <= MAX_RSI)
-        & (g["news_score"].fillna(0) >= MIN_NEWS_SCORE)
-        & (g["news_risk"] != "Yüksek")
-        & (g["overall_risk"] != "Yüksek")
-        & (g["alerts"].fillna("[]") == "[]")  # aşırı devre kesici, ciddi haber gibi uyarılar
+        & news_passes(g)
         & (g["date"] == g["date"].max())       # son işlem gününün fiyatı olmayan (eksik veri, işlem durdurma) aday olmaz
     )
     return g[m]
@@ -198,6 +206,20 @@ def plan_at(d_full: pd.DataFrame, piv_full: Pivots, t: int) -> dict | None:
     }
 
 
+def _news_check(r: pd.Series, read: bool = True) -> dict:
+    """Haber maddesi. read=False: haber kaynağına ulaşılamadı ("haber yok" demek yanlış olur)."""
+    if not read:
+        return {"label": "Haberler", "ok": False, "text": "Haberler okunamadı; almadan önce kendiniz bakın"}
+    pos, neg = (int(v) if pd.notna(v) else 0 for v in (r.get("news_positive"), r.get("news_negative")))
+    ns = r.get("news_score")
+    ok = bool(ns is not None and pd.notna(ns) and ns > 5 and r.get("news_risk") == "Düşük")
+    return {"label": "Haberler", "ok": ok,
+            "text": (f"Haber akışı olumlu ({pos} olumlu, {neg} olumsuz)" if ok
+                     else f"Olumsuz başlıklar daha fazla ({pos} olumlu, {neg} olumsuz)" if neg > pos
+                     else f"Haber akışı nötr ya da karışık ({pos} olumlu, {neg} olumsuz)" if pos + neg
+                     else "Kayda değer haber yok")}
+
+
 def _checks(r: pd.Series, plan: dict, sector: dict | None, regime: dict, ev: dict | None) -> list[dict]:
     """Adayın lehine/aleyhine maddeler (uygulamada ✓ / ! olarak görünür)."""
     out = []
@@ -209,14 +231,7 @@ def _checks(r: pd.Series, plan: dict, sector: dict | None, regime: dict, ev: dic
     out.append({"label": "Göreli güç", "ok": rs >= 80,
                 "text": f"Hisselerin %{rs} kadarından güçlü" + (f"; 3 ayda endeksten {_pct(r['rs_3m'])} iyi"
                                                              if pd.notna(r.get("rs_3m")) and r["rs_3m"] > 0 else "")})
-    pos, neg = (int(v) if pd.notna(v) else 0 for v in (r.get("news_positive"), r.get("news_negative")))
-    ns = r.get("news_score")
-    news_ok = ns is not None and pd.notna(ns) and ns > 5 and r.get("news_risk") == "Düşük"
-    out.append({"label": "Haberler", "ok": news_ok,
-                "text": (f"Haber akışı olumlu ({pos} olumlu, {neg} olumsuz)" if news_ok
-                         else f"Olumsuz başlıklar daha fazla ({pos} olumlu, {neg} olumsuz)" if neg > pos
-                         else f"Haber akışı nötr ya da karışık ({pos} olumlu, {neg} olumsuz)" if pos + neg
-                         else "Kayda değer haber yok")})
+    out.append(_news_check(r))
     if sector:
         top = sector["rank"] <= max(3, sector["of"] // 3)
         out.append({"label": "Sektör", "ok": top,
@@ -346,10 +361,11 @@ def _stance(regime: dict, n: int, market: str, model_rejected: int = 0) -> str:
 
 
 def candidates(scan: pd.DataFrame, prices: pd.DataFrame, overview: dict, side: "views.SideData",
-               agenda: dict | None = None, health: dict | None = None) -> dict:
+               agenda: dict | None = None, health: dict | None = None, news_read: set[str] | None = None, read_news=None) -> dict:
     """Piyasa başına günün adayları. scan: SideData ile zenginleştirilmiş tarama. agenda: fetch_agenda() çıktısı.
     health: sistem sağlığı (health.build): veri sorunu olan piyasada aday verilmez; canlı sonuçlar testten belirgin
-    kötüyse (sapma alarmı) liste kısalır, pozisyon yarıya iner."""
+    kötüyse (sapma alarmı) liste kısalır, pozisyon yarıya iner. news_read / read_news: haberi okunmuş hisseler ve okunmamışı okuyan
+    işlev (news.read_symbol); verilmezse internete çıkılmaz."""
     from . import exits, learn  # bu modülü kullanıyorlar (döngüsel içe aktarma olmasın)
     from . import paper as paper_mod
     scorer = learn.Scorer(prices, scan)
@@ -476,9 +492,9 @@ def candidates(scan: pd.DataFrame, prices: pd.DataFrame, overview: dict, side: "
             else:
                 rows.sort(key=lambda c: -c["quality"])
             eligible = [c for c in rows if c["rs_rating"] >= min_rs]
-        picked = eligible[:limit]
+        picked, news_rejected = pick(eligible, limit, {r["symbol"]: r for _, r in pre.iterrows()}, news_read or set(), read_news)
         # Yakın takip: planı olan ama bugün seçilmeyenler (zayıf piyasada göreli gücü yetmeyenler ya da sıra dışı kalanlar)
-        radar = [c for c in rows if c not in picked][:RADAR_N]
+        radar = [c for c in rows if c not in picked and c["symbol"] not in news_rejected][:RADAR_N]
         for c in picked:
             c["commentary"] = commentary(c, regime)
         backtest = _backtest_summary(market)
@@ -511,10 +527,34 @@ def candidates(scan: pd.DataFrame, prices: pd.DataFrame, overview: dict, side: "
             "ranking": "champion" if by_champion else "rules",
             "champion": champion if by_champion else None,
             "screened": int(len(g)), "passed_filter": int(len(pre)), "with_plan": len(rows),
+            "news_rejected": news_rejected,
             "candidates": picked,
             "radar": [{k: c[k] for k in RADAR_FIELDS} for c in radar],
         }
     return out
+
+
+def pick(eligible: list[dict], limit: int, rows: dict[str, pd.Series], news_read: set[str], read_news) -> tuple[list[dict], list[str]]:
+    """Sıradaki adaylardan listeyi kurar. Haberi taramada okunmamış adayınki şimdi okunur (ABD'de tarama yalnızca en yüksek ve en düşük
+    skorluların haberini toplar; Aralık 2026'da süzgeçten geçen 804 hissenin 32'si okunmuştu); kötü haberli olan elenir, sıradaki gelir."""
+    picked, rejected, tries = [], [], 0
+    for c in eligible:
+        if len(picked) >= limit:
+            break
+        r = rows.get(c["symbol"])
+        if read_news and r is not None and f"{c['market']}:{c['symbol']}" not in news_read:
+            tries += 1
+            fresh = read_news(r) if tries <= NEWS_TRIES else None
+            if fresh is not None:
+                r = pd.Series({**r.to_dict(), **fresh})
+                if not bool(news_passes(pd.DataFrame([r])).iloc[0]):
+                    print(f"  {c['symbol']} haber nedeniyle elendi: {r['news_risk']} risk, skor {r['news_score']}, {r['alerts']}")
+                    rejected.append(c["symbol"])
+                    continue
+                c["news"] = _top_news(r)
+            c["checks"] = [_news_check(r, fresh is not None) if x["label"] == "Haberler" else x for x in c["checks"]]
+        picked.append(c)
+    return picked, rejected
 
 
 def last_band(daily: pd.DataFrame) -> dict | None:
@@ -525,9 +565,11 @@ def last_band(daily: pd.DataFrame) -> dict | None:
 
 def build(scan: pd.DataFrame, prices: pd.DataFrame, overview: dict, side: "views.SideData",
           generated_at: pd.Timestamp, health: dict | None = None) -> dict:
-    from . import assistant_track
+    from . import assistant_track, news
     agenda = fetch_agenda()
-    markets = candidates(scan, prices, overview, side, agenda, health)
+    if agenda is None:
+        skips.note("gündem ve politik risk", "bulut bekçisine ulaşılamadı")
+    markets = candidates(scan, prices, overview, side, agenda, health, news.load_checked(), news.read_symbol)
     # Süren planlar: önceki günlerin listesinde olup planı hâlâ açık ya da giriş bekleyen hisse bugün yeniden çıktıysa
     # "devam eden plan, yeniden alma" diye işaretlenir (aynı hisseye farkında olmadan pozisyon büyütülmesin)
     try:
@@ -542,7 +584,7 @@ def build(scan: pd.DataFrame, prices: pd.DataFrame, overview: dict, side: "views
                                        f"{'açık (girildi)' if a['status'] == 'open' else 'giriş bekliyor'}; yeni alım "
                                        "değil, yeniden almayın. " + c.get("commentary", ""))
     except Exception as exc:  # işaretleme yapılamazsa liste yine yayınlanır
-        print(f"  ! süren planlar: {exc!r}")
+        skips.note("süren planlar", exc)
     # Sürüm: bulut bekçisi yeni liste geldiğini buradan anlar (yapay zekâ yorumu ve bildirim için)
     version = "|".join(f"{m}:{v['date']}:" + ",".join(c["symbol"] for c in v["candidates"])
                        for m, v in sorted(markets.items()))

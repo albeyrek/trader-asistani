@@ -31,7 +31,7 @@ from pathlib import Path
 import pandas as pd
 
 from . import market as market_view  # "market" döngü değişkeni olarak da kullanılıyor
-from . import assistant, assistant_track, changelog, exits, health, learn, paper, research, scorecard, us_strategy, views
+from . import assistant, assistant_track, changelog, exits, health, learn, paper, research, scorecard, skips, us_strategy, views
 from .config import DATA_DIR, ROOT
 from .news import HIGH_SEVERITY, ITEMS_FILE, SOFT_CATEGORIES, _name_token
 from .prices import load_prices, to_weekly
@@ -90,7 +90,7 @@ def export(out: Path) -> None:
         choch_raw = radar.all_signals(all_prices)
         scan = radar.scan_columns(choch_raw, scan, all_prices)
     except Exception as exc:  # deneysel alanlar ana dışa aktarmayı durdurmasın
-        print(f"  ! dönüş alanları: {exc!r}")
+        skips.note("dönüş alanları", exc)
     news = pd.read_parquet(ITEMS_FILE) if ITEMS_FILE.exists() else None
     updated = pd.Timestamp(RESULTS_FILE.stat().st_mtime, unit="s", tz="UTC")
 
@@ -141,12 +141,12 @@ def export(out: Path) -> None:
     try:
         paper_now = paper.live(assistant_track.load_history(), all_prices, yf_map)
     except Exception as exc:  # hesaplanamazsa asistan frensiz devam eder
-        print(f"  ! sanal portföy: {exc!r}")
+        skips.note("sanal portföy", exc)
         paper_now = {}
     bt = json.loads(paper.BACKTEST_FILE.read_text(encoding="utf-8")).get("markets", {}) if paper.BACKTEST_FILE.exists() else {}
-    hl = health.safe_build(scan, all_prices, news, prev_score, model_meta, exits_rep, health.kap_archive_days(),
+    hl = health.safe_build(scan, all_prices, news, prev_score, model_meta, exits_rep, health.kap_archive(),
                            {m: {"days": paper.age_days(r, all_prices), "return_pct": r["return_pct"]} for m, r in paper_now.items()},
-                           {m: r.get("young") for m, r in bt.items()})
+                           {m: r.get("young") for m, r in bt.items()}, assistant_track.load_history())
     hl["paper_dd"] = {m: paper.drawdown_now(r) for m, r in paper_now.items()}
     _write(data / "health.json", hl)
     health.archive_universe(raw_scan, str(scan["date"].max()))
@@ -190,19 +190,19 @@ def export(out: Path) -> None:
                        if us_rep and k in us_rep["strategies"]},
         })
     except Exception as exc:  # araştırma çıktısı ana dışa aktarmayı durdurmasın
-        print(f"  ! ABD strateji çıktısı: {exc!r}")
+        skips.note("ABD strateji çıktısı", exc)
     # Deneysel listeler (asıl adaylardan ayrı): dönüş radarı (CHoCH) ve BIST uzun vade (scanner/radar.py)
     try:
         from . import radar
         _write(data / "radar.json", radar.build(all_prices, scan, choch_raw))
     except Exception as exc:  # deneysel çıktı ana dışa aktarmayı durdurmasın
-        print(f"  ! deneysel listeler: {exc!r}")
+        skips.note("deneysel listeler", exc)
     # Canlı arena: dondurulmuş yaklaşımların gerçek piyasada sanal yarışı (scanner/arena.py)
     try:
         from . import arena
         _write(data / "arena.json", arena.build(all_prices, a_hist, yf_of, choch_raw))
     except Exception as exc:
-        print(f"  ! arena: {exc!r}")
+        skips.note("arena", exc)
     # Çıkış kuralları karşılaştırması (haftalık öğrenmede güncellenir: scanner/exits.py)
     if exits_rep:
         rep = exits_rep
@@ -227,6 +227,8 @@ def export(out: Path) -> None:
     _write(data / "scorecard.json", scorecard.evaluate(history, all_prices, scan))
     # Gün içi fiyat alarmları için seviyeler: "PİYASA:KOD" -> [yahoo kodu, son kapanış, destek, direnç, stop]
     _write(data / "levels.json", views.levels_map(scan))
+    # Atlanan adımlar ancak şimdi belli: sağlık dosyası son haliyle yeniden yazılır
+    _write(data / "health.json", health.finish(hl))
     # GitHub Pages'in Jekyll işlemesini kapat (alt çizgili dosyalar vb. sorun çıkarmasın)
     (out / ".nojekyll").write_text("", encoding="utf-8")
     index = out / "index.html"
