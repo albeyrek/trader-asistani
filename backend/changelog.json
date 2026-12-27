@@ -112,5 +112,7 @@
   {"date": "2026-12-27", "kind": "rule", "title": "Adayın haberi listeye girmeden okunuyor",
    "detail": "Kötü haberli hisseyi eleyen kural vardı, ama ABD'de haber yalnızca en yüksek ve en düşük skorlu 30'ar hisse için toplanıyordu: süzgeçten geçen 804 hissenin 32'si okunmuştu, kartta da okunmadığı hâlde \"kayda değer haber yok\" yazıyordu. Artık listeye girecek her hissenin haberi o anda okunuyor; ciddi risk haberi olan elenip sıradaki geliyor."},
   {"date": "2026-12-27", "kind": "data", "title": "Sistem denetimi",
-   "detail": "Sağlık ekranı artık atlanan adımları, liste yayınlanmayan günleri, eksik şirket verisini ve TCMB faizinin en son ne zaman doğrulandığını da gösteriyor. ABD hisselerinde piyasa değeri, F/K ve PD/DD geri geldi. Tamamlanmış KAP arşivi her sabah 26 dakika boşuna sorgulanmıyor."}
+   "detail": "Sağlık ekranı artık atlanan adımları, liste yayınlanmayan günleri, eksik şirket verisini ve TCMB faizinin en son ne zaman doğrulandığını da gösteriyor. ABD hisselerinde piyasa değeri, F/K ve PD/DD geri geldi. Tamamlanmış KAP arşivi her sabah 26 dakika boşuna sorgulanmıyor."},
+  {"date": "2026-12-27", "kind": "rule", "title": "ABD yönetici alımları denendi: geçmedi",
+   "detail": "SEC'in 2017'den beri 113.899 yönetici alımı bildirimiyle sınandı. Yöneticisi hisse almış adayı öne almak düşüşü azalttı (%-42 yerine %-30) ve sahte işaretten iyi çıktı, ama yıllık kazancı yalnızca 1,8 puan (şart 3) ve S&P 500'ü hiç geçemedi. Öneri kuralları değişmedi."}
 ]

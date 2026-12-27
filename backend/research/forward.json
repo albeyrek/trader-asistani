@@ -58,6 +58,21 @@
    "note": "Bant dibi BIST testinde şartı geçti (+0,43R) ama testten sonra (13 Haziran - 30 Ekim 2026) 71 işlemde -0,46R; bu yüzden yalnızca arenada",
    "review_on": "2027-03-31",
    "live_source": "arena.json"
+  },
+  {
+   "id": "abd-yonetici-al60",
+   "title": "ABD: son 60 günde yöneticisi alım yapmış adaylar (yalnızca yeni veriyle)",
+   "adopted": null,
+   "market": "US",
+   "status": "izleme",
+   "review_on": "2027-08-16",
+   "promote_if": "Yalnızca 30 Ekim 2026'dan sonraki adaylarla: en az 40 sonuçlanan alımlı işlem, ort. R >= +0,15, alımsız adaylardan ve gün içinde karıştırılmış işaretten yüksek. O zaman 20 tekrarlı test yeni verinin tamamıyla yinelenir; o da geçerse canlı için ayrı onay istenir",
+   "drop_if": "Şart sağlanmazsa fikir kapatılır",
+   "note": "27 Aralık 2026 testinde komşu seçenekti (+4,1 puan, 17/20); sonuçtan sonra fark edildiği için kanıt sayılmaz. SEC verisi üç ayda bir yayınlanır; indirmek için kullanıcının SEC_CONTACT adresi gerekir",
+   "test": {
+    "source": "research/reports/2026-12-27-yonetici-alimlari.md",
+    "passed_acceptance": false
+   }
   }
  ]
 }
