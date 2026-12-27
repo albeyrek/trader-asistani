@@ -108,5 +108,9 @@
   {"date": "2026-12-24", "kind": "rule", "title": "Uyarlanma denendi: geçmedi",
    "detail": "Eski yılları unutan model ve son aylarda en iyi giden yaklaşıma geçmek, düşüş dönemi dahil sınandı. İkisi de iki piyasada sonucu kötüleştirdi: BIST'te en iyi gidene geçmek yılda yaklaşık 20 puan kaybettiriyor. Öneri kuralları değişmedi."},
   {"date": "2026-12-26", "kind": "data", "title": "ABD bilanço tarihleri geri geldi",
-   "detail": "Nasdaq takvimi en geç 21 Aralık'tan beri cevap vermiyordu; ABD hisselerinde bilanço tarihi görünmüyor, bilançosu yaklaşan hisse listeden çıkarılamıyordu (o günlerde listeye böyle bir hisse girmemiş). Artık yedek olarak Yahoo'nun takvimi kullanılıyor, o da gelmezse son bilinen tarihler korunuyor. Takvim boşalırsa sistem sağlığı ekranı uyarıyor."}
+   "detail": "Nasdaq takvimi en geç 21 Aralık'tan beri cevap vermiyordu; ABD hisselerinde bilanço tarihi görünmüyor, bilançosu yaklaşan hisse listeden çıkarılamıyordu (o günlerde listeye böyle bir hisse girmemiş). Artık yedek olarak Yahoo'nun takvimi kullanılıyor, o da gelmezse son bilinen tarihler korunuyor. Takvim boşalırsa sistem sağlığı ekranı uyarıyor."},
+  {"date": "2026-12-27", "kind": "rule", "title": "Adayın haberi listeye girmeden okunuyor",
+   "detail": "Kötü haberli hisseyi eleyen kural vardı, ama ABD'de haber yalnızca en yüksek ve en düşük skorlu 30'ar hisse için toplanıyordu: süzgeçten geçen 804 hissenin 32'si okunmuştu, kartta da okunmadığı hâlde \"kayda değer haber yok\" yazıyordu. Artık listeye girecek her hissenin haberi o anda okunuyor; ciddi risk haberi olan elenip sıradaki geliyor."},
+  {"date": "2026-12-27", "kind": "data", "title": "Sistem denetimi",
+   "detail": "Sağlık ekranı artık atlanan adımları, liste yayınlanmayan günleri, eksik şirket verisini ve TCMB faizinin en son ne zaman doğrulandığını da gösteriyor. ABD hisselerinde piyasa değeri, F/K ve PD/DD geri geldi. Tamamlanmış KAP arşivi her sabah 26 dakika boşuna sorgulanmıyor."}
 ]
