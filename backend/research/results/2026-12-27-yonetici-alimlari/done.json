@@ -1,0 +1,12 @@
+{
+ "id": "2026-12-27-yonetici-alimlari",
+ "request": "2026-12-27-yonetici-alimlari.json",
+ "status": "ok",
+ "exit_code": 0,
+ "where": "kullanıcının bilgisayarı (SEC verisi depoya konmadı); fiyatlar 30 Ekim 2026'ya, SEC 30 Eylül 2026'ya kadar",
+ "files": [
+  "yoneticilab_test.json"
+ ],
+ "finished_at": "2026-12-27T13:24:01.770321+00:00",
+ "minutes": 17.5
+}

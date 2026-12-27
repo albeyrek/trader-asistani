@@ -123,6 +123,5 @@ Yol haritasındaki `planned` maddeler, bu sırayla (geçen ya da bırakılan mad
 5. Kur ve faiz ortamı (BIST: dolar/TL değişimi rejime ya da süzgece; faiz verisi ücretsiz ve anahtarsız değilse yalnızca kur)
 6. Olasılık kalibrasyonu
 7. Güvene göre pozisyon (şampiyon model yoksa atla)
-8. ABD: yönetici alımları (kullanıcı 27 Aralık 2026'da onayladı; kod ve şart hazır: scanner.insiders, scanner.yoneticilab. SEC_CONTACT adresini
-   kullanıcı tanımlayana kadar bekler; adres koda, isteğe ya da rapora yazılmaz)
+8. ABD: yönetici alımları – denendi, geçmedi (27 Aralık 2026). 60 günlük komşu yalnızca yeni veriyle, 16 Ağustos 2027'de (forward.json)
 9. Sohbet kuralları açıklasın (deney değil; worker/src/chat.ts'te bağlama kural açıklamaları, PR ile)
