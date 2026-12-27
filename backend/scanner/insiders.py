@@ -13,14 +13,15 @@ import os
 import sys
 import time
 import zipfile
-from datetime import date
+from datetime import date, timedelta
 
 import pandas as pd
 import requests
 
 from .config import DATA_DIR
 
-URL = "https://www.sec.gov/files/structureddata/data/insider-transactions-data-sets/{y}q{q}_form345.zip"
+# SEC 2026'nın 2. çeyreğinden itibaren dosyaları başka klasöre koyuyor; ikisine de bakılır
+URLS = [f"https://www.sec.gov/files/{d}/data/insider-transactions-data-sets/{{y}}q{{q}}_form345.zip" for d in ("structureddata", "datastandardsinnovation")]
 ZIP_DIR, OUT_FILE = DATA_DIR / "sec", DATA_DIR / "sec_insiders.parquet"
 PAUSE_SEC = 1.0  # SEC saniyede en çok 10 istek ister; burada saniyede en çok 1
 TABLES = {
@@ -50,14 +51,16 @@ def download(y: int, q: int, headers: dict) -> bytes | None:
     f = ZIP_DIR / f"{y}q{q}.zip"
     if f.exists():
         return f.read_bytes()
-    r = requests.get(URL.format(y=y, q=q), headers=headers, timeout=120)
-    if r.status_code == 404:  # henüz yayınlanmamış dönem
-        return None
-    r.raise_for_status()
-    ZIP_DIR.mkdir(parents=True, exist_ok=True)
-    f.write_bytes(r.content)
-    time.sleep(PAUSE_SEC)
-    return r.content
+    for url in URLS:
+        r = requests.get(url.format(y=y, q=q), headers=headers, timeout=120)
+        time.sleep(PAUSE_SEC)
+        if r.status_code == 404:
+            continue
+        r.raise_for_status()
+        ZIP_DIR.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(r.content)
+        return r.content
+    return None  # henüz yayınlanmamış dönem
 
 
 def yf_symbol(s: str) -> str:
@@ -103,6 +106,8 @@ def main() -> None:
         for q in range(1, 5):
             raw = download(y, q, headers)
             if raw is None:
+                if date(y, 3 * q, 28) < date.today() - timedelta(days=60):  # çoktan yayınlanmış olmalıydı: eksik veriyle devam etme
+                    raise SystemExit(f"{y}q{q} bulunamadı: SEC klasörü yine değişmiş olabilir")
                 print(f"{y}q{q}: yayınlanmamış")
                 continue
             parts.append(parse(raw))

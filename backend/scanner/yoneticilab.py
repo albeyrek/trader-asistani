@@ -1,6 +1,8 @@
 """ABD: yöneticisi kendi parasıyla hisse almış adayı öne almak işe yarıyor mu?
 
-python -m scanner.yoneticilab        (önce scanner.insiders verisi gerekir)
+python -m scanner.yoneticilab                 (önce scanner.insiders verisi gerekir)
+python -m scanner.yoneticilab 0 1 2 3 4 5     (yalnızca bu tekrarlar; parçalar aynı anda çalışabilir)
+python -m scanner.yoneticilab birlestir       (parçalardan karar)
 
 Bu dosya SEC verisi hiç indirilmeden, 27 Aralık 2026'da yazıldı; seçenekler ve şart sonuçtan sonra değiştirilmez.
 Neden? Bugüne kadarki 40 deney aynı fiyat verisini farklı biçimde kullandı. Bu, fiyatta olmayan ayrı bir bilgidir. BIST'te benzeri (KAP yönetici pay
@@ -21,6 +23,7 @@ bu yüzden sınırda bir geçiş yeterli kanıt sayılmaz. Borsa kodu değişen 
 """
 import json
 import os
+import sys
 import time
 from pathlib import Path
 
@@ -70,7 +73,27 @@ def shuffle_within_day(hit: np.ndarray, dates: pd.Series, seed: int) -> np.ndarr
     return out
 
 
+def finish(pairs: dict[int, dict], n_picks: int) -> None:
+    if sorted(pairs) != list(range(REPEATS + 1)):
+        raise SystemExit(f"eksik tekrar var, karar verilmez: {sorted(pairs)}")
+    rows = [pairs[i] for i in range(REPEATS + 1)]
+    out = {"generated_at": pd.Timestamp.now(tz="UTC").isoformat(), "variants": rows[0], "repeats": rows[1:], "decision": decide(rows[1:], n_picks)}
+    print("KARAR:", json.dumps(out["decision"], ensure_ascii=False))
+    OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    OUT_FILE.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
+    if os.environ.get("ANALYST_OUT"):
+        (Path(os.environ["ANALYST_OUT"]) / OUT_FILE.name).write_text(OUT_FILE.read_text(encoding="utf-8"), encoding="utf-8")
+
+
+def merge() -> None:
+    parts = [json.loads(f.read_text(encoding="utf-8")) for f in OUT_FILE.parent.glob("yoneticilab_parca_*.json")]
+    finish({int(k): v for p in parts for k, v in p["pairs"].items()}, max(p["picks"] for p in parts))
+
+
 def main() -> None:
+    if sys.argv[1:] == ["birlestir"]:
+        return merge()
+    seeds = [int(a) for a in sys.argv[1:]] or list(range(REPEATS + 1))
     t0 = time.time()
     buys, prices = pd.read_parquet(insiders.OUT_FILE), hist.load_long()
     fast_paper(prices)
@@ -78,8 +101,8 @@ def main() -> None:
     sq.cache = featlab.per_symbol(prices[~prices["yf_symbol"].str.endswith(".IS")], squeeze.feats, squeeze.FEATS)
     first, kw = pd.Timestamp(paper.BACKTEST_START), paper._sim_kwargs("US", paper._sector_map())
     flags: dict[str, pd.Series] = {}
-    pairs, n_picks = [], 0
-    for seed in range(REPEATS + 1):
+    pairs, n_picks = {}, 0
+    for seed in seeds:
         pair = {}
         for arm in ("canli", *WINDOWS, "sahte"):
             info = {}
@@ -104,15 +127,13 @@ def main() -> None:
                 n_picks = sum((s, d) in info["hit"] for s, d in zip(sig["yf"], sig["date"]))
             res = paper.simulate(sig, prices, "US", start=info["start"].date().isoformat(), **kw)
             pair[arm] = {**summary(res), "index_cagr": res["index_cagr_pct"], "index_max_dd": res["index_max_dd_pct"]}
-        pairs.append(pair)
+        pairs[seed] = pair
         print(f"tekrar {seed:2}: " + "  ".join(f"{k} %{r['cagr']:.2f} / %{r['max_dd']:.1f}" for k, r in pair.items())
               + f"  endeks %{pair['canli']['index_cagr']:.1f}  [{time.time() - t0:.0f} sn]", flush=True)
-    out = {"generated_at": pd.Timestamp.now(tz="UTC").isoformat(), "variants": pairs[0], "repeats": pairs[1:], "decision": decide(pairs[1:], n_picks)}
-    print("KARAR:", json.dumps(out["decision"], ensure_ascii=False))
+    if len(seeds) == REPEATS + 1:
+        return finish(pairs, n_picks)
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    OUT_FILE.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
-    if os.environ.get("ANALYST_OUT"):
-        (Path(os.environ["ANALYST_OUT"]) / OUT_FILE.name).write_text(OUT_FILE.read_text(encoding="utf-8"), encoding="utf-8")
+    (OUT_FILE.parent / f"yoneticilab_parca_{seeds[0]}.json").write_text(json.dumps({"pairs": pairs, "picks": n_picks}, default=float), encoding="utf-8")
 
 
 if __name__ == "__main__":

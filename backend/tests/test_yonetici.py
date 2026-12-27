@@ -71,3 +71,27 @@ def test_kontrol_isareti_gun_icinde_karisir():
     hit = np.array([True] * 5 + [False] * 45 + [True] * 20 + [False] * 30)
     out = yoneticilab.shuffle_within_day(hit, dates, 1)
     assert out[:50].sum() == 5 and out[50:].sum() == 20 and (out != hit).any()
+
+
+def test_eksik_tekrarla_karar_verilmez():
+    with pytest.raises(SystemExit):
+        yoneticilab.finish({0: {}, 1: {}}, 400)
+
+
+def test_yeni_klasordeki_dosya_bulunur_eksik_donem_durdurur(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    monkeypatch.setattr(insiders, "ZIP_DIR", tmp_path)
+    monkeypatch.setattr(insiders, "PAUSE_SEC", 0)
+    asked = []
+
+    def get(url, **_):
+        asked.append(url)
+        return SimpleNamespace(status_code=200 if "datastandards" in url else 404, content=b"zip", raise_for_status=lambda: None)
+
+    monkeypatch.setattr(insiders.requests, "get", get)
+    assert insiders.download(2026, 2, {}) == b"zip" and len(asked) == 2
+    monkeypatch.setattr(insiders, "download", lambda *a: None)
+    monkeypatch.setattr(insiders, "contact", lambda: "x@y")
+    monkeypatch.setattr(insiders.sys, "argv", ["insiders", "2020", "2020"])
+    with pytest.raises(SystemExit, match="2020q1"):
+        insiders.main()
