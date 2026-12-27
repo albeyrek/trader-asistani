@@ -16,7 +16,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from . import bistuzunlab, chochlab
+from . import bistuzunlab, chochlab, skips
 from . import us_strategy as us
 from .config import DATA_DIR
 
@@ -139,11 +139,11 @@ def build(prices: pd.DataFrame, scan: pd.DataFrame, raw: pd.DataFrame | None = N
         try:
             out["reversal"][market] = reversal(prices, scan, market, raw)
         except Exception as exc:  # bir piyasanın hatası diğerini ve ana dışa aktarmayı durdurmasın
-            print(f"  ! dönüş radarı {market}: {exc!r}")
+            skips.note(f"dönüş radarı {market}", exc)
     try:
         out["bist_longterm"] = bist_longterm(prices, scan)
     except Exception as exc:
-        print(f"  ! BIST uzun vade: {exc!r}")
+        skips.note("BIST uzun vade", exc)
     return out
 
 

@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 import requests
 
-from . import assistant, assistant_track
+from . import assistant, assistant_track, skips
 from .config import DATA_DIR, HTTP_HEADERS, INDEX_SYMBOLS, MAIN_INDEX
 from . import history
 from .prices import load_prices, to_weekly
@@ -768,7 +768,7 @@ class Scorer:
                 try:
                     self.sector[m] = research.live_sector_features(prices, scan, m)
                 except Exception as exc:  # sektör özellikleri hesaplanamazsa şampiyon o gün kullanılmaz
-                    print(f"  ! {m} sektör özellikleri: {exc!r}")
+                    skips.note(f"{m} model sıralaması (sektör özellikleri)", exc)
                     self.champions.pop(m, None)
                     break
 

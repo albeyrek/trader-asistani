@@ -26,6 +26,7 @@ def test_alinamayan_piyasanin_onceki_kayitlari_korunur(tmp_path, monkeypatch):
         raise TimeoutError("Nasdaq")
 
     monkeypatch.setattr(fundamentals, "us", boom)
+    monkeypatch.setattr(fundamentals, "us_yahoo", boom)
     out = fundamentals.build()
     assert out["BIST:AAA"]["pe"] == 6 and "BIST:BBB" in out  # BIST yenilendi
     assert out["US:MSFT"]["sector"] == "Technology"  # ABD alınamadı: eski kayıt silinmedi
@@ -64,3 +65,17 @@ def test_usable_bos_ve_sabit_sutunu_eler_ve_gbm_cokmez():
     assert f == ["a", "b"]
     m = research._gbr().fit(x[f], y)  # tüm sütunlarla sklearn'in yeni sürümünde "window shape" hatası verirdi
     assert len(m.predict(x[f])) == n
+
+
+def test_nasdaq_susunca_yahoo_buyukluk_verir_sektor_korunur(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch, {"US:MSFT": {"sector": "Technology", "market_cap": None}}, None)
+
+    def boom():
+        raise TimeoutError("Nasdaq")
+
+    monkeypatch.setattr(fundamentals, "bist", lambda: {"BIST:AAA": {"pe": 6}})
+    monkeypatch.setattr(fundamentals, "us", boom)
+    monkeypatch.setattr(fundamentals, "us_yahoo", lambda: {"US:MSFT": {"market_cap": 3.4e6, "pe": 24.0}, "US:KUCUK": {"market_cap": 120.0}})
+    out = fundamentals.build()
+    assert out["US:MSFT"] == {"sector": "Technology", "market_cap": 3.4e6, "pe": 24.0}
+    assert any("Küçük ölçekli" in x for x in fundamentals.flags(out["US:KUCUK"], "US"))

@@ -1,7 +1,8 @@
 """Temel veriler: python -m scanner.fundamentals
 
 - BIST: İş Yatırım "Temel Değerler ve Oranlar" (F/K, FD/FAVÖK, FD/Satışlar, PD/DD, piyasa değeri, halka açıklık)
-- ABD: Nasdaq hisse tarayıcısı (sektör, endüstri, piyasa değeri, ülke). Ücretsiz güvenilir F/K kaynağı yok.
+- ABD: Nasdaq hisse tarayıcısı (sektör, endüstri, piyasa değeri, ülke); cevap vermezse Yahoo hisse tarayıcısı (piyasa değeri, F/K, PD/DD;
+  hesap ya da anahtar gerekmez, sektör vermez: sektör önceki kayıttan ya da depodaki listeden gelir).
 
 Çıktı data/fundamentals.json: { "PİYASA:KOD": {...} }
 """
@@ -14,6 +15,7 @@ from pathlib import Path
 import pandas as pd
 import requests
 
+from . import skips
 from .config import DATA_DIR, HTTP_HEADERS
 from .universe import BIST_URL
 
@@ -22,6 +24,10 @@ SEED_FILE = Path(__file__).resolve().parent / "seed" / "us_sectors.json"  # depo
 NASDAQ_SCREENER = "https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=10000&download=true"
 NASDAQ_HEADERS = {"Accept": "application/json",
                   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/141.0 Safari/537.36"}
+
+YAHOO_PAGE, YAHOO_MAX_PAGES, YAHOO_MIN = 250, 40, 1000   # YAHOO_MIN'den az hisse gelirse cevap eksik sayılır
+YAHOO_EXCHANGES = ["NMS", "NYQ", "NGM", "NCM", "ASE"]     # Nasdaq (üç kademe), NYSE, NYSE American
+KEEP = ("sector", "industry", "country")                  # yeni kaynak vermezse önceki kayıttan taşınır
 
 # Basit risk eşikleri (tek başına al/sat gerekçesi değildir; sadece dikkat çeker)
 HIGH_PE = 50
@@ -57,7 +63,7 @@ def bist() -> dict[str, dict]:
 
 
 def us() -> dict[str, dict]:
-    rows = requests.get(NASDAQ_SCREENER, headers=NASDAQ_HEADERS, timeout=60).json()["data"]["rows"]
+    rows = requests.get(NASDAQ_SCREENER, headers=NASDAQ_HEADERS, timeout=30).json()["data"]["rows"]
     out = {}
     for x in rows:
         sym = (x.get("symbol") or "").strip().replace("/", ".")
@@ -69,6 +75,35 @@ def us() -> dict[str, dict]:
             "country": (x.get("country") or "").strip() or None,
         }
     return out
+
+
+def us_yahoo() -> dict[str, dict]:
+    import yfinance as yf
+    q = yf.EquityQuery("and", [yf.EquityQuery("eq", ["region", "us"]), yf.EquityQuery("is-in", ["exchange", *YAHOO_EXCHANGES]),
+                               yf.EquityQuery("gte", ["intradaymarketcap", 1])])
+    out: dict[str, dict] = {}
+    for page in range(YAHOO_MAX_PAGES):
+        rows = yf.screen(q, size=YAHOO_PAGE, offset=page * YAHOO_PAGE, sortField="intradaymarketcap", sortAsc=False).get("quotes") or []
+        for x in rows:
+            cap = _num(x.get("marketCap"))
+            if x.get("symbol") and x.get("quoteType") == "EQUITY":
+                out[f"US:{x['symbol'].replace('-', '.')}"] = {
+                    "market_cap": round(cap / 1e6, 1) if cap else None, "cap_unit": "mn $",
+                    "pe": _num(x.get("trailingPE")), "pb": _num(x.get("priceToBook"))}
+        if len(rows) < YAHOO_PAGE:
+            break
+        time.sleep(0.3)
+    if len(out) < YAHOO_MIN:
+        raise ValueError(f"Yahoo hisse tarayıcısı yalnızca {len(out)} hisse verdi")
+    return out
+
+
+def us_any() -> dict[str, dict]:
+    try:
+        return us()
+    except Exception as exc:
+        print(f"  Nasdaq cevap vermedi, Yahoo kullanılıyor: {exc}")
+        return us_yahoo()
 
 
 def flags(f: dict | None, market: str) -> list[str]:
@@ -93,16 +128,17 @@ def flags(f: dict | None, market: str) -> list[str]:
 def build() -> dict[str, dict]:
     out: dict[str, dict] = {}
     failed: list[str] = []
-    for name, fn, prefix in (("BIST", bist, "BIST:"), ("ABD", us, "US:")):
+    prev = _read(FUND_FILE)
+    for name, fn, prefix in (("BIST", bist, "BIST:"), ("ABD", us_any, "US:")):
         try:
             part = fn()
-            out.update(part)
+            out.update({k: {**{c: (prev.get(k) or {}).get(c) for c in KEEP if (prev.get(k) or {}).get(c)}, **v} for k, v in part.items()})
             print(f"  {name}: {len(part)} hisse")
         except Exception as exc:  # bir kaynak çalışmazsa diğeri yine yazılsın
-            print(f"  ! {name} temel verileri alınamadı: {exc}")
+            skips.note(f"{name} şirket verileri", exc)
             failed.append(prefix)
     if failed:  # alınamayan piyasanın önceki kayıtları silinmez (Nasdaq bulutta sık zaman aşımı verir; sektör verisi kaybolmasın)
-        for key, val in _read(FUND_FILE).items():
+        for key, val in prev.items():
             if key.startswith(tuple(failed)):
                 out.setdefault(key, val)
     if out:

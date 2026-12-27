@@ -23,6 +23,7 @@ FILE = DATA_DIR / "tcmb_on.json"
 SEED_FILE = Path(__file__).resolve().parent / "seed" / "tcmb_on.json"  # [["2002-02-20", 57.0], ...]
 FUND_NET = 0.75
 MIN_ROWS = 100
+CHECKED_ON = "2026-12-27"  # depodaki kopyanın elle doğrulandığı gün (10 Aralık 2026 kararı: değişmedi); TCMB sitesi buluttan açılmıyor
 
 
 def parse(page: str) -> list[list]:
@@ -51,6 +52,12 @@ def refresh() -> bool:
     FILE.parent.mkdir(parents=True, exist_ok=True)
     FILE.write_text(json.dumps(rows), encoding="utf-8")
     return True
+
+
+def checked_on() -> pd.Timestamp:
+    """Tablonun son doğrulandığı gün: elle ya da TCMB'den yenileyerek."""
+    fetched = pd.Timestamp(FILE.stat().st_mtime, unit="s").normalize() if FILE.exists() else pd.Timestamp(CHECKED_ON)
+    return max(fetched, pd.Timestamp(CHECKED_ON))
 
 
 def load(net: float = FUND_NET) -> pd.Series:

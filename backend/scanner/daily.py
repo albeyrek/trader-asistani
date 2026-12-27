@@ -8,7 +8,7 @@ import argparse
 import sys
 import time
 
-from . import events, export, fundamentals, news, scan, update_data
+from . import events, export, fundamentals, news, scan, skips, update_data
 
 
 def _run(step: str, fn, *args: str, optional: bool = False) -> None:
@@ -23,7 +23,7 @@ def _run(step: str, fn, *args: str, optional: bool = False) -> None:
     except Exception as exc:
         if not optional:
             raise
-        print(f"  ! {step} başarısız, önceki veriyle devam ediliyor: {exc!r}", flush=True)
+        skips.note(step, exc)  # önceki veriyle devam
     finally:
         sys.argv = saved
     print(f"({step}: {time.time() - t0:.0f} sn)", flush=True)
