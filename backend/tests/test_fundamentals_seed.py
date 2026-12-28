@@ -79,3 +79,29 @@ def test_nasdaq_susunca_yahoo_buyukluk_verir_sektor_korunur(tmp_path, monkeypatc
     out = fundamentals.build()
     assert out["US:MSFT"] == {"sector": "Technology", "market_cap": 3.4e6, "pe": 24.0}
     assert any("Küçük ölçekli" in x for x in fundamentals.flags(out["US:KUCUK"], "US"))
+
+
+def test_kopan_sayfa_yeniden_denenir(monkeypatch):
+    import pytest
+    import yfinance as yf
+    from scanner import retry
+    monkeypatch.setattr(retry.time, "sleep", lambda s: None)
+    monkeypatch.setattr(fundamentals, "YAHOO_MIN", 300)
+    calls = []
+
+    def screen(q, size, offset, **_):
+        calls.append(offset)
+        if offset == 250 and calls.count(250) == 1:
+            raise OSError("HTTP2 framing layer")
+        return {"quotes": [{"symbol": f"S{offset + i}", "quoteType": "EQUITY", "marketCap": 5e8} for i in range(250 if offset < 500 else 10)]}
+
+    monkeypatch.setattr(yf, "screen", screen)
+    out = fundamentals.us_yahoo()
+    assert calls == [0, 250, 250, 500] and len(out) == 510 and out["US:S0"]["market_cap"] == 500.0
+
+    def down(*a, **k):
+        raise OSError("kapalı")
+
+    monkeypatch.setattr(yf, "screen", down)
+    with pytest.raises(OSError):   # kalıcı arıza gizlenmez: build() not düşer, sağlık ekranı uyarır
+        fundamentals.us_yahoo()

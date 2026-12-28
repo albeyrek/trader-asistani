@@ -18,6 +18,7 @@ import requests
 
 from .config import DATA_DIR, HTTP_HEADERS
 from .news_sources import KAP_URL, REQUEST_PAUSE_SEC
+from .retry import retry
 
 EVENTS_FILE = DATA_DIR / "events.json"
 STATUS_FILE = DATA_DIR / "events_status.json"
@@ -60,8 +61,8 @@ def _yahoo_day(d: date, today: date | None = None) -> dict[str, dict]:
     import yfinance as yf
     out: dict[str, dict] = {}
     for page in range(YAHOO_MAX_PAGES):
-        df = yf.Calendars(start=d.isoformat(), end=(d + timedelta(days=1)).isoformat()).get_earnings_calendar(
-            limit=YAHOO_PAGE, offset=page * YAHOO_PAGE, filter_most_active=False)
+        df = retry(lambda: yf.Calendars(start=d.isoformat(), end=(d + timedelta(days=1)).isoformat()).get_earnings_calendar(
+            limit=YAHOO_PAGE, offset=page * YAHOO_PAGE, filter_most_active=False), tries=2)
         if df is None or df.empty:
             break
         day = pd.to_datetime(df["Event Start Date"], utc=True).dt.tz_convert("America/New_York").dt.date

@@ -17,6 +17,7 @@ import requests
 
 from . import skips
 from .config import DATA_DIR, HTTP_HEADERS
+from .retry import retry
 from .universe import BIST_URL
 
 FUND_FILE = DATA_DIR / "fundamentals.json"
@@ -83,7 +84,8 @@ def us_yahoo() -> dict[str, dict]:
                                yf.EquityQuery("gte", ["intradaymarketcap", 1])])
     out: dict[str, dict] = {}
     for page in range(YAHOO_MAX_PAGES):
-        rows = yf.screen(q, size=YAHOO_PAGE, offset=page * YAHOO_PAGE, sortField="intradaymarketcap", sortAsc=False).get("quotes") or []
+        # 24 sayfadan birinde bağlantı kopunca hepsi kaybolmasın (28 Aralık 2026 akşamı ABD şirket verisi bu yüzden boş kaldı)
+        rows = retry(lambda: yf.screen(q, size=YAHOO_PAGE, offset=page * YAHOO_PAGE, sortField="intradaymarketcap", sortAsc=False)).get("quotes") or []
         for x in rows:
             cap = _num(x.get("marketCap"))
             if x.get("symbol") and x.get("quoteType") == "EQUITY":
