@@ -1,0 +1,24 @@
+{
+ "id": "2027-01-01-kucuk-alim",
+ "request": "2027-01-01-kucuk-alim.json",
+ "started_at": "2027-01-01T16:32:57Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "kucukalimlab_test.json"
+ ],
+ "finished_at": "2027-01-01T16:48:34Z",
+ "minutes": 15.6
+}
