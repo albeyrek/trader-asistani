@@ -450,3 +450,20 @@ def test_seans_surerken_bugunun_mumu_atilir():
     assert left("2026-12-24 09:13") == {"BIMAS.IS": 23, "XU100.IS": 23, "AAPL": 23, "USDTRY=X": 24}   # BIST açık, ABD açılmadı
     assert left("2026-12-24 15:45") == {"BIMAS.IS": 24, "XU100.IS": 24, "AAPL": 23, "USDTRY=X": 24}   # akşam taraması
     assert set(left("2026-12-24 22:15").values()) == {24}                                               # gece taraması
+
+
+def test_portfoy_gun_ici_sirayi_korur_ve_yeni_liste_gecmisi_degistirmez():
+    """Yer sınırı dolunca listenin üstündekiler alınmalı; geçmişe yeni bir liste eklemek eski işlemleri değiştirmemeli."""
+    days = pd.bdate_range("2026-11-02", periods=12)
+    syms = [f"S{i:02}" for i in range(60)]
+    px = pd.concat([pd.DataFrame({"yf_symbol": s, "date": days, "open": 10.0, "high": 10.2, "low": 9.9, "close": 10.0, "volume": 1e7})
+                    for s in [*syms, "^GSPC"]], ignore_index=True)
+    row = lambda d, s: {"date": d, "symbol": s, "yf": s, "entry_low": 9.9, "entry_high": 10.1, "stop": 9.0, "target1": 20.0, "atr": 0.3,  # noqa: E731
+                        "exit_rule": None, "risk_scale": 1.0}
+    order = [syms[(i * 37) % 60] for i in range(60)]       # listedeki sıra alfabetik değil
+    sig = [row(days[6], s) for s in order]                # ilk günlerde hacim ortalaması yok, alım yapılmaz
+    got = []
+    for extra in (0, 1, 7, 40):
+        r = paper.simulate(pd.DataFrame(sig + [row(days[-1], s) for s in syms[:extra]]), px, "US", start="2026-10-30", max_positions=5)
+        got.append([p["symbol"] for p in r["open"]])
+    assert got[0] == order[:5] and all(g == got[0] for g in got)

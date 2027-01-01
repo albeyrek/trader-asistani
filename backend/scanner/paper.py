@@ -172,7 +172,9 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
     idx = get_bars(MAIN_INDEX[market])
     if idx is None or signals.empty:
         return {}
-    signals = signals.sort_values("date")
+    # kararlı sıralama şart: aynı günün adayları listedeki sırasını korur, yer dolunca üsttekiler alınır. Varsayılan sıralama gün içi sırayı
+    # karıştırıyordu; geçmişe ilgisiz bir liste eklenince bile ABD portföyünün sonucu değişiyordu (1 Ocak 2027)
+    signals = signals.sort_values("date", kind="stable")
     first = pd.Timestamp(start) if start else signals["date"].min()
     days = idx.index[idx.index > first]
     if end:
@@ -559,7 +561,7 @@ def backtest_signals(top_k: int | None = None, adjust=None,
         g = g[g["rs_rating"] >= np.where(weak, assistant.BEAR_MIN_RS, assistant.MIN_RS)]
         if adjust is not None:
             g = adjust(g, market)
-        ranked = g.sort_values("quality", ascending=False)
+        ranked = g.sort_values("quality", ascending=False, kind="stable")
         rank = ranked.groupby("date").cumcount()
         limit = ranked["regime"].map(lambda r: assistant.REGIME_LIMITS[r][0])
         top = ranked[rank < np.minimum(top_k or portfolio_settings(market)["top_k"], limit)]

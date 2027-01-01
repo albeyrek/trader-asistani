@@ -1,0 +1,24 @@
+{
+ "id": "2027-01-01-sira-duzeltme",
+ "request": "2027-01-01-sira-duzeltme.json",
+ "started_at": "2027-01-01T13:08:51Z",
+ "pack": [
+  "health",
+  "assistant",
+  "assistant_score",
+  "scorecard",
+  "paper",
+  "model",
+  "research",
+  "us_strategy",
+  "changelog",
+  "roadmap"
+ ],
+ "status": "ok",
+ "exit_code": 0,
+ "files": [
+  "modelportfoylab_test.json"
+ ],
+ "finished_at": "2027-01-01T13:17:44Z",
+ "minutes": 8.9
+}

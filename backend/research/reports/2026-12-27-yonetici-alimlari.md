@@ -1,6 +1,8 @@
 # ABD yönetici alımları – 2026-12-27
 **Özet:** Yöneticisi son 90 günde kendi parasıyla en az 50.000 $'lık hisse almış ABD adayını listenin başına koymak **geçmedi**: bugünkü listeden iyi (20 tekrarın 17'sinde, ortanca +1,8 puan) ama önceden yazılan +3 puanın altında ve 120 günlük komşusu iyileştirmiyor. İşaret bilgi taşıyor gibi görünüyor (karıştırılmış sahte işareti 18 tekrarda yendi), ama hiçbir tekrarda S&P 500'ü geçemedi. Canlıda bir şey değişmedi.
 
+_1 Ocak 2027 notu: aşağıdaki sayılar sonradan düzeltilen bir sıralama hatası içeriyor; düzeltilmiş tekrar aynı kararı verdi (al90 +1,1 puan). Bkz. 2027-01-01-sira-duzeltme.md._
+
 Veri: SEC'in üç aylık Form 3/4/5 setleri (39 dosya, 2017 - Eylül 2026), 113.899 yönetici/üye piyasa alımı bildirimi. Kontrol: TSLA 15 Eylül 2025 (999.956.968,78 $) ve INTC 7 Ağustos 2024 (251.925 $) verideki tutarla aynı. Ham veri depoda değil.
 
 ## Sonuç (20 eşli tekrarın ortancası, 2018 - Ekim 2026)
