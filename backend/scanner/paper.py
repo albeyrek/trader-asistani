@@ -142,7 +142,7 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
              cooldown_days: int = 0, week_cap: int | None = None, confirm: str | None = None,
              fill_worst: bool = False, entry_days: int = ENTRY_DAYS,
              idle_rate: pd.Series | None = None, end: str | None = None,
-             bars_cache: dict | None = None) -> dict:
+             bars_cache: dict | None = None, min_fill: float = 0.0, fills: list | None = None) -> dict:
     """signals: date (liste günü), symbol, yf, entry_low, entry_high, stop, target1, atr, exit_rule (dict|None),
     risk_scale. Günlük adımlarla nakit, pozisyon ve özsermaye izlenir.
     idle: boştaki para "cash" (getirisiz nakit) ya da "index" (gün sonunda endeks fonuna; yeni alım için açılışta
@@ -161,7 +161,10 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
       takvim günü kadar işler (para piyasası fonu yaklaşımı; rates.py).
     end: bu tarihten sonrası oynatılmaz (kısa dönem karşılaştırması).
     bars_cache: aynı fiyatlarla çok kez çalıştırırken hisse mumlarını yeniden süzmemek için paylaşılan sözlük.
-    week_cap: bir takvim haftasında en fazla bu kadar yeni pozisyon (aynı hafta açılıp birlikte stop olmasın)."""
+    week_cap: bir takvim haftasında en fazla bu kadar yeni pozisyon (aynı hafta açılıp birlikte stop olmasın).
+    min_fill: kasadaki para ya da hisse hacmi yüzünden planlanan adedin bu payından azı alınabiliyorsa alım yapılmaz; emir, yer
+      yokmuş gibi ömrü bitene dek bekler (0: kapalı, 1 hisselik alım bile bir yer tutar; kucukalimlab.py).
+    fills: verilirse gerçekleşen her alım için (gün, hisse, planlanan adet, alınan adet, sınır: "plan" | "para" | "hacim") eklenir."""
     def get_bars(yf: str) -> pd.DataFrame | None:
         if bars_cache is None:
             return _bars(prices, yf)
@@ -302,7 +305,7 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
             if cooling(key, d):
                 del pending[key]  # stop sonrası bekleme: bu hisseye şimdilik girilmez
                 continue
-            touched = l <= s.entry_high and h >= s.entry_low
+            touched, wait = l <= s.entry_high and h >= s.entry_low, False
             if confirm and not o_.get("ok") and touched and c >= s.entry_low and (confirm != "yesil" or c > o):
                 o_["ok"] = True  # teyit gün sonunda gelir; alım ertesi gün açılışta
                 touched = False
@@ -323,9 +326,13 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
                     liquidity_cap = PARTICIPATION * tv / fill if pd.notna(tv) and tv > 0 else 0
                     ix_open = idx.loc[d, "open"]
                     avail = cash + idle_units * ix_open * (1 - IDX_COST)  # endeksteki para satılarak kullanılabilir
-                    shares = math.floor(min(eq * risk_pct * scale / risk, eq * MAX_POS_PCT / fill,
-                                            avail / (fill * (1 + cost)), liquidity_cap))
-                    if shares > 0:
+                    plan, by_cash = min(eq * risk_pct * scale / risk, eq * MAX_POS_PCT / fill), avail / (fill * (1 + cost))
+                    shares = math.floor(min(plan, by_cash, liquidity_cap))
+                    wait = bool(min_fill) and math.floor(plan) > 0 and shares < min_fill * math.floor(plan)
+                    if shares > 0 and not wait:
+                        if fills is not None:
+                            fills.append((d, key, math.floor(plan), shares, "plan" if shares >= math.floor(plan) else
+                                          "para" if by_cash <= liquidity_cap else "hacim"))
                         rule = s.exit_rule if isinstance(s.exit_rule, dict) else assistant_track.BASE_RULE
                         target = s.target1 if rule["target"] == "plan" else (fill + rule["target"] * risk if rule["target"] else None)
                         need = shares * fill * (1 + cost)
@@ -358,8 +365,11 @@ def simulate(signals: pd.DataFrame, prices: pd.DataFrame, market: str, start: st
                         else:
                             positions[key]["peak"] = max(fill, c)
                             positions[key]["held"] = 1
-                del pending[key]
+                if not wait:
+                    del pending[key]
             else:
+                wait = True
+            if wait:
                 o_["left"] -= 1
                 if o_["left"] <= 0:
                     del pending[key]
