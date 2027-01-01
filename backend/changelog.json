@@ -114,5 +114,7 @@
   {"date": "2026-12-27", "kind": "data", "title": "Sistem denetimi",
    "detail": "Sağlık ekranı artık atlanan adımları, liste yayınlanmayan günleri, eksik şirket verisini ve TCMB faizinin en son ne zaman doğrulandığını da gösteriyor. ABD hisselerinde piyasa değeri, F/K ve PD/DD geri geldi. Tamamlanmış KAP arşivi her sabah 26 dakika boşuna sorgulanmıyor."},
   {"date": "2026-12-27", "kind": "rule", "title": "ABD yönetici alımları denendi: geçmedi",
-   "detail": "SEC'in 2017'den beri 113.899 yönetici alımı bildirimiyle sınandı. Yöneticisi hisse almış adayı öne almak düşüşü azalttı (%-42 yerine %-30) ve sahte işaretten iyi çıktı, ama yıllık kazancı yalnızca 1,8 puan (şart 3) ve S&P 500'ü hiç geçemedi. Öneri kuralları değişmedi."}
+   "detail": "SEC'in 2017'den beri 113.899 yönetici alımı bildirimiyle sınandı. Yöneticisi hisse almış adayı öne almak düşüşü azalttı (%-42 yerine %-30) ve sahte işaretten iyi çıktı, ama yıllık kazancı yalnızca 1,8 puan (şart 3) ve S&P 500'ü hiç geçemedi. Öneri kuralları değişmedi."},
+  {"date": "2027-01-01", "kind": "rule", "title": "Sanal portföyde sıralama hatası düzeltildi",
+   "detail": "Yer dolduğunda listenin üstündeki hisseler alınmalıyken aynı günün adayları karışıyordu; ABD sanal portföyü bu yüzden birkaç puan oynuyordu. Günlük öneriler etkilenmedi. Canlı kararlar yeniden sınandı: ABD'de sıkışma önceliği doğrulandı (20 tekrarın 19'u); BIST'te model kuraldan iyi (16/20, +4 puan) ama 2019-2022'de üstün değil, karar 'kalsın'dan 'belirsiz'e düştü ve düzen değişmedi."}
 ]
