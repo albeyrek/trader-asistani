@@ -1,6 +1,6 @@
 {
- "experiments": 41,
- "variants": 252,
+ "experiments": 42,
+ "variants": 260,
  "items": [
   {
    "id": "2026-12-12-abd-hacimli-bosluk",
@@ -201,6 +201,11 @@
    "id": "2026-12-27-yonetici-alimlari",
    "title": "ABD: yöneticisi kendi parasıyla hisse almış adayı öne almak",
    "variants": 5
+  },
+  {
+   "id": "2027-01-01-kucuk-alim",
+   "title": "Çok küçük alımlar sanal portföyde yer tutmasın",
+   "variants": 8
   },
   {
    "id": "2027-01-01-sira-duzeltme",
