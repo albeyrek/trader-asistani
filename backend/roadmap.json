@@ -58,7 +58,7 @@
    {"status": "active", "title": "Haftalık yarış geçmişi", "detail": "Her haftanın en iyi modeli ve isabeti kaydedilir; ilerleme bu ekranda izlenir."},
    {"status": "planned", "title": "Gündem ve politik risk modele", "detail": "Gündem arşivi 6 ayı doldurunca (Mayıs 2027) haber temaları ve politik risk özellik olarak denenir."},
    {"status": "active", "title": "Haftalık Claude analisti", "detail": "Her cumartesi 11:00'de Claude, canlı sonuçları test beklentisiyle karşılaştırır, bu listeden sıradaki fikri önceden yazılmış şartla 10 yıllık veride dener ve Türkçe rapor yazar. Şartı geçen değişiklik ancak onaylanınca devreye girer."},
-   {"status": "planned", "title": "Sohbet kuralları açıklasın", "detail": "Asistana sor, \"neden bu hisse, stop neden burada, bu kural neden var?\" sorularını değişiklik günlüğü ve test sonuçlarıyla açıklasın (model değişmeden, ücretsiz)."}
+   {"status": "done", "title": "Sohbet kuralları açıklasın", "detail": "2 Ocak 2027: sohbet, kural/stop/değişiklik sorularında değişiklik günlüğünü bağlama alıp gerekçeyi ve test sonucunu anlatır (worker/src/chat.ts, PR ile; model değişmedi). Asistana sor, \"neden bu hisse, stop neden burada, bu kural neden var?\" sorularını değişiklik günlüğü ve test sonuçlarıyla açıklasın (model değişmeden, ücretsiz)."}
   ]}
  ]
 }

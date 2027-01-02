@@ -36,7 +36,7 @@ export interface ChatPlan {
 }
 
 export interface ChatSource {
-  kind: 'stock' | 'agenda' | 'market' | 'assistant' | 'paper' | 'model' | 'portfolio' | 'strategy' | 'plans';
+  kind: 'stock' | 'agenda' | 'market' | 'assistant' | 'paper' | 'model' | 'portfolio' | 'strategy' | 'plans' | 'rules';
   label: string;
   symbol?: string;
   market?: 'BIST' | 'US';
@@ -109,6 +109,7 @@ export const INTENTS: Record<string, RegExp> = {
   candidates: /(ne alay|ne al|aday|öneri|fırsat|hangi hisse|liste|bugün)/,
   performance: /(sanal portföy|performans|karne|başarı|kazandır|kaybettir|test|geçmiş)/,
   strategy: /(strateji|momentum|endeks fonu|abd için|iz süren|çıkış kural|stop)/,
+  rules: /(neden bu kural|bu kural neden|kural neden|neden böyle|niye böyle|ne değişti|değişiklik|güncelleme|denendi|denemeniz|deney|geçmedi|neden bu hisse|neden bu aday|stop neden|stop(u|un)? neden|neden (burada|bu stop))/,
   plans: /(planım|planlarım|takipteki|ne zaman sat|satayım mı|satmalı|satsam|kâr al|kar al|çıkayım)/,
 };
 
@@ -200,6 +201,18 @@ function strategyContext(us: Json | null, exits: Json | null, model: Json | null
   return lines.length > 1 ? lines.join('\n') : '';
 }
 
+/** Değişiklik günlüğü: kurallar neden böyle, hangi fikir denendi ve neden geçti ya da geçmedi (en yeni 12 girdi). */
+export function rulesContext(log: Json[] | null): string {
+  if (!Array.isArray(log) || !log.length) return '';
+  const last = log.slice(0, 12);
+  const lines = ['## Kurallar ve değişiklik günlüğü (en yeni önce; bir kural sorulursa buradaki gerekçeyi ve test sonucunu anlat)'];
+  for (const e of last) {
+    if (!e?.title) continue;
+    lines.push(`- ${e.date ?? ''} [${e.kind ?? ''}] ${e.title}: ${String(e.detail ?? '').slice(0, 420)}`);
+  }
+  return lines.length > 1 ? lines.join('\n') : '';
+}
+
 function portfolioContext(pos: NonNullable<ChatRequest['portfolio']>, stocks: Map<string, Json>): string {
   if (!pos.length) return '## Kullanıcının portföyü\nPortföy boş.';
   return ['## Kullanıcının portföyü (uygulamada girdiği pozisyonlar)', ...pos.slice(0, 15).map((p) => {
@@ -249,7 +262,7 @@ const PLAN_SYSTEM = [
   'topics (gerekenler, yoksa boş liste): portfolio (kullanıcının kendi portföyü), plans (takipteki alış planları, ne zaman',
   'satmalı), candidates (bugünkü asistan listesi, ne alınır), market (piyasa genel durumu, endeks, sektörler),',
   'agenda (gündem, haber, faiz, enflasyon, siyaset), performance (sanal portföy ve test sonuçları),',
-  'strategy (asistanın stratejisi ve kuralları).',
+  'strategy (asistanın stratejisi ve kuralları), rules (bir kural ya da stop neden böyle, ne değişti, hangi fikir denendi).',
   'market: soru ABD hisseleri ya da ABD piyasası hakkındaysa "US", değilse "BIST".',
 ].join(' ');
 
@@ -386,6 +399,14 @@ export async function buildContext(req: ChatRequest, dataUrl: string, agenda: Js
     if (c) {
       parts.push(c);
       sources.push({ kind: 'strategy', label: 'Strateji ve testler' });
+    }
+  }
+  if (intents.includes('rules')) {
+    const log = await getJson(`${dataUrl}/changelog.json`) as unknown as Json[] | null;
+    const c = rulesContext(log);
+    if (c) {
+      parts.push(c);
+      sources.push({ kind: 'rules', label: 'Değişiklik günlüğü' });
     }
   }
   return { context: parts.join('\n\n').slice(0, 14000), sources };
