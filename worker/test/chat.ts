@@ -1,5 +1,5 @@
 // Sohbet: hisse ve konu tespiti testi — npx tsx test/chat.ts
-import { detectIntents, detectSymbols, parsePlan, plansContext, referenceNumbers, resolvePlanSymbols, verifyNumbers } from '../src/chat';
+import { rulesContext, detectIntents, detectSymbols, parsePlan, plansContext, referenceNumbers, resolvePlanSymbols, verifyNumbers } from '../src/chat';
 
 let fail = 0;
 const check = (name: string, ok: boolean, detail = '') => {
@@ -25,6 +25,11 @@ check('portföy niyeti', detectIntents('Portföyümdeki en riskli hisse hangisi?
 check('gündem niyeti', detectIntents('Gündemde neler var, faiz kararı ne olur?').includes('agenda'));
 check('aday niyeti', detectIntents('Bugün ne alayım?').includes('candidates'));
 check('performans niyeti', detectIntents('Sanal portföy nasıl gidiyor?').includes('performance'));
+check('kural niyeti', detectIntents('Bu kural neden var?').includes('rules'));
+check('stop neden niyeti', detectIntents('Stop neden burada?').includes('rules'));
+check('değişiklik niyeti', detectIntents('Son zamanda ne değişti?').includes('rules'));
+check('kural bağlamı', rulesContext([{ date: '2027-01-01', kind: 'rule', title: 'Deneme', detail: 'Geçmedi' }]).includes('Deneme'));
+check('boş günlük', rulesContext(null) === '');
 // Rakam doğrulama: cevaptaki sayılar bağlamda var mı?
 const ctx = [
   'THYAO: kapanış 312.75 TL, günlük değişim -2.4%, RSI 58.3, 52 hafta zirvesi 1234.5, piyasa değeri 431000000000',
